@@ -54,9 +54,6 @@ Thumbs.db
 *.log
 logs/
 
-# Private interview preparation — excluded from public repository
-private-interview-prep/
-
 # Jupyter
 .ipynb_checkpoints/
 *.ipynb
@@ -69,9 +66,4 @@ private-interview-prep/
 *.bin
 *.safetensors
 *.gguf
-GITHUB_PUBLISH_CHECKLIST.md
 
-# Internal AI coding instructions
-CLAUDE.md
-CLAUDE-AWS.md
-CLAUDE-AZURE.md
