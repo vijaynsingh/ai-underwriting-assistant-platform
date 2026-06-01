@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnderwriteAI — Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand-950: #050d1a; --brand-900: #0d2240; --brand-800: #143166;
+      --brand-700: #1a3d80; --brand-600: #1e4d9c; --brand-500: #2563eb;
+      --brand-400: #3b82f6; --brand-300: #93c5fd; --brand-200: #bfdbfe;
+      --brand-100: #dbeafe; --brand-50: #eff6ff;
+
+      --green-700: #15803d; --green-600: #16a34a; --green-bg: #f0fdf4; --green-bdr: #86efac;
+      --amber-700: #b45309; --amber-bg: #fffbeb; --amber-bdr: #fcd34d;
+      --red-700: #b91c1c;   --red-bg: #fef2f2;   --red-bdr: #fca5a5;
+      --purple-700: #7c3aed; --purple-bg: #f5f3ff; --purple-bdr: #c4b5fd;
+
+      --slate-900: #0f172a; --slate-700: #334155; --slate-600: #475569;
+      --slate-500: #64748b; --slate-400: #94a3b8; --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0; --slate-100: #f1f5f9; --slate-50: #f8fafc;
+
+      --bg: #eef2f8; --surface: #ffffff; --border: var(--slate-200);
+      --text: var(--slate-900); --text-2: var(--slate-500); --text-3: var(--slate-400);
+
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+
+      --r: 8px; --r-lg: 12px; --r-xl: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow: 0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -1px rgba(0,0,0,.04);
+    }
+
+    html { font-size: 14px; }
+    body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+    /* ── Header ── */
+    .hdr { background: linear-gradient(135deg, var(--brand-950) 0%, var(--brand-900) 50%, #1a3566 100%); border-bottom: 1px solid rgba(255,255,255,.06); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 24px rgba(0,0,0,.45); }
+    .hdr-inner { max-width: 1440px; margin: 0 auto; padding: 13px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .hdr-left { display: flex; align-items: center; gap: 16px; }
+    .hdr-logo { width: 36px; height: 36px; background: linear-gradient(135deg, var(--brand-400), var(--brand-600)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: #fff; flex-shrink: 0; }
+    .hdr-title { color: #fff; font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
+    .hdr-sub { color: rgba(255,255,255,.45); font-size: .72rem; margin-top: 1px; }
+    .nav-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: var(--r); background: rgba(255,255,255,.08); color: rgba(255,255,255,.75); font-size: .8rem; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,.12); transition: background .15s, color .15s; }
+    .nav-link:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; }
+    .refresh-btn { padding: 7px 14px; border-radius: var(--r); background: rgba(255,255,255,.1); color: rgba(255,255,255,.8); font-size: .8rem; font-weight: 600; border: 1px solid rgba(255,255,255,.15); cursor: pointer; transition: background .15s; }
+    .refresh-btn:hover { background: rgba(255,255,255,.18); }
+    .last-updated { font-size: .71rem; color: rgba(255,255,255,.4); }
+
+    /* ── Layout ── */
+    .main { max-width: 1440px; margin: 0 auto; padding: 24px 28px 48px; }
+
+    /* ── KPI Cards ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 700px)  { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
+    .kpi-label { font-size: .69rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3); margin-bottom: 8px; }
+    .kpi-value { font-size: 2rem; font-weight: 800; line-height: 1; color: var(--text); }
+    .kpi-sub { font-size: .75rem; color: var(--text-2); margin-top: 5px; }
+    .kpi-bar { height: 4px; border-radius: 2px; margin-top: 10px; background: var(--slate-100); overflow: hidden; }
+    .kpi-bar-fill { height: 100%; border-radius: 2px; transition: width .6s ease; }
+    .kpi.approve .kpi-value { color: var(--green-700); }
+    .kpi.decline .kpi-value { color: var(--red-700); }
+    .kpi.refer   .kpi-value { color: var(--amber-700); }
+    .kpi.review  .kpi-value { color: var(--purple-700); }
+
+    /* ── Charts row ── */
+    .charts-grid { display: grid; grid-template-columns: 320px 1fr; gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .card-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-weight: 700; font-size: .88rem; }
+    .card-sub { font-size: .71rem; color: var(--text-3); }
+    .chart-body { padding: 20px; }
+
+    /* Donut */
+    .donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .donut-legend { display: flex; flex-direction: column; gap: 10px; }
+    .legend-row { display: flex; align-items: center; gap: 8px; font-size: .82rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .legend-val { font-weight: 700; margin-left: auto; padding-left: 12px; font-size: .88rem; }
+
+    /* LOB bars */
+    .lob-rows { display: flex; flex-direction: column; gap: 10px; }
+    .lob-row { display: flex; align-items: center; gap: 10px; }
+    .lob-name { font-size: .78rem; font-weight: 600; font-family: var(--font-mono); color: var(--brand-600); min-width: 80px; }
+    .lob-bar-track { flex: 1; height: 22px; background: var(--slate-100); border-radius: 4px; overflow: hidden; display: flex; }
+    .lob-seg { height: 100%; transition: width .5s ease; }
+    .lob-count { font-size: .78rem; font-weight: 700; color: var(--text-2); min-width: 28px; text-align: right; }
+
+    /* ── Cases Table ── */
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .table-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .table-hdr-left { display: flex; align-items: center; gap: 10px; }
+    .search-input { padding: 7px 12px; border: 1px solid var(--border); border-radius: var(--r); font-size: .82rem; font-family: inherit; background: var(--slate-50); color: var(--text); outline: none; width: 220px; }
+    .search-input:focus { border-color: var(--brand-400); background: #fff; }
+    .filter-sel { padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--r); font-size: .82rem; font-family: inherit; background: var(--slate-50); color: var(--text); cursor: pointer; }
+    .cases-table { width: 100%; border-collapse: collapse; }
+    .cases-table th { text-align: left; padding: 10px 14px; background: var(--slate-50); border-bottom: 2px solid var(--border); font-size: .67rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); white-space: nowrap; cursor: pointer; user-select: none; }
+    .cases-table th:hover { color: var(--text-2); }
+    .cases-table th.sorted { color: var(--brand-500); }
+    .cases-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: .82rem; vertical-align: middle; }
+    .cases-table tr:last-child td { border-bottom: none; }
+    .cases-table tr.clickable { cursor: pointer; transition: background .12s; }
+    .cases-table tr.clickable:hover td { background: var(--brand-50); }
+    .mono { font-family: var(--font-mono); font-size: .75rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .67rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border: 1px solid; }
+    .b-approve { background: var(--green-bg); color: var(--green-700); border-color: var(--green-bdr); }
+    .b-decline { background: var(--red-bg);   color: var(--red-700);   border-color: var(--red-bdr); }
+    .b-refer   { background: var(--amber-bg); color: var(--amber-700); border-color: var(--amber-bdr); }
+    .b-pending_human_review { background: var(--purple-bg); color: var(--purple-700); border-color: var(--purple-bdr); }
+    .b-complete, .b-completed { background: var(--green-bg); color: var(--green-700); border-color: var(--green-bdr); }
+    .b-failed  { background: var(--red-bg); color: var(--red-700); border-color: var(--red-bdr); }
+    .b-queued, .b-processing { background: var(--brand-50); color: var(--brand-600); border-color: var(--brand-200); }
+    .b-unknown { background: var(--slate-100); color: var(--text-2); border-color: var(--border); }
+    .override-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--amber-700); margin-left: 4px; vertical-align: middle; title: "Human override"; }
+
+    /* Risk score pill */
+    .risk-pill { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .72rem; font-weight: 700; font-family: var(--font-mono); }
+    .risk-lo { background: var(--green-bg); color: var(--green-700); }
+    .risk-md { background: var(--amber-bg); color: var(--amber-700); }
+    .risk-hi { background: var(--red-bg);   color: var(--red-700); }
+
+    /* Pagination */
+    .pagination { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .page-info { font-size: .78rem; color: var(--text-2); }
+    .page-btns { display: flex; gap: 6px; }
+    .page-btn { padding: 5px 12px; border: 1px solid var(--border); border-radius: var(--r); font-size: .78rem; font-weight: 600; background: var(--surface); color: var(--text-2); cursor: pointer; transition: background .12s; }
+    .page-btn:hover:not(:disabled) { background: var(--slate-50); color: var(--text); }
+    .page-btn:disabled { opacity: .4; cursor: not-allowed; }
+    .page-btn.active { background: var(--brand-500); color: #fff; border-color: var(--brand-500); }
+
+    /* Empty / loading */
+    .empty-state { padding: 48px; text-align: center; color: var(--text-2); }
+    .empty-icon { font-size: 2rem; margin-bottom: 10px; }
+    .loading-row td { padding: 32px; text-align: center; color: var(--text-3); font-style: italic; }
+
+    /* Blocker flag */
+    .flag-icon { font-size: .72rem; margin-left: 4px; }
+  </style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-left">
+      <svg viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:36px;height:40px;flex-shrink:0">
+        <path d="M18 2L3 8.5V20C3 29.5 9.8 38 18 40C26.2 38 33 29.5 33 20V8.5L18 2Z"
+              fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="12" cy="15" r="2.2" fill="rgba(255,255,255,0.85)"/>
+        <circle cx="24" cy="15" r="2.2" fill="rgba(255,255,255,0.85)"/>
+        <circle cx="18" cy="22" r="2.8" fill="white"/>
+        <circle cx="12" cy="29" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <circle cx="24" cy="29" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <line x1="12" y1="15" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="24" y1="15" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="12" y1="29" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="24" y1="29" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="12" y1="15" x2="12" y2="29" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="24" y1="15" x2="24" y2="29" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="2,3"/>
+      </svg>
+      <div>
+        <div class="hdr-title">UnderwriteAI</div>
+        <div class="hdr-sub">Operations Dashboard · Life Insurance Underwriting</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span class="last-updated" id="last-updated">—</span>
+      <button class="refresh-btn" onclick="loadAll()">↻ Refresh</button>
+      <a class="nav-link" href="index.html">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        New Submission
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Total Cases</div><div class="kpi-value" id="k-total">—</div><div class="kpi-sub" id="k-total-sub">loading…</div></div>
+    <div class="kpi approve"><div class="kpi-label">Approved</div><div class="kpi-value" id="k-approve">—</div><div class="kpi-sub" id="k-approve-sub">—</div><div class="kpi-bar"><div class="kpi-bar-fill" id="k-approve-bar" style="background:var(--green-600);width:0%"></div></div></div>
+    <div class="kpi decline"><div class="kpi-label">Declined</div><div class="kpi-value" id="k-decline">—</div><div class="kpi-sub" id="k-decline-sub">—</div><div class="kpi-bar"><div class="kpi-bar-fill" id="k-decline-bar" style="background:var(--red-700);width:0%"></div></div></div>
+    <div class="kpi refer"><div class="kpi-label">Referred</div><div class="kpi-value" id="k-refer">—</div><div class="kpi-sub" id="k-refer-sub">—</div><div class="kpi-bar"><div class="kpi-bar-fill" id="k-refer-bar" style="background:var(--amber-700);width:0%"></div></div></div>
+    <div class="kpi review"><div class="kpi-label">Pending Review</div><div class="kpi-value" id="k-review">—</div><div class="kpi-sub" id="k-review-sub">awaiting underwriter</div></div>
+  </div>
+
+  <!-- Secondary KPIs -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px">
+    <div class="kpi"><div class="kpi-label">Avg Risk Score</div><div class="kpi-value" id="k-risk" style="font-size:1.6rem">—</div><div class="kpi-sub" id="k-risk-sub">composite across all cases</div></div>
+    <div class="kpi"><div class="kpi-label">Avg Confidence</div><div class="kpi-value" id="k-conf" style="font-size:1.6rem">—</div><div class="kpi-sub">synthesizer confidence</div></div>
+    <div class="kpi"><div class="kpi-label">Human Review Rate</div><div class="kpi-value" id="k-hrr" style="font-size:1.6rem">—</div><div class="kpi-sub">of completed assessments</div></div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-grid" style="margin-bottom:20px">
+    <!-- Donut -->
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title">Recommendation Split</span>
+        <span class="card-sub">AI + reviewer overrides</span>
+      </div>
+      <div class="chart-body">
+        <div class="donut-wrap" id="donut-wrap">
+          <div style="color:var(--text-3);font-style:italic;font-size:.82rem">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOB bars -->
+    <div class="card">
+      <div class="card-hdr">
+        <span class="card-title">By Line of Business</span>
+        <span class="card-sub">case volume + recommendation breakdown</span>
+      </div>
+      <div class="chart-body">
+        <div class="lob-rows" id="lob-rows">
+          <div style="color:var(--text-3);font-style:italic;font-size:.82rem">Loading…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cases Table -->
+  <div class="table-wrap">
+    <div class="table-hdr">
+      <div class="table-hdr-left">
+        <span style="font-weight:700;font-size:.9rem">All Cases</span>
+        <span style="font-size:.75rem;color:var(--text-3)" id="table-count">—</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input class="search-input" id="search-input" placeholder="Search applicant or ID…" oninput="applyFilters()">
+        <select class="filter-sel" id="filter-rec" onchange="applyFilters()">
+          <option value="">All recommendations</option>
+          <option value="approve">Approve</option>
+          <option value="decline">Decline</option>
+          <option value="refer">Refer</option>
+          <option value="null">No decision yet</option>
+        </select>
+        <select class="filter-sel" id="filter-lob" onchange="applyFilters()">
+          <option value="">All LOBs</option>
+          <option value="term_life">Term Life</option>
+          <option value="whole_life">Whole Life</option>
+          <option value="ul">UL</option>
+          <option value="iul">IUL</option>
+          <option value="gul">GUL</option>
+          <option value="vul">VUL</option>
+        </select>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="cases-table">
+        <thead>
+          <tr>
+            <th onclick="sortBy('applicant_name')">Applicant <span id="sort-applicant_name"></span></th>
+            <th onclick="sortBy('line_of_business')">LOB <span id="sort-line_of_business"></span></th>
+            <th onclick="sortBy('face_amount')">Face Amount <span id="sort-face_amount"></span></th>
+            <th onclick="sortBy('recommendation')">Recommendation <span id="sort-recommendation"></span></th>
+            <th onclick="sortBy('composite_risk_score')">Risk Score <span id="sort-composite_risk_score"></span></th>
+            <th onclick="sortBy('run_status')">Status <span id="sort-run_status"></span></th>
+            <th onclick="sortBy('submitted_at')">Submitted <span id="sort-submitted_at"></span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cases-tbody">
+          <tr class="loading-row"><td colspan="8">Loading cases…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination" style="display:none">
+      <span class="page-info" id="page-info"></span>
+      <div class="page-btns" id="page-btns"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const API = 'http://localhost:8000';
+const HEADERS = { 'X-Dev-User': 'dashboard-user', 'X-Dev-Role': 'manager' };
+const PAGE_SIZE = 20;
+
+let allItems = [];       // full fetched list (server-side pagination)
+let filteredItems = [];  // after client-side filter/search
+let sortCol = 'submitted_at';
+let sortDir = -1;        // -1 = desc, 1 = asc
+let currentPage = 1;
+let totalFromServer = 0;
+
+/* ── Fetch ── */
+async function loadAll() {
+  try {
+    const [statsResp, listResp] = await Promise.all([
+      fetch(`${API}/v1/stats`, { headers: HEADERS }),
+      fetch(`${API}/v1/applications?page=1&page_size=200`, { headers: HEADERS }),
+    ]);
+    if (!statsResp.ok || !listResp.ok) throw new Error('API error');
+    const stats = await statsResp.json();
+    const list  = await listResp.json();
+
+    renderKPIs(stats);
+    renderDonut(stats);
+    renderLOB(stats.by_lob || []);
+    allItems = list.items || [];
+    totalFromServer = list.total || 0;
+    applyFilters();
+    document.getElementById('last-updated').textContent = 'Updated ' + new Date().toLocaleTimeString();
+  } catch (e) {
+    document.getElementById('cases-tbody').innerHTML =
+      `<tr class="loading-row"><td colspan="8" style="color:var(--red-700)">Failed to load: ${e.message}</td></tr>`;
+  }
+}
+
+/* ── KPI Cards ── */
+function renderKPIs(s) {
+  const t = s.total || 0;
+  const pct = v => t > 0 ? Math.round(v / t * 100) : 0;
+
+  set('k-total', t);
+  set('k-total-sub', `${s.failed || 0} failed · ${s.pending_review || 0} in queue`);
+
+  set('k-approve', s.approved || 0);
+  set('k-approve-sub', `${pct(s.approved)}% of total`);
+  document.getElementById('k-approve-bar').style.width = pct(s.approved) + '%';
+
+  set('k-decline', s.declined || 0);
+  set('k-decline-sub', `${pct(s.declined)}% of total`);
+  document.getElementById('k-decline-bar').style.width = pct(s.declined) + '%';
+
+  set('k-refer', s.referred || 0);
+  set('k-refer-sub', `${pct(s.referred)}% of total`);
+  document.getElementById('k-refer-bar').style.width = pct(s.referred) + '%';
+
+  set('k-review', s.pending_review || 0);
+
+  const risk = s.avg_risk_score != null ? s.avg_risk_score.toFixed(1) : '—';
+  const riskLvl = s.avg_risk_score == null ? '' : s.avg_risk_score < 50 ? 'Low risk avg' : s.avg_risk_score < 75 ? 'Moderate avg' : 'Elevated avg';
+  set('k-risk', risk);
+  set('k-risk-sub', riskLvl || 'no data');
+
+  const conf = s.avg_confidence != null ? Math.round(s.avg_confidence * 100) + '%' : '—';
+  set('k-conf', conf);
+
+  const hrr = t > 0 ? Math.round((s.human_review_count || 0) / t * 100) + '%' : '—';
+  set('k-hrr', hrr);
+}
+
+/* ── Donut Chart ── */
+const REC_COLORS = { approve: '#16a34a', decline: '#b91c1c', refer: '#b45309', other: '#94a3b8' };
+const REC_LABELS = { approve: 'Approve', decline: 'Decline', refer: 'Refer', other: 'No decision' };
+
+function donutSVG(slices, total) {
+  const cx = 70, cy = 70, r = 58, inner = 36;
+  let angle = -Math.PI / 2;
+  const paths = slices.filter(s => s.value > 0).map(s => {
+    const sweep = (s.value / total) * 2 * Math.PI;
+    const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+    angle += sweep;
+    const x2 = cx + r * Math.cos(angle), y2 = cy + r * Math.sin(angle);
+    const large = sweep > Math.PI ? 1 : 0;
+    return `<path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} Z" fill="${s.color}"/>`;
+  });
+  return `<svg viewBox="0 0 140 140" width="140" height="140" style="flex-shrink:0">
+    ${paths.join('')}
+    <circle cx="${cx}" cy="${cy}" r="${inner}" fill="white"/>
+    <text x="${cx}" y="${cy-5}" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a" font-family="Inter,sans-serif">${total}</text>
+    <text x="${cx}" y="${cy+13}" text-anchor="middle" font-size="9" fill="#64748b" font-family="Inter,sans-serif">TOTAL</text>
+  </svg>`;
+}
+
+function renderDonut(s) {
+  const decided = (s.approved || 0) + (s.declined || 0) + (s.referred || 0);
+  const other   = Math.max(0, (s.total || 0) - decided);
+  const slices  = [
+    { key: 'approve', value: s.approved || 0, color: REC_COLORS.approve },
+    { key: 'decline', value: s.declined || 0, color: REC_COLORS.decline },
+    { key: 'refer',   value: s.referred || 0, color: REC_COLORS.refer   },
+    { key: 'other',   value: other,            color: REC_COLORS.other   },
+  ];
+  const total = s.total || 0;
+  if (total === 0) { document.getElementById('donut-wrap').innerHTML = '<div style="color:var(--text-3);font-style:italic">No data</div>'; return; }
+
+  const legend = slices.map(sl => `
+    <div class="legend-row">
+      <div class="legend-dot" style="background:${sl.color}"></div>
+      <span style="color:var(--text-2)">${REC_LABELS[sl.key]}</span>
+      <span class="legend-val">${sl.value}</span>
+    </div>`).join('');
+
+  document.getElementById('donut-wrap').innerHTML =
+    donutSVG(slices, total) + `<div class="donut-legend">${legend}</div>`;
+}
+
+/* ── LOB Bar Chart ── */
+function renderLOB(lobs) {
+  if (!lobs.length) { document.getElementById('lob-rows').innerHTML = '<div style="color:var(--text-3);font-style:italic">No data</div>'; return; }
+  const maxCount = Math.max(...lobs.map(l => l.count), 1);
+  const html = lobs.map(l => {
+    const ap = l.count > 0 ? l.approved / l.count : 0;
+    const dc = l.count > 0 ? l.declined / l.count : 0;
+    const re = l.count > 0 ? l.referred / l.count : 0;
+    const risk = l.avg_risk_score != null ? `<span style="font-size:.72rem;color:var(--text-3);margin-left:6px">${l.avg_risk_score}</span>` : '';
+    return `<div class="lob-row">
+      <div class="lob-name">${lobLabel(l.line_of_business)}</div>
+      <div class="lob-bar-track" title="${l.approved} approve · ${l.declined} decline · ${l.referred} refer">
+        <div class="lob-seg" style="width:${ap*100}%;background:var(--green-600);opacity:.85"></div>
+        <div class="lob-seg" style="width:${dc*100}%;background:var(--red-700);opacity:.85"></div>
+        <div class="lob-seg" style="width:${re*100}%;background:var(--amber-700);opacity:.85"></div>
+      </div>
+      <div class="lob-count">${l.count}${risk}</div>
+    </div>`;
+  }).join('');
+  const legend = `<div style="display:flex;gap:16px;margin-bottom:14px;font-size:.72rem;color:var(--text-2)">
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green-600);margin-right:4px;vertical-align:middle"></span>Approve</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--red-700);margin-right:4px;vertical-align:middle"></span>Decline</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--amber-700);margin-right:4px;vertical-align:middle"></span>Refer</span>
+  </div>`;
+  document.getElementById('lob-rows').innerHTML = legend + html;
+}
+
+/* ── Table ── */
+function applyFilters() {
+  const q   = (document.getElementById('search-input').value || '').toLowerCase();
+  const rec = document.getElementById('filter-rec').value;
+  const lob = document.getElementById('filter-lob').value;
+
+  filteredItems = allItems.filter(r => {
+    if (q && !r.applicant_name.toLowerCase().includes(q) && !r.application_id.includes(q) && !r.applicant_id.toLowerCase().includes(q)) return false;
+    if (rec === 'null' && r.recommendation != null) return false;
+    if (rec && rec !== 'null' && r.recommendation !== rec) return false;
+    if (lob && r.line_of_business !== lob) return false;
+    return true;
+  });
+
+  sortItems();
+  currentPage = 1;
+  renderTable();
+}
+
+function sortBy(col) {
+  if (sortCol === col) sortDir *= -1;
+  else { sortCol = col; sortDir = -1; }
+  sortItems();
+  renderTable();
+}
+
+function sortItems() {
+  filteredItems.sort((a, b) => {
+    let va = a[sortCol], vb = b[sortCol];
+    if (va == null) va = sortDir === 1 ? Infinity : -Infinity;
+    if (vb == null) vb = sortDir === 1 ? Infinity : -Infinity;
+    if (typeof va === 'string') return va.localeCompare(vb) * sortDir;
+    return (va - vb) * sortDir;
+  });
+  // Update sort indicators
+  document.querySelectorAll('.cases-table th span[id^="sort-"]').forEach(el => el.textContent = '');
+  const el = document.getElementById(`sort-${sortCol}`);
+  if (el) el.textContent = sortDir === -1 ? ' ↓' : ' ↑';
+}
+
+function renderTable() {
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page  = filteredItems.slice(start, start + PAGE_SIZE);
+  const tbody = document.getElementById('cases-tbody');
+
+  document.getElementById('table-count').textContent =
+    `${filteredItems.length} of ${totalFromServer} cases`;
+
+  if (!page.length) {
+    tbody.innerHTML = `<tr class="loading-row"><td colspan="8">No cases match the current filters.</td></tr>`;
+    document.getElementById('pagination').style.display = 'none';
+    return;
+  }
+
+  tbody.innerHTML = page.map(r => {
+    const rec = r.reviewer_decision || r.recommendation || '';
+    const overrideDot = r.reviewer_decision && r.reviewer_decision !== r.recommendation
+      ? `<span class="override-dot" title="Human override: ${r.reviewer_decision}"></span>` : '';
+    const recBadge = rec
+      ? `<span class="badge b-${rec}">${rec}</span>${overrideDot}`
+      : `<span style="color:var(--text-3);font-size:.75rem">—</span>`;
+
+    const risk = r.composite_risk_score != null ? r.composite_risk_score.toFixed(1) : null;
+    const riskCls = risk == null ? '' : parseFloat(risk) < 50 ? 'risk-lo' : parseFloat(risk) < 75 ? 'risk-md' : 'risk-hi';
+    const riskBadge = risk ? `<span class="risk-pill ${riskCls}">${risk}</span>` : '—';
+
+    const status = r.run_status || r.application_status || 'unknown';
+    const statusBadge = `<span class="badge b-${status}">${status.replace(/_/g,' ')}</span>`;
+
+    const blocker = r.blocker_rules_failed ? `<span class="flag-icon" title="Blocker rule triggered">🚫</span>` : '';
+    const hrFlag  = r.human_review_required && !r.reviewer_decision ? `<span class="flag-icon" title="Pending human review">⚠️</span>` : '';
+
+    const face = r.face_amount != null ? '$' + Number(r.face_amount).toLocaleString() : '—';
+    const subAt = r.submitted_at ? new Date(r.submitted_at).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+
+    return `<tr class="clickable" onclick="openCase('${r.application_id}')">
+      <td>
+        <div style="font-weight:600">${h(r.applicant_name)}</div>
+        <div class="mono" style="color:var(--text-3)">${h(r.applicant_id)}</div>
+      </td>
+      <td><span class="mono" style="color:var(--brand-600)">${lobLabel(r.line_of_business)}</span></td>
+      <td><span class="mono">${face}</span></td>
+      <td>${recBadge}${blocker}${hrFlag}</td>
+      <td>${riskBadge}</td>
+      <td>${statusBadge}</td>
+      <td style="color:var(--text-2);font-size:.78rem">${subAt}</td>
+      <td><a href="index.html?app=${r.application_id}" onclick="event.stopPropagation()" style="font-size:.75rem;color:var(--brand-500);text-decoration:none;font-weight:600">Open →</a></td>
+    </tr>`;
+  }).join('');
+
+  renderPagination();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(filteredItems.length / PAGE_SIZE);
+  const pag = document.getElementById('pagination');
+  if (totalPages <= 1) { pag.style.display = 'none'; return; }
+  pag.style.display = 'flex';
+
+  const start = (currentPage - 1) * PAGE_SIZE + 1;
+  const end   = Math.min(currentPage * PAGE_SIZE, filteredItems.length);
+  document.getElementById('page-info').textContent = `Showing ${start}–${end} of ${filteredItems.length}`;
+
+  const btns = document.getElementById('page-btns');
+  let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>← Prev</button>`;
+  for (let p = 1; p <= totalPages; p++) {
+    if (totalPages > 7 && Math.abs(p - currentPage) > 2 && p !== 1 && p !== totalPages) {
+      if (p === 2 || p === totalPages - 1) html += `<span style="padding:5px 4px;color:var(--text-3)">…</span>`;
+      continue;
+    }
+    html += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>Next →</button>`;
+  btns.innerHTML = html;
+}
+
+function goPage(p) {
+  const totalPages = Math.ceil(filteredItems.length / PAGE_SIZE);
+  if (p < 1 || p > totalPages) return;
+  currentPage = p;
+  renderTable();
+  window.scrollTo({ top: document.querySelector('.table-wrap').offsetTop - 20, behavior: 'smooth' });
+}
+
+function openCase(id) {
+  window.location.href = `index.html?app=${id}`;
+}
+
+/* ── Helpers ── */
+function set(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
+function h(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function lobLabel(lob) {
+  return { term_life:'Term Life', whole_life:'Whole Life', ul:'UL', iul:'IUL', gul:'GUL', vul:'VUL' }[lob] || (lob||'—');
+}
+
+/* ── Init ── */
+loadAll();
+// Auto-refresh every 30 seconds
+setInterval(loadAll, 30000);
+</script>
+</body>
+</html>

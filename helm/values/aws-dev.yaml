@@ -1,0 +1,17 @@
+# Dev environment Helm values overlay.
+# Used for all three app charts: helm upgrade ... -f helm/values/dev.yaml
+
+externalSecrets:
+  secretsPrefix: dev
+
+env:
+  ENVIRONMENT: dev
+  LANGSMITH_PROJECT: dev-underwriting-agent
+
+  MIB_BASE_URL: http://mock-services:8003
+  RX_CHECK_BASE_URL: http://mock-services:8003
+  HEALTH_PROFILE_BASE_URL: http://mock-services:8003
+  FINANCIAL_REVIEW_BASE_URL: http://mock-services:8003
+  LIFE_HISTORY_BASE_URL: http://mock-services:8003
+  OFAC_BASE_URL: http://mock-services:8003/ofac
+  RULES_BASE_URL: http://mock-services:8003

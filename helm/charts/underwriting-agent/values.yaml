@@ -1,0 +1,112 @@
+# ── Image ─────────────────────────────────────────────────────────────────────
+image:
+  repository: ""   # <ecr_registry>/underwriting-agent
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# ── Deployment ────────────────────────────────────────────────────────────────
+replicaCount: 2
+
+nodeSelector:
+  role: application
+
+# ── Service (health + metrics only — no external traffic) ────────────────────
+# The agent does not serve user requests. Port 8001 exposes /health and /metrics
+# for Prometheus scraping and ALB health checks only.
+service:
+  type: ClusterIP
+  port: 8001
+
+# ── HPA ───────────────────────────────────────────────────────────────────────
+# Agent is memory-bound (LLM responses, LangGraph state). CPU spikes during
+# LLM post-processing. Scale at 60% CPU to stay ahead of queue build-up.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 60
+
+# ── Resources ─────────────────────────────────────────────────────────────────
+# Agent needs significantly more memory than the API — LLM responses, LangGraph
+# state, and multiple concurrent tool call payloads all live in memory.
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: 2000m
+    memory: 2Gi
+
+# ── Probes ────────────────────────────────────────────────────────────────────
+# Longer initialDelay — the agent waits for Redis connection before ready.
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8001
+  initialDelaySeconds: 30
+  periodSeconds: 20
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8001
+  initialDelaySeconds: 15
+  periodSeconds: 10
+  failureThreshold: 3
+
+# ── Environment (non-sensitive) ───────────────────────────────────────────────
+env:
+  ENVIRONMENT: production
+  LOG_LEVEL: INFO
+  ANTHROPIC_MODEL: claude-sonnet-4-6
+  ANTHROPIC_MAX_TOKENS: "2048"
+  OPENAI_EMBEDDING_MODEL: text-embedding-3-small
+  OPENAI_EMBEDDING_DIMENSIONS: "1536"
+  MAX_WORKFLOW_ITERATIONS: "3"
+  HUMAN_REVIEW_CONFIDENCE_THRESHOLD: "0.72"
+  HUMAN_REVIEW_RISK_SCORE_THRESHOLD: "85.0"
+  RAG_TOP_K_SEMANTIC: "20"
+  RAG_TOP_K_KEYWORD: "20"
+  RAG_TOP_N_FINAL: "8"
+  RAG_RRF_K: "60"
+  TASK_QUEUE_VISIBILITY_TIMEOUT: "300"
+  LANGCHAIN_TRACING_V2: "true"
+  LANGSMITH_PROJECT: prod-underwriting-agent
+  # Internal service URLs — use K8s ClusterIP service names
+  MIB_BASE_URL: http://mock-services:8003
+  RX_CHECK_BASE_URL: http://mock-services:8003
+  HEALTH_PROFILE_BASE_URL: http://mock-services:8003
+  FINANCIAL_REVIEW_BASE_URL: http://mock-services:8003
+  LIFE_HISTORY_BASE_URL: http://mock-services:8003
+  OFAC_BASE_URL: http://mock-services:8003/ofac
+  RULES_BASE_URL: http://mock-services:8003
+  RETRIEVAL_BASE_URL: http://document-ingestion:8002
+
+# ── External Secrets ──────────────────────────────────────────────────────────
+externalSecrets:
+  secretStoreName: aws-secrets-manager
+  refreshInterval: 1h
+  secretsPrefix: production
+  secrets:
+    - secretManagerPath: underwriting/db-credentials
+      k8sSecretKey: DATABASE_URL
+      property: connection_string
+    - secretManagerPath: underwriting/redis
+      k8sSecretKey: REDIS_URL
+      property: redis_url
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: ANTHROPIC_API_KEY
+      property: anthropic_api_key
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: OPENAI_API_KEY
+      property: openai_api_key
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: LANGSMITH_API_KEY
+      property: langsmith_api_key
+
+# ── Service Account (IRSA) ────────────────────────────────────────────────────
+serviceAccount:
+  create: true
+  name: underwriting-agent
+  iamRoleArn: ""

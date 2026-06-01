@@ -1,0 +1,187 @@
+# Term Life Product Guidelines 2024
+
+Acme Life Insurance Company — Individual Life Division
+Product Form: TL-2024-001 | Effective: January 1, 2024
+Line of Business: Term Life Insurance
+
+---
+
+## § 1. Product Overview
+
+### § 1.1 Product Description
+
+Acme Life Term Life Insurance provides level death benefit coverage for a specified policy period (term). The Face Amount and premium remain level throughout the selected term. At term expiration, the policy may be renewed (subject to then-current age rates) or converted to a permanent policy without evidence of insurability up to age 65.
+
+Available term periods: 10-year, 15-year, 20-year, 25-year, and 30-year.
+
+Minimum Face Amount: $100,000
+Maximum Face Amount: $10,000,000 (amounts above $5,000,000 require Chief Underwriter approval)
+
+### § 1.2 Target Market
+
+This product is designed for applicants who need income replacement coverage for working years, mortgage protection, business key-person coverage, or buy-sell agreement funding.
+
+Preferred applicants: Ages 20–55, non-nicotine users, BMI 18–29, no significant medical history.
+
+---
+
+## § 2. Underwriting Classes and Rates
+
+### § 2.1 Underwriting Class Definitions
+
+| Underwriting Class | Description |
+|---|---|
+| Preferred Plus   | Best non-nicotine rate class; excellent health, family history, and lifestyle |
+| Preferred        | Non-nicotine; good health; minor elevation in one or two build/lab criteria |
+| Standard Plus    | Non-nicotine; standard-plus health criteria met |
+| Standard         | Non-nicotine; standard health criteria met; no significant impairment |
+| Standard Tobacco | Current or former nicotine user (within 12 months); standard health criteria |
+| Preferred Tobacco| Current or former nicotine user; preferred health criteria |
+| Substandard (Table-Rated) | Elevated risk; rated A through P; extra premium applies |
+| Decline          | Risk does not meet minimum acceptability standards |
+
+### § 2.2 Preferred Plus Criteria (all criteria must be met)
+
+- Nicotine Status: Never-user or former user with no use for 5+ years
+- Build: BMI 18.0–26.9
+- Blood Pressure: ≤125/80 mmHg; no antihypertensive medication
+- Cholesterol: Total ≤220 mg/dL; Total/HDL ratio ≤3.5
+- Hemoglobin A1c: ≤5.6%
+- Family History: No cardiovascular disease or cancer in either parent before age 60
+- No hazardous avocations (skydiving, base jumping) unless rider purchased
+- No mental health or substance abuse treatment in past 5 years
+
+### § 2.3 Standard Criteria (baseline acceptance)
+
+- Nicotine Status: Non-nicotine for at least 12 months
+- Build: BMI 17.0–33.9
+- Blood Pressure: ≤145/90 mmHg; stable on one antihypertensive medication
+- No insulin-dependent diabetes (non-insulin diabetes may qualify with table rating)
+- No Class III or IV heart disease; no myocardial infarction in past 5 years
+- No active malignancy; cancer history evaluated by type, stage, and time since treatment
+
+### § 2.4 Table Rating Schedule
+
+Each table step equals an additional 25% of the Standard annual premium rate:
+
+| Table | Extra Premium | Typical Conditions |
+|---|---|---|
+| A | +25%  | Mild controlled hypertension; slightly elevated BMI |
+| B | +50%  | Moderate controlled hypertension; mild sleep apnea |
+| C | +75%  | Well-controlled Type 2 diabetes (no complications) |
+| D | +100% | Type 2 diabetes with mild complications; history of TIA |
+| E | +125% | Multiple comorbidities; cancer in remission 5+ years |
+| F | +150% | Significant cardiovascular history; mild COPD |
+| H | +200% | Multiple cardiac risk factors; significant cancer history |
+| J | +250% | Major organ impairment; cardiac event < 5 years |
+| L | +300% | Severe impairment; reduced life expectancy |
+| P | +400% | Maximum substandard; near-decline risk profile |
+
+### § 2.5 Flat Extra Premium
+
+A flat extra premium (per $1,000 Face Amount per year) covers temporary elevated mortality:
+
+- Recent cancer remission (< 5 years): $5–$20 per $1,000/year
+- Aviation (private pilot): $2.50–$7.50 per $1,000/year
+- Hazardous occupation: $3.00–$15.00 per $1,000/year
+
+---
+
+## § 3. Nicotine and Tobacco Underwriting
+
+### § 3.1 Definition of Nicotine User
+
+An applicant is classified as a nicotine/tobacco user if, within the past 12 months, they have used cigarettes, cigars, pipes, smokeless tobacco, electronic cigarettes, vaping devices, nicotine replacement therapy, or nicotine pouches.
+
+Former users who have been nicotine-free for 12+ months may qualify for non-tobacco rates subject to a cotinine urine test result of < 200 ng/mL.
+
+### § 3.2 Tobacco Rate Surcharge
+
+Tobacco rate classes carry approximately 2–3× the premium of corresponding non-tobacco classes for ages 30–50. Applicants who test positive for nicotine during a paramedical exam but stated non-use on the application are reclassified to the tobacco rate schedule. False nicotine disclosure may constitute material misrepresentation and grounds for rescission.
+
+---
+
+## § 4. Financial Underwriting and STOLI Risk
+
+### § 4.1 Income Multiple Guidelines
+
+| Applicant Age | Maximum Income Multiple |
+|---|---|
+| Under 40  | 30× annual earned income |
+| 40–49     | 25× annual earned income |
+| 50–59     | 15× annual earned income |
+| 60–65     | 10× annual earned income |
+| Over 65   | 5× annual earned income |
+
+### § 4.2 STOLI Detection
+
+Stranger-Originated Life Insurance (STOLI) refers to arrangements in which a third party with no insurable interest induces an individual to apply for life insurance with the intent of transferring the policy. Red flags: third party paying premiums, face amount exceeding income multiples, policy issued to a trust with unknown beneficiaries, life settlement broker involvement at origination, applicant age 70+ with high face amount and limited assets.
+
+Applications flagged for STOLI are referred to the Special Investigations Unit and will not be issued pending investigation.
+
+---
+
+## § 5. Medical Underwriting Requirements
+
+### § 5.1 Requirement Matrix
+
+| Face Amount | Age < 40 | Age 40–49 | Age 50–59 | Age 60+ |
+|---|---|---|---|---|
+| $100K–$249K | Application + MIB + Rx Check | Application + MIB + Rx Check | Para-exam | Para-exam + APS |
+| $250K–$499K | Application + MIB + Rx Check | Para-exam | Para-exam + blood/urine | Para-exam + APS |
+| $500K–$999K | Para-exam | Para-exam + blood/urine | Para-exam + APS | Para-exam + APS + ECG |
+| $1M–$2.99M  | Para-exam + blood/urine | Para-exam + APS | Para-exam + APS + ECG | Full workup + Chief UW |
+| $3M+        | Para-exam + APS + ECG | Full workup + Chief UW | Full workup + Chief UW | Chief Underwriter referral |
+
+### § 5.2 MIB Report
+
+An MIB inquiry is required on all applications. Inconsistencies between MIB codes and application disclosures must be resolved via APS before issuing.
+
+### § 5.3 Rx Check
+
+An Rx Check (prescription drug database inquiry) is required on all applications with Face Amount $100,000 or above. Undisclosed medications indicating a significant medical condition constitute potential material misrepresentation.
+
+---
+
+## § 6. Underwriting Decision Outputs
+
+- **Approve — Standard or Better**: Issue at offered underwriting class and premium
+- **Approve — Rated**: Issue with table rating and/or flat extra
+- **Refer to Human Underwriter**: Cases outside automated rules; borderline table ratings
+- **Decline**: Risk does not meet minimum acceptability standards
+
+Mandatory human review triggers: OFAC match, STOLI flag, Face Amount ≥ $5M, applicant age ≥ 70, cancer history within 5 years, cardiac event within 5 years.
+
+---
+
+## § 7. Available Riders
+
+- **Waiver of Premium** (WP): Waives premium on total disability; available to age 60
+- **Accidental Death Benefit** (ADB): Doubles Face Amount on accidental death
+- **Child Term Rider** (CTR): $10,000 per child unit, ages 15 days to 25 years
+- **Return of Premium** (ROP): Returns 100% of base premiums if insured survives term
+- **Chronic Illness Rider** (CIR): Accelerated Death Benefit for chronic illness
+- **Terminal Illness Rider** (TIR): Accelerated 50% of Death Benefit on terminal diagnosis
+- **Conversion Rider**: Converts to permanent policy without new underwriting up to age 65
+
+---
+
+## § 8. Exclusions
+
+### § 8.1 Suicide Exclusion
+
+If the Insured dies by suicide within two (2) years from the Policy Effective Date, the Company's liability is limited to a return of premiums paid.
+
+### § 8.2 Material Misrepresentation
+
+This policy is contestable for two years from the Policy Effective Date.
+
+### § 8.3 War Exclusion
+
+Death resulting directly from war, declared or undeclared, is excluded.
+
+---
+
+## § 9. State-Specific Provisions
+
+The following states require policy modifications or additional disclosures: California (CA-TL-01), New York (NY-TL-01), Texas (TX-TL-01), Florida (FL-TL-01). In any state where a provision of this policy conflicts with applicable state insurance law, the state law provision shall govern.

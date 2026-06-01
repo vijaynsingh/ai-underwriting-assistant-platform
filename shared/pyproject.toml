@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "underwriting-shared"
+version = "0.1.0"
+description = "Shared types, models, logging, and metrics for the AI Underwriting Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "structlog>=24.1",
+    "prometheus-client>=0.20",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/underwriting_shared"]
+
+[tool.uv.sources]
+# No external sources; package is installed from the local path.
+# During Docker build: COPY shared/ /shared/ && uv pip install --system /shared/
+# During local dev:    uv pip install -e ./shared  (from project root)

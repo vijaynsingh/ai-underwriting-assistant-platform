@@ -1,0 +1,14 @@
+# Mounts the Grafana dashboard JSON (built in Phase 6) into a ConfigMap so
+# Grafana's dashboard provisioner can load it automatically at startup.
+# The dashboardsConfigMaps key in values.yaml wires this ConfigMap to Grafana.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: underwriting-grafana-dashboards
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: observability
+    grafana_dashboard: "1"
+data:
+  underwriting_dashboard.json: |
+    {{- .Files.Get "dashboards/underwriting_dashboard.json" | nindent 4 }}

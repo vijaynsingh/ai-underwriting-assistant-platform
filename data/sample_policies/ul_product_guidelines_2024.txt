@@ -1,0 +1,280 @@
+UNIVERSAL LIFE (UL) PRODUCT GUIDELINES
+Effective Date: January 1, 2024
+Product Line: Universal Life Insurance
+Version: 2024-01
+
+================================================================================
+§1 PRODUCT OVERVIEW
+================================================================================
+
+§1.1 Product Description
+Universal Life (UL) insurance provides permanent life insurance coverage with
+flexible premiums and adjustable death benefits. The cash value earns interest
+at the current declared rate, subject to a guaranteed minimum interest rate
+(GMIR) of 2.0% annually. UL is distinct from IUL in that credited interest
+is based on a declared rate set by the company, not linked to an equity index.
+The policyholder has the ability to adjust premium payments and face amounts
+subject to the underwriting and contract provisions below.
+
+§1.2 Current Declared Interest Rate
+  Current declared rate: 4.25% (as of January 1, 2024; subject to quarterly change)
+  Guaranteed minimum interest rate (GMIR): 2.0%
+
+§1.3 Flexible Premium Structure
+  Planned periodic premium: The amount and frequency the policyholder elects at issue.
+  Minimum premium: The amount required to keep the policy in force; equal to monthly
+    deductions for the current month.
+  Target premium: The amount that, if paid annually, is expected to maintain coverage
+    at the current declared rate through the insured's age 100.
+  Maximum premium: Subject to IRS corridor test (IRC §7702) to maintain qualification
+    as life insurance.
+
+================================================================================
+§2 ELIGIBILITY REQUIREMENTS
+================================================================================
+
+§2.1 Issue Age
+  Minimum issue age: 18
+  Maximum issue age: 70
+  Policies issued after age 65 require additional financial justification and
+  a review by a licensed senior underwriter.
+  Policies will not be issued to individuals who have attained age 71 at application.
+
+§2.2 Citizenship and Residency
+  Applicants must be U.S. citizens or lawful permanent residents.
+  Non-resident aliens are not eligible for this product.
+  Coverage is subject to state availability — certain states have additional requirements.
+
+§2.3 Coverage Amount Limits
+  Minimum face amount: $25,000
+  Standard maximum face amount: $5,000,000
+  Face amounts above $5,000,000 require senior underwriter review and financial
+  documentation (see §4.3).
+
+§2.4 Benefit Period
+  UL is a permanent (lifetime) product. Coverage remains in force as long as the
+  policy has sufficient cash value to cover monthly deductions, or the policyholder
+  funds the policy to maturity.
+
+================================================================================
+§3 MEDICAL UNDERWRITING STANDARDS
+================================================================================
+
+§3.1 Underwriting Classes
+  Preferred Plus Non-Tobacco: Best available rate; most stringent health criteria
+  Preferred Non-Tobacco: Above-average health profile
+  Standard Plus Non-Tobacco: Slightly above average health
+  Standard Non-Tobacco: Average health; base rate table
+  Preferred Tobacco: Best rate for current tobacco users
+  Standard Tobacco: Average risk for current tobacco users
+  Substandard (Table Rated): Table A through Table P; 25% extra mortality per table
+  Decline: Does not meet minimum insurability requirements
+
+§3.2 Build Chart and Mortality Tables
+  The applicant's height-to-weight ratio is evaluated against the company build chart.
+  Maximum weights for Preferred Plus classification (selected heights):
+    5'6" (66 in): Max 165 lbs
+    5'8" (68 in): Max 175 lbs
+    5'10" (70 in): Max 185 lbs
+    6'0" (72 in): Max 196 lbs
+    6'2" (74 in): Max 208 lbs
+
+  BMI thresholds:
+    BMI < 30.0: May qualify for Preferred or Preferred Plus (other criteria permitting)
+    BMI 30.0–34.9: Standard Plus or Standard; additional build questionnaire required
+    BMI 35.0–39.9: Eligible for Standard or Substandard; table rating likely
+    BMI 40.0–44.9: Substandard; minimum Table D rating; senior underwriter required
+    BMI ≥ 45.0: Decline. Does not meet minimum insurability requirements.
+
+§3.3 Preferred Plus Criteria (All Must Be Satisfied)
+  a) No tobacco or nicotine use within the past 5 years
+  b) No personal history of cancer, heart attack, stroke, or type 1 or 2 diabetes
+  c) No immediate family history of coronary artery disease or cancer before age 60
+  d) Blood pressure at examination: ≤ 130/80 mmHg
+  e) Total cholesterol: ≤ 220 mg/dL; cholesterol/HDL ratio ≤ 4.5
+  f) No current prescription for insulin, anticoagulants, or chemotherapy agents
+  g) BMI within Preferred Plus build chart range
+  h) No participation in hazardous activities listed in §5.3
+
+§3.4 Examination Requirements by Face Amount
+  $0–$249,999: Paramedical exam (blood profile, urinalysis)
+  $250,000–$999,999: Full blood profile, urinalysis; EKG required if age 45 or older
+  $1,000,000–$2,499,999: Full exam, EKG, APS required; treadmill stress test if age 50+
+  $2,500,000 and above: Full exam, all above, echocardiogram, financial documentation
+
+§3.5 Tobacco Use Classification
+  Tobacco and nicotine products include: cigarettes, cigars, pipe tobacco, chewing
+  tobacco, snuff, hookah, electronic cigarettes (with nicotine), and nicotine patches
+  or gum used other than as directed for cessation.
+  Any use within the past 12 months requires classification under tobacco rates.
+  Former users (tobacco-free 12–35 months): Standard Non-Tobacco rates available
+    after 12 months of confirmed cessation via cotinine testing.
+  Former users (tobacco-free 36+ months): Preferred Non-Tobacco rates available
+    upon clean cotinine test.
+  Misrepresentation of tobacco status is grounds for policy rescission during
+  the contestability period (24 months from issue date).
+
+================================================================================
+§4 FINANCIAL UNDERWRITING GUIDELINES
+================================================================================
+
+§4.1 Financial Justification (Income Multiple)
+  Life insurance proceeds must have a financially justifiable basis. The total
+  life insurance in force (all carriers combined) must not exceed the applicable
+  income multiple:
+
+  Age 18–40: Maximum 25× annual earned income
+  Age 41–50: Maximum 20× annual earned income
+  Age 51–60: Maximum 15× annual earned income
+  Age 61–70: Maximum 10× annual earned income or documented estate/business need
+
+  For applicants with income primarily from investments, net worth multiples apply:
+  Ages 18–50: Maximum 5× net worth
+  Ages 51–70: Maximum 3× net worth
+
+  Applications exceeding these multiples must be accompanied by a detailed financial
+  justification letter from the applicant or their financial advisor.
+
+§4.2 Existing Insurance Documentation
+  When new coverage is applied for, all existing life insurance policies must be
+  disclosed on the application (carrier, face amount, issue date). Undisclosed
+  policies discovered post-issue are grounds for contestability review.
+  If replacement of existing coverage is indicated, the Replacement Notice
+  (Form LI-REPL-001) is required and replacement underwriting standards apply.
+
+§4.3 Jumbo and Super-Jumbo Limits
+  Jumbo ($3,000,000–$9,999,999): Senior underwriter review required.
+    Documents required: Most recent 2 years federal income tax returns,
+    current net worth statement, business-purpose explanation if applicable.
+  Super-Jumbo ($10,000,000 and above): Home Office underwriter approval required.
+    Additional requirements: CPA-prepared net worth statement, estate planning
+    attorney letter, multi-year financial projections.
+
+§4.4 STOLI Detection and Prevention
+  The following patterns trigger mandatory referral to the Special Investigations Unit:
+  a) Third-party premium financing with unrelated investors
+  b) Beneficiary designated as a trust, LLC, or individual with no insurable interest
+  c) More than two life insurance applications from same applicant within 12 months
+  d) Income-to-face-amount ratio suggesting financial overinsurance
+  e) Pattern of policy lapsing after the two-year contestability period
+  Applications exhibiting two or more STOLI indicators will not be bound pending
+  SIU review. Binding confirmation requires SIU clearance letter.
+
+================================================================================
+§5 NON-MEDICAL UNDERWRITING FACTORS
+================================================================================
+
+§5.1 Occupation Classification
+  Occupation risk is assessed on a four-class scale. The underwriter assigns a
+  flat extra or table rating based on the occupational risk class.
+  Class 1 (low risk — standard office, professional, retail): No occupational loading
+  Class 2 (moderate risk — construction, transportation, manufacturing): $2.50/$1,000 flat extra
+  Class 3 (elevated risk — commercial trucking, law enforcement, firefighting): $5.00/$1,000
+  Class 4 (high risk — commercial fishing, logging, oil rig, mining): $10.00/$1,000+
+  Occupation must be verified; inconsistencies between stated and actual occupation
+  are flagged for SIU referral.
+
+§5.2 Aviation Activities
+  Fare-paying commercial airline passenger: No underwriting impact
+  Private pilot (FAA private certificate, VFR only, <50 hours/year): $2.50/$1,000 flat extra
+  Private pilot (FAA private certificate, IFR or >50 hours/year): $5.00/$1,000 flat extra
+  Commercial/ATP certificate holders: Individual underwriting; flat extra or rate-up
+  Ultralight / experimental aircraft: Exclusion rider or decline at underwriter discretion
+
+§5.3 Hazardous Occupation and Activity Guidelines
+  Auto-decline activities (policy will not be issued):
+    - BASE jumping (building, antenna, span, earth)
+    - Wingsuit flying or proximity flying
+    - Solo high-altitude mountaineering (peaks above 20,000 ft / 6,096 m)
+    - Cave diving or technical cave diving
+
+  Flat extra required (applicant must be insurable in all other respects):
+    Activity                             Annual Flat Extra per $1,000 Face Amount
+    ─────────────────────────────────────────────────────────────────────────────
+    Recreational skydiving (≤24 jumps/yr)  $3.75
+    Recreational skydiving (>24 jumps/yr)  $7.50
+    Rock climbing / sport climbing         $2.50–$5.00
+    Scuba diving (recreational, ≤100 ft)   $2.50
+    Scuba diving (technical, >100 ft)      $5.00
+    Amateur auto/motorcycle racing         $5.00
+    Competitive martial arts / MMA         $5.00
+    Hang gliding / paragliding             $5.00
+
+  Flat extra reviewed annually. Removed upon written confirmation of cessation
+  of the activity for at least 24 consecutive months.
+
+================================================================================
+§6 UNDERWRITING DECISIONS
+================================================================================
+
+§6.1 Decision Turnaround Standards
+  Non-medical (reflexive): Same-day for face amounts ≤$249,999; clean history
+  Standard review: 3–5 business days after all requirements received
+  Complex review (APS, labs, financial): 10–15 business days
+  Jumbo / Super-Jumbo: 15–25 business days
+
+§6.2 Substandard Offer Options
+  Table Rating: Premium surcharge of 25% per table letter above Standard.
+    Table A: 25% extra  |  Table B: 50% extra  |  Table C: 75% extra
+    Table D: 100% extra |  Table H: 200% extra |  Table L: 300% extra
+    Table P: 400% extra
+  Flat Extra: Per-$1,000 annual charge added to standard or table-rated premium.
+    Removed when underlying impairment resolves or waiting period expires.
+  Exclusion Rider: Coverage issued but specific cause of death (e.g., aviation,
+    hazardous activity) excluded from benefit payment.
+  Modified Offer: Reduced face amount or changed product to achieve an insurable risk.
+  Postpone: Risk cannot be evaluated at this time; reapply in N months (e.g., post-surgery).
+  Decline: Risk does not meet minimum standards; coverage cannot be offered.
+
+§6.3 Absolute Decline Criteria
+  The following require a mandatory decline decision regardless of other factors:
+  a) Active malignant neoplasm or cancer not in full remission (5-year rule)
+  b) End-stage renal, hepatic, cardiac, or pulmonary failure
+  c) HIV-positive status (note: HIV-negative individuals on PrEP may qualify)
+  d) ALS (amyotrophic lateral sclerosis), Huntington's Disease, or Prion disease
+  e) OFAC / SDN sanctions match — mandatory federal compliance
+  f) Issue age outside the range specified in §2.1
+  g) BMI ≥ 45.0 (§3.2)
+  h) Participation in auto-decline activities (§5.3)
+  i) Known material misrepresentation or fraudulent application
+
+§6.4 Human Review Triggers
+  The following conditions require referral to a licensed underwriter before an
+  automated system may render a binding decision:
+  a) Composite risk score ≥ 85/100 from any scoring model
+  b) AI confidence score < 72%
+  c) Table D or above rating indicated by medical history
+  d) Jumbo or Super-Jumbo face amount (§4.3)
+  e) Active replacement with adverse change in health since last application
+  f) Two or more STOLI indicators present (§4.4)
+  g) Policy retrieval system failure or degraded context (incomplete guidelines available)
+  h) Any application where the automated and human risk signals conflict materially
+
+================================================================================
+§7 POLICY ADMINISTRATION PROVISIONS
+================================================================================
+
+§7.1 Contestability and Suicide Exclusion
+  Contestability period: 24 months from policy issue date.
+  During the contestability period, the company may investigate and rescind coverage
+  for material misrepresentation on the application.
+  Suicide exclusion: If the insured dies by suicide within 24 months of the issue
+  date, the death benefit is limited to the premiums paid, without interest.
+
+§7.2 Grace Period and Lapse
+  Grace period: 60 days from the premium due date.
+  If the policy lapses due to insufficient cash value, the policyowner has 5 years
+  to reinstate by paying overdue charges plus evidence of insurability.
+  Reinstatement after lapse requires a new paramedical exam and satisfactory
+  evidence of insurability at the underwriting class originally issued.
+
+§7.3 Policy Loans
+  Policyowners may borrow up to 90% of net cash surrender value.
+  Loan interest rate: 6.0% annually (fixed); credited rate on loaned portion: 4.25%.
+  Unpaid loans reduce the death benefit dollar-for-dollar.
+  Policy loans do not require repayment; however, if the loan balance plus accrued
+  interest exceeds the cash surrender value, the policy will lapse.
+
+================================================================================
+END OF DOCUMENT
+================================================================================

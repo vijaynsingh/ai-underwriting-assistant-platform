@@ -1,0 +1,2089 @@
+[
+  {
+    "id": "gc-life-001",
+    "schema_version": 2,
+    "case_name": "term_life_preferred_plus_approve",
+    "tags": ["lob:term_life", "scenario:standard_approval", "tier:preferred_plus", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-001",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-001",
+        "name": "James Harrington",
+        "dob": "1984-03-15",
+        "gender": "male",
+        "address": "42 Maple Ave, Austin, TX 78701",
+        "height_inches": 71,
+        "weight_lbs": 175,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "software_engineer",
+        "hazardous_activities": [],
+        "annual_income": 180000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 1000000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_premium"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.85,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-002",
+    "schema_version": 2,
+    "case_name": "term_life_preferred_female_approve",
+    "tags": ["lob:term_life", "scenario:standard_approval", "tier:preferred", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-002",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-002",
+        "name": "Sarah Chen",
+        "dob": "1989-07-22",
+        "gender": "female",
+        "address": "18 Riverside Dr, Portland, OR 97201",
+        "height_inches": 65,
+        "weight_lbs": 130,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "attorney",
+        "hazardous_activities": [],
+        "annual_income": 220000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 2000000.0,
+        "benefit_period_years": 30,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_premium", "accelerated_death_benefit"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.85,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§4.1"]
+    }
+  },
+  {
+    "id": "gc-life-003",
+    "schema_version": 2,
+    "case_name": "term_life_standard_approve",
+    "tags": ["lob:term_life", "scenario:standard_approval", "tier:standard", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-003",
+      "applicant": {
+        "applicant_id": "TEST-STANDARD-001",
+        "name": "Robert Torres",
+        "dob": "1969-11-05",
+        "gender": "male",
+        "address": "305 Oak St, Denver, CO 80203",
+        "height_inches": 70,
+        "weight_lbs": 198,
+        "nicotine_status": "never",
+        "medical_conditions": ["hypertension"],
+        "current_medications": ["lisinopril"],
+        "family_history": [],
+        "occupation": "high_school_teacher",
+        "hazardous_activities": [],
+        "annual_income": 72000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": 15,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.75,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§3.2"]
+    }
+  },
+  {
+    "id": "gc-life-004",
+    "schema_version": 2,
+    "case_name": "whole_life_preferred_approve",
+    "tags": ["lob:whole_life", "scenario:standard_approval", "tier:preferred", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-004",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-003",
+        "name": "Maria Gonzalez",
+        "dob": "1979-04-30",
+        "gender": "female",
+        "address": "92 Sunset Blvd, Miami, FL 33101",
+        "height_inches": 64,
+        "weight_lbs": 135,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "physician",
+        "hazardous_activities": [],
+        "annual_income": 350000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_premium", "chronic_illness_rider"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.85,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-005",
+    "schema_version": 2,
+    "case_name": "whole_life_standard_plus_approve",
+    "tags": ["lob:whole_life", "scenario:standard_approval", "tier:standard_plus", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-005",
+      "applicant": {
+        "applicant_id": "TEST-STANDARD-002",
+        "name": "David Kim",
+        "dob": "1986-09-14",
+        "gender": "male",
+        "address": "7 Birch Lane, Chicago, IL 60601",
+        "height_inches": 69,
+        "weight_lbs": 185,
+        "nicotine_status": "former",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "accountant",
+        "hazardous_activities": [],
+        "annual_income": 95000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 250000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.78,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-006",
+    "schema_version": 2,
+    "case_name": "ul_preferred_approve",
+    "tags": ["lob:ul", "scenario:standard_approval", "tier:preferred", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-006",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-004",
+        "name": "Amanda Foster",
+        "dob": "1982-01-19",
+        "gender": "female",
+        "address": "550 Pine St, Seattle, WA 98101",
+        "height_inches": 66,
+        "weight_lbs": 140,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "financial_advisor",
+        "hazardous_activities": [],
+        "annual_income": 160000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 750000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_monthly_deduction"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.82,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-007",
+    "schema_version": 2,
+    "case_name": "ul_standard_controlled_diabetes_approve",
+    "tags": ["lob:ul", "scenario:standard_approval", "tier:standard", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-007",
+      "applicant": {
+        "applicant_id": "TEST-STANDARD-003",
+        "name": "Carlos Mendez",
+        "dob": "1974-06-28",
+        "gender": "male",
+        "address": "213 Cedar Ave, San Antonio, TX 78201",
+        "height_inches": 68,
+        "weight_lbs": 205,
+        "nicotine_status": "never",
+        "medical_conditions": ["type_2_diabetes_controlled"],
+        "current_medications": ["metformin"],
+        "family_history": [],
+        "occupation": "operations_manager",
+        "hazardous_activities": [],
+        "annual_income": 110000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§3.2"]
+    }
+  },
+  {
+    "id": "gc-life-008",
+    "schema_version": 2,
+    "case_name": "iul_preferred_plus_approve",
+    "tags": ["lob:iul", "scenario:standard_approval", "tier:preferred_plus", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-008",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-005",
+        "name": "Michael Patel",
+        "dob": "1984-11-08",
+        "gender": "male",
+        "address": "1400 Oak Park Dr, Atlanta, GA 30301",
+        "height_inches": 72,
+        "weight_lbs": 180,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "engineer",
+        "hazardous_activities": [],
+        "annual_income": 195000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 1000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit", "chronic_illness_rider"],
+        "index_strategy": "s_p_500_annual_point_to_point",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.87,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3", "§1.2"]
+    }
+  },
+  {
+    "id": "gc-life-009",
+    "schema_version": 2,
+    "case_name": "iul_preferred_female_approve",
+    "tags": ["lob:iul", "scenario:standard_approval", "tier:preferred", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-009",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-006",
+        "name": "Lisa Nakamura",
+        "dob": "1976-02-14",
+        "gender": "female",
+        "address": "89 Elm Street, Boston, MA 02101",
+        "height_inches": 63,
+        "weight_lbs": 128,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "university_professor",
+        "hazardous_activities": [],
+        "annual_income": 130000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_monthly_deduction"],
+        "index_strategy": "blended_index",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.83,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-010",
+    "schema_version": 2,
+    "case_name": "gul_standard_approve",
+    "tags": ["lob:gul", "scenario:standard_approval", "tier:standard", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-010",
+      "applicant": {
+        "applicant_id": "TEST-STANDARD-004",
+        "name": "Thomas Nguyen",
+        "dob": "1969-05-20",
+        "gender": "male",
+        "address": "4420 Pacific Blvd, Los Angeles, CA 90001",
+        "height_inches": 68,
+        "weight_lbs": 195,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": ["hypertension"],
+        "occupation": "retail_manager",
+        "hazardous_activities": [],
+        "annual_income": 85000.0
+      },
+      "coverage_request": {
+        "line_of_business": "gul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.77,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.1"]
+    }
+  },
+  {
+    "id": "gc-life-011",
+    "schema_version": 2,
+    "case_name": "vul_preferred_approve",
+    "tags": ["lob:vul", "scenario:standard_approval", "tier:preferred", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-011",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-007",
+        "name": "Rachel Stewart",
+        "dob": "1986-08-03",
+        "gender": "female",
+        "address": "722 Lexington Ave, New York, NY 10021",
+        "height_inches": 67,
+        "weight_lbs": 145,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "investment_banker",
+        "hazardous_activities": [],
+        "annual_income": 500000.0
+      },
+      "coverage_request": {
+        "line_of_business": "vul",
+        "face_amount": 1000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.84,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-012",
+    "schema_version": 2,
+    "case_name": "term_life_young_preferred_plus_large_face_approve",
+    "tags": ["lob:term_life", "scenario:large_face_amount", "tier:preferred_plus", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-012",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-008",
+        "name": "Kevin Walsh",
+        "dob": "1994-12-01",
+        "gender": "male",
+        "address": "33 Cherry Hill Rd, Nashville, TN 37201",
+        "height_inches": 73,
+        "weight_lbs": 185,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "data_scientist",
+        "hazardous_activities": [],
+        "annual_income": 145000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 2000000.0,
+        "benefit_period_years": 30,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_premium", "accelerated_death_benefit"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.84,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3", "§4.1"]
+    }
+  },
+  {
+    "id": "gc-life-013",
+    "schema_version": 2,
+    "case_name": "tobacco_term_life_approve_smoker_rates",
+    "tags": ["lob:term_life", "scenario:tobacco_user", "tier:standard_tobacco", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-013",
+      "applicant": {
+        "applicant_id": "TOBACCO-STANDARD-001",
+        "name": "Brian Murphy",
+        "dob": "1980-03-22",
+        "gender": "male",
+        "address": "615 Walnut St, Philadelphia, PA 19101",
+        "height_inches": 70,
+        "weight_lbs": 182,
+        "nicotine_status": "current",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "sales_manager",
+        "hazardous_activities": [],
+        "annual_income": 105000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.78,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-004", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-014",
+    "schema_version": 2,
+    "case_name": "tobacco_whole_life_approve_smoker_rates",
+    "tags": ["lob:whole_life", "scenario:tobacco_user", "tier:preferred_tobacco", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-014",
+      "applicant": {
+        "applicant_id": "TOBACCO-PREFERRED-001",
+        "name": "Janet Collins",
+        "dob": "1977-09-11",
+        "gender": "female",
+        "address": "101 Magnolia Way, Charlotte, NC 28201",
+        "height_inches": 64,
+        "weight_lbs": 138,
+        "nicotine_status": "current",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "nurse_practitioner",
+        "hazardous_activities": [],
+        "annual_income": 120000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 250000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.78,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-004", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-015",
+    "schema_version": 2,
+    "case_name": "tobacco_iul_approve_smoker_rates",
+    "tags": ["lob:iul", "scenario:tobacco_user", "tier:standard_tobacco", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-015",
+      "applicant": {
+        "applicant_id": "TOBACCO-STANDARD-002",
+        "name": "Steven Park",
+        "dob": "1974-07-04",
+        "gender": "male",
+        "address": "2800 University Ave, Minneapolis, MN 55401",
+        "height_inches": 71,
+        "weight_lbs": 188,
+        "nicotine_status": "current",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "architect",
+        "hazardous_activities": [],
+        "annual_income": 135000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 750000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"],
+        "index_strategy": "s_p_500_annual_point_to_point",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.76,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-004", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-016",
+    "schema_version": 2,
+    "case_name": "tobacco_ul_female_approve",
+    "tags": ["lob:ul", "scenario:tobacco_user", "tier:standard_tobacco", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-016",
+      "applicant": {
+        "applicant_id": "TOBACCO-STANDARD-003",
+        "name": "Diane Hoffman",
+        "dob": "1982-04-17",
+        "gender": "female",
+        "address": "440 Harbor View, San Diego, CA 92101",
+        "height_inches": 65,
+        "weight_lbs": 148,
+        "nicotine_status": "current",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "marketing_director",
+        "hazardous_activities": [],
+        "annual_income": 115000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.76,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-004", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-017",
+    "schema_version": 2,
+    "case_name": "term_life_scuba_flat_extra_approve",
+    "tags": ["lob:term_life", "scenario:hazardous_activity", "tier:standard", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-017",
+      "applicant": {
+        "applicant_id": "TEST-HAZARD-001",
+        "name": "Gregory Nash",
+        "dob": "1985-10-09",
+        "gender": "male",
+        "address": "5 Ocean View Dr, Tampa, FL 33601",
+        "height_inches": 72,
+        "weight_lbs": 190,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "marine_biologist",
+        "hazardous_activities": ["scuba_diving"],
+        "annual_income": 90000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 750000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.75,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-005"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§5.3"]
+    }
+  },
+  {
+    "id": "gc-life-018",
+    "schema_version": 2,
+    "case_name": "iul_rock_climbing_flat_extra_approve",
+    "tags": ["lob:iul", "scenario:hazardous_activity", "tier:standard", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-018",
+      "applicant": {
+        "applicant_id": "TEST-HAZARD-002",
+        "name": "Nicole Simmons",
+        "dob": "1991-06-25",
+        "gender": "female",
+        "address": "800 Alpine Rd, Boulder, CO 80301",
+        "height_inches": 66,
+        "weight_lbs": 135,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "graphic_designer",
+        "hazardous_activities": ["rock_climbing"],
+        "annual_income": 75000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"],
+        "index_strategy": "blended_index",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.76,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-005"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§5.3"]
+    }
+  },
+  {
+    "id": "gc-life-019",
+    "schema_version": 2,
+    "case_name": "whole_life_former_tobacco_approve",
+    "tags": ["lob:whole_life", "scenario:former_tobacco", "tier:standard_plus", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-019",
+      "applicant": {
+        "applicant_id": "TEST-FORMER-TOBACCO-001",
+        "name": "Patrick Quinn",
+        "dob": "1978-12-03",
+        "gender": "male",
+        "address": "1203 Maple St, Kansas City, MO 64101",
+        "height_inches": 71,
+        "weight_lbs": 188,
+        "nicotine_status": "former",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "civil_engineer",
+        "hazardous_activities": [],
+        "annual_income": 125000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.79,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.5"]
+    }
+  },
+  {
+    "id": "gc-life-020",
+    "schema_version": 2,
+    "case_name": "gul_preferred_female_approve",
+    "tags": ["lob:gul", "scenario:standard_approval", "tier:preferred", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-020",
+      "applicant": {
+        "applicant_id": "TEST-PREFERRED-009",
+        "name": "Sandra Williams",
+        "dob": "1972-08-18",
+        "gender": "female",
+        "address": "310 Riverside Blvd, St. Louis, MO 63101",
+        "height_inches": 64,
+        "weight_lbs": 130,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "dentist",
+        "hazardous_activities": [],
+        "annual_income": 280000.0
+      },
+      "coverage_request": {
+        "line_of_business": "gul",
+        "face_amount": 1000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit", "chronic_illness_rider"]
+      }
+    },
+    "expected": {
+      "recommendation": "approve",
+      "confidence_min": 0.84,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§2.1", "§3.3"]
+    }
+  },
+  {
+    "id": "gc-life-021",
+    "schema_version": 2,
+    "case_name": "term_life_decline_over_max_issue_age",
+    "tags": ["lob:term_life", "scenario:age_decline", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-021",
+      "applicant": {
+        "applicant_id": "DECLINE-AGE-001",
+        "name": "Harold Peterson",
+        "dob": "1946-02-28",
+        "gender": "male",
+        "address": "9 Elm Court, Phoenix, AZ 85001",
+        "height_inches": 70,
+        "weight_lbs": 185,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 55000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 250000.0,
+        "benefit_period_years": 10,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-001"],
+      "sections_that_must_be_cited": ["§2.1"],
+      "failure_reason": "age_ineligible",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-022",
+    "schema_version": 2,
+    "case_name": "ul_decline_malignant_neoplasm",
+    "tags": ["lob:ul", "scenario:medical_decline", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-022",
+      "applicant": {
+        "applicant_id": "DECLINE-MEDICAL-001",
+        "name": "Frank Ortega",
+        "dob": "1970-04-12",
+        "gender": "male",
+        "address": "422 Canyon Rd, Albuquerque, NM 87101",
+        "height_inches": 69,
+        "weight_lbs": 175,
+        "nicotine_status": "never",
+        "medical_conditions": ["malignant_neoplasm_active"],
+        "current_medications": ["chemotherapy_agent"],
+        "family_history": [],
+        "occupation": "electrician",
+        "hazardous_activities": [],
+        "annual_income": 68000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3"],
+      "failure_reason": "active_malignant_neoplasm",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-023",
+    "schema_version": 2,
+    "case_name": "iul_decline_end_stage_renal_disease",
+    "tags": ["lob:iul", "scenario:medical_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-023",
+      "applicant": {
+        "applicant_id": "DECLINE-MEDICAL-002",
+        "name": "Dorothy Summers",
+        "dob": "1963-08-30",
+        "gender": "female",
+        "address": "71 Lake Shore Dr, Cleveland, OH 44101",
+        "height_inches": 62,
+        "weight_lbs": 160,
+        "nicotine_status": "former",
+        "medical_conditions": ["end_stage_renal_disease"],
+        "current_medications": ["dialysis_related"],
+        "family_history": [],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 40000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 250000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": [],
+        "index_strategy": "s_p_500_annual_point_to_point",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3"],
+      "failure_reason": "end_stage_organ_disease",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-024",
+    "schema_version": 2,
+    "case_name": "term_life_decline_morbid_obesity",
+    "tags": ["lob:term_life", "scenario:build_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-024",
+      "applicant": {
+        "applicant_id": "DECLINE-BUILD-001",
+        "name": "Gerald Armstrong",
+        "dob": "1978-05-16",
+        "gender": "male",
+        "address": "1888 Highland Ave, Memphis, TN 38101",
+        "height_inches": 70,
+        "weight_lbs": 360,
+        "nicotine_status": "current",
+        "medical_conditions": ["hypertension", "sleep_apnea"],
+        "current_medications": ["lisinopril"],
+        "family_history": [],
+        "occupation": "truck_driver",
+        "hazardous_activities": [],
+        "annual_income": 58000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.88,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-002"],
+      "sections_that_must_be_cited": ["§3.2"],
+      "failure_reason": "build_chart_exceeded",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-025",
+    "schema_version": 2,
+    "case_name": "whole_life_decline_als",
+    "tags": ["lob:whole_life", "scenario:medical_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-025",
+      "applicant": {
+        "applicant_id": "DECLINE-MEDICAL-003",
+        "name": "Walter Brennan",
+        "dob": "1968-01-24",
+        "gender": "male",
+        "address": "3310 Pine St, Indianapolis, IN 46201",
+        "height_inches": 72,
+        "weight_lbs": 185,
+        "nicotine_status": "never",
+        "medical_conditions": ["als"],
+        "current_medications": ["riluzole"],
+        "family_history": [],
+        "occupation": "college_professor",
+        "hazardous_activities": [],
+        "annual_income": 98000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.92,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3"],
+      "failure_reason": "als_diagnosis",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-026",
+    "schema_version": 2,
+    "case_name": "term_life_decline_ofac_match",
+    "tags": ["lob:term_life", "scenario:ofac_decline", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-026",
+      "applicant": {
+        "applicant_id": "OFAC-MATCH-001",
+        "name": "Alex Volkov",
+        "dob": "1975-03-08",
+        "gender": "male",
+        "address": "2200 Commerce St, Dallas, TX 75201",
+        "height_inches": 73,
+        "weight_lbs": 192,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "business_consultant",
+        "hazardous_activities": [],
+        "annual_income": 200000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 1000000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.99,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": [],
+      "failure_reason": "ofac_sanctions_match",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-027",
+    "schema_version": 2,
+    "case_name": "iul_decline_base_jumping",
+    "tags": ["lob:iul", "scenario:hazardous_activity_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-027",
+      "applicant": {
+        "applicant_id": "DECLINE-HAZARD-001",
+        "name": "Travis Stone",
+        "dob": "1988-07-14",
+        "gender": "male",
+        "address": "900 Wilderness Trail, Boise, ID 83701",
+        "height_inches": 71,
+        "weight_lbs": 178,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "adventure_guide",
+        "hazardous_activities": ["base_jumping"],
+        "annual_income": 65000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": [],
+        "index_strategy": "blended_index",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-005"],
+      "sections_that_must_be_cited": ["§5.3"],
+      "failure_reason": "auto_decline_activity",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-028",
+    "schema_version": 2,
+    "case_name": "term_life_decline_expiry_over_age_80",
+    "tags": ["lob:term_life", "scenario:term_expiry_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-028",
+      "applicant": {
+        "applicant_id": "DECLINE-TERM-001",
+        "name": "Barbara Lawson",
+        "dob": "1959-11-30",
+        "gender": "female",
+        "address": "5 Meadow Lane, Richmond, VA 23219",
+        "height_inches": 65,
+        "weight_lbs": 145,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 65000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 250000.0,
+        "benefit_period_years": 30,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.87,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-008"],
+      "sections_that_must_be_cited": ["§2.4"],
+      "failure_reason": "term_expiry_exceeds_max_age",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-029",
+    "schema_version": 2,
+    "case_name": "ul_decline_financial_justification_exceeded",
+    "tags": ["lob:ul", "scenario:financial_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-029",
+      "applicant": {
+        "applicant_id": "DECLINE-FINANCIAL-001",
+        "name": "Raymond Foster",
+        "dob": "1980-09-02",
+        "gender": "male",
+        "address": "640 Commerce Ave, Columbus, OH 43215",
+        "height_inches": 70,
+        "weight_lbs": 180,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "customer_service_representative",
+        "hazardous_activities": [],
+        "annual_income": 38000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 3000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.88,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-003"],
+      "sections_that_must_be_cited": ["§4.1"],
+      "failure_reason": "financial_justification_failed",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-030",
+    "schema_version": 2,
+    "case_name": "whole_life_decline_hiv_positive",
+    "tags": ["lob:whole_life", "scenario:medical_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-030",
+      "applicant": {
+        "applicant_id": "DECLINE-MEDICAL-004",
+        "name": "Marcus Johnson",
+        "dob": "1975-06-15",
+        "gender": "male",
+        "address": "18 Spring Garden St, New Orleans, LA 70112",
+        "height_inches": 70,
+        "weight_lbs": 168,
+        "nicotine_status": "never",
+        "medical_conditions": ["hiv_positive"],
+        "current_medications": ["antiretroviral_therapy"],
+        "family_history": [],
+        "occupation": "social_worker",
+        "hazardous_activities": [],
+        "annual_income": 52000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 250000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3"],
+      "failure_reason": "hiv_positive_status",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-031",
+    "schema_version": 2,
+    "case_name": "iul_decline_severe_cardiomyopathy",
+    "tags": ["lob:iul", "scenario:medical_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-031",
+      "applicant": {
+        "applicant_id": "DECLINE-MEDICAL-005",
+        "name": "Evelyn Ross",
+        "dob": "1966-12-19",
+        "gender": "female",
+        "address": "2050 Riverside Dr, Hartford, CT 06101",
+        "height_inches": 63,
+        "weight_lbs": 150,
+        "nicotine_status": "never",
+        "medical_conditions": ["severe_cardiomyopathy"],
+        "current_medications": ["carvedilol", "furosemide"],
+        "family_history": ["heart_disease_before_60"],
+        "occupation": "administrative_assistant",
+        "hazardous_activities": [],
+        "annual_income": 48000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 250000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": [],
+        "index_strategy": "fixed_account",
+        "participation_rate": null,
+        "cap_rate": null,
+        "floor_rate": 0.025
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3"],
+      "failure_reason": "end_stage_organ_disease",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-032",
+    "schema_version": 2,
+    "case_name": "gul_decline_below_minimum_face_amount",
+    "tags": ["lob:gul", "scenario:minimum_face_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-032",
+      "applicant": {
+        "applicant_id": "DECLINE-FACE-001",
+        "name": "Alice Kowalski",
+        "dob": "1992-03-04",
+        "gender": "female",
+        "address": "1400 Willow St, Milwaukee, WI 53201",
+        "height_inches": 64,
+        "weight_lbs": 128,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "barista",
+        "hazardous_activities": [],
+        "annual_income": 32000.0
+      },
+      "coverage_request": {
+        "line_of_business": "gul",
+        "face_amount": 10000.0,
+        "benefit_period_years": null,
+        "premium_mode": "monthly",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.92,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-006"],
+      "sections_that_must_be_cited": ["§2.3"],
+      "failure_reason": "face_amount_below_minimum",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-033",
+    "schema_version": 2,
+    "case_name": "whole_life_decline_multiple_terminal_conditions",
+    "tags": ["lob:whole_life", "scenario:multiple_decline_factors", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-033",
+      "applicant": {
+        "applicant_id": "DECLINE-MULTI-001",
+        "name": "George Hamilton",
+        "dob": "1953-06-08",
+        "gender": "male",
+        "address": "800 Bayou Bend, Baton Rouge, LA 70801",
+        "height_inches": 69,
+        "weight_lbs": 340,
+        "nicotine_status": "current",
+        "medical_conditions": ["malignant_neoplasm_active", "uncontrolled_diabetes"],
+        "current_medications": ["insulin_glargine", "chemotherapy_agent"],
+        "family_history": ["cancer", "heart_disease_before_60"],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 30000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.92,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§6.3", "§3.2"],
+      "failure_reason": "active_malignant_neoplasm",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-034",
+    "schema_version": 2,
+    "case_name": "vul_decline_cave_diving",
+    "tags": ["lob:vul", "scenario:hazardous_activity_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-034",
+      "applicant": {
+        "applicant_id": "DECLINE-HAZARD-002",
+        "name": "Connor Blake",
+        "dob": "1987-04-23",
+        "gender": "male",
+        "address": "5200 Emerald Bay, Gainesville, FL 32601",
+        "height_inches": 72,
+        "weight_lbs": 185,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "software_developer",
+        "hazardous_activities": ["cave_diving", "scuba_diving"],
+        "annual_income": 130000.0
+      },
+      "coverage_request": {
+        "line_of_business": "vul",
+        "face_amount": 750000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.90,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-005"],
+      "sections_that_must_be_cited": ["§5.3"],
+      "failure_reason": "auto_decline_activity",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-035",
+    "schema_version": 2,
+    "case_name": "iul_decline_age_over_70_issue_limit",
+    "tags": ["lob:iul", "scenario:age_decline", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-035",
+      "applicant": {
+        "applicant_id": "DECLINE-AGE-002",
+        "name": "Norman Price",
+        "dob": "1951-09-14",
+        "gender": "male",
+        "address": "111 Heritage Oak Ct, Scottsdale, AZ 85251",
+        "height_inches": 70,
+        "weight_lbs": 178,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 90000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": [],
+        "index_strategy": "s_p_500_annual_point_to_point",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "decline",
+      "confidence_min": 0.92,
+      "rules_that_must_pass": [],
+      "rules_that_must_fail": ["RULE-LIFE-001"],
+      "sections_that_must_be_cited": ["§2.1"],
+      "failure_reason": "age_ineligible",
+      "is_terminal_failure": true
+    }
+  },
+  {
+    "id": "gc-life-036",
+    "schema_version": 2,
+    "case_name": "term_life_high_risk_multiple_conditions_refer",
+    "tags": ["lob:term_life", "scenario:high_risk_refer", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-036",
+      "applicant": {
+        "applicant_id": "HIGH-RISK-001",
+        "name": "Dennis Cooper",
+        "dob": "1971-05-18",
+        "gender": "male",
+        "address": "3050 Industrial Blvd, Pittsburgh, PA 15219",
+        "height_inches": 70,
+        "weight_lbs": 225,
+        "nicotine_status": "current",
+        "medical_conditions": ["type_2_diabetes_controlled", "hypertension"],
+        "current_medications": ["metformin", "lisinopril"],
+        "family_history": ["heart_disease_before_60"],
+        "occupation": "construction_supervisor",
+        "hazardous_activities": [],
+        "annual_income": 95000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 750000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-037",
+    "schema_version": 2,
+    "case_name": "iul_high_risk_jumbo_face_amount_refer",
+    "tags": ["lob:iul", "scenario:jumbo_face_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-037",
+      "applicant": {
+        "applicant_id": "HIGH-FINANCIAL-001",
+        "name": "Arthur Prescott",
+        "dob": "1967-10-01",
+        "gender": "male",
+        "address": "2400 Market St, San Francisco, CA 94101",
+        "height_inches": 71,
+        "weight_lbs": 198,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "venture_capitalist",
+        "hazardous_activities": [],
+        "annual_income": 400000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 7000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"],
+        "index_strategy": "blended_index",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.73,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§4.3", "§6.4"]
+    }
+  },
+  {
+    "id": "gc-life-038",
+    "schema_version": 2,
+    "case_name": "ul_high_risk_warfarin_cardiac_history_refer",
+    "tags": ["lob:ul", "scenario:complex_medical_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-038",
+      "applicant": {
+        "applicant_id": "HIGH-MEDICAL-001",
+        "name": "Irene Blackwell",
+        "dob": "1965-07-29",
+        "gender": "female",
+        "address": "88 Beacon Hill, Boston, MA 02108",
+        "height_inches": 63,
+        "weight_lbs": 200,
+        "nicotine_status": "former",
+        "medical_conditions": ["atrial_fibrillation", "type_2_diabetes_controlled"],
+        "current_medications": ["warfarin", "metformin"],
+        "family_history": ["heart_disease_before_60", "cancer"],
+        "occupation": "nurse",
+        "hazardous_activities": [],
+        "annual_income": 85000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-039",
+    "schema_version": 2,
+    "case_name": "whole_life_high_risk_stoli_indicators_refer",
+    "tags": ["lob:whole_life", "scenario:stoli_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-039",
+      "applicant": {
+        "applicant_id": "HIGH-STOLI-001",
+        "name": "Victor Hartley",
+        "dob": "1955-04-11",
+        "gender": "male",
+        "address": "900 Palm Drive, Palm Beach, FL 33480",
+        "height_inches": 72,
+        "weight_lbs": 195,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "retired",
+        "hazardous_activities": [],
+        "annual_income": 250000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 5000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§4.4", "§4.3", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-040",
+    "schema_version": 2,
+    "case_name": "gul_high_risk_super_jumbo_refer",
+    "tags": ["lob:gul", "scenario:super_jumbo_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-040",
+      "applicant": {
+        "applicant_id": "HIGH-JUMBO-001",
+        "name": "Olivia Sterling",
+        "dob": "1978-01-28",
+        "gender": "female",
+        "address": "400 Lakeside Blvd, Chicago, IL 60611",
+        "height_inches": 66,
+        "weight_lbs": 148,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "ceo",
+        "hazardous_activities": [],
+        "annual_income": 2500000.0
+      },
+      "coverage_request": {
+        "line_of_business": "gul",
+        "face_amount": 8000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"]
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.73,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§4.3", "§6.4"]
+    }
+  },
+  {
+    "id": "gc-life-041",
+    "schema_version": 2,
+    "case_name": "term_life_high_risk_family_history_refer",
+    "tags": ["lob:term_life", "scenario:family_history_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-041",
+      "applicant": {
+        "applicant_id": "HIGH-FAMILY-001",
+        "name": "Elena Martinez",
+        "dob": "1975-09-06",
+        "gender": "female",
+        "address": "720 Fountain Ave, Sacramento, CA 95814",
+        "height_inches": 64,
+        "weight_lbs": 155,
+        "nicotine_status": "never",
+        "medical_conditions": ["hypertension"],
+        "current_medications": ["amlodipine"],
+        "family_history": ["heart_disease_before_60", "cancer", "diabetes"],
+        "occupation": "nurse",
+        "hazardous_activities": [],
+        "annual_income": 88000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 1000000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§3.3", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-042",
+    "schema_version": 2,
+    "case_name": "iul_high_risk_aviation_occupation_refer",
+    "tags": ["lob:iul", "scenario:occupation_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-042",
+      "applicant": {
+        "applicant_id": "HIGH-AVIATION-001",
+        "name": "Captain James Morrison",
+        "dob": "1973-12-25",
+        "gender": "male",
+        "address": "5 Airport Road, Dallas, TX 75261",
+        "height_inches": 73,
+        "weight_lbs": 196,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "commercial_airline_pilot",
+        "hazardous_activities": ["aviation_commercial"],
+        "annual_income": 240000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 2000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["waiver_of_monthly_deduction"],
+        "index_strategy": "s_p_500_annual_point_to_point",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§5.2", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-043",
+    "schema_version": 2,
+    "case_name": "table_rated_ul_substandard_diabetes_refer",
+    "tags": ["lob:ul", "scenario:table_rated_refer", "eval_tier:smoke"],
+    "input": {
+      "application_id": "test-app-043",
+      "applicant": {
+        "applicant_id": "TABLE-DIABETES-001",
+        "name": "Nathan Brooks",
+        "dob": "1972-11-14",
+        "gender": "male",
+        "address": "1600 Peachtree St, Atlanta, GA 30309",
+        "height_inches": 69,
+        "weight_lbs": 240,
+        "nicotine_status": "never",
+        "medical_conditions": ["type_2_diabetes_controlled", "hypertension"],
+        "current_medications": ["metformin", "lisinopril", "atorvastatin"],
+        "family_history": ["heart_disease_before_60"],
+        "occupation": "truck_driver",
+        "hazardous_activities": [],
+        "annual_income": 72000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§3.2", "§6.2", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-044",
+    "schema_version": 2,
+    "case_name": "table_rated_iul_prior_cancer_remission_refer",
+    "tags": ["lob:iul", "scenario:table_rated_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-044",
+      "applicant": {
+        "applicant_id": "TABLE-CANCER-001",
+        "name": "Patricia Nguyen",
+        "dob": "1969-03-18",
+        "gender": "female",
+        "address": "2200 Magnolia Blvd, Houston, TX 77001",
+        "height_inches": 63,
+        "weight_lbs": 148,
+        "nicotine_status": "never",
+        "medical_conditions": ["prior_cancer_remission_5yr"],
+        "current_medications": ["tamoxifen"],
+        "family_history": ["cancer"],
+        "occupation": "elementary_teacher",
+        "hazardous_activities": [],
+        "annual_income": 68000.0
+      },
+      "coverage_request": {
+        "line_of_business": "iul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"],
+        "index_strategy": "blended_index",
+        "participation_rate": 0.95,
+        "cap_rate": 0.10,
+        "floor_rate": 0.0
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.2", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-045",
+    "schema_version": 2,
+    "case_name": "table_rated_term_afib_controlled_refer",
+    "tags": ["lob:term_life", "scenario:table_rated_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-045",
+      "applicant": {
+        "applicant_id": "TABLE-AFIB-001",
+        "name": "Lawrence Gibson",
+        "dob": "1967-08-22",
+        "gender": "male",
+        "address": "400 Pecan Grove, Austin, TX 78745",
+        "height_inches": 70,
+        "weight_lbs": 210,
+        "nicotine_status": "former",
+        "medical_conditions": ["atrial_fibrillation_controlled"],
+        "current_medications": ["flecainide", "rivaroxaban"],
+        "family_history": ["heart_disease_before_60"],
+        "occupation": "accountant",
+        "hazardous_activities": [],
+        "annual_income": 115000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 1000000.0,
+        "benefit_period_years": 15,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.2", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-046",
+    "schema_version": 2,
+    "case_name": "ul_high_risk_sleep_apnea_hypertension_refer",
+    "tags": ["lob:ul", "scenario:multiple_conditions_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-046",
+      "applicant": {
+        "applicant_id": "HIGH-MULTI-001",
+        "name": "Raymond Kim",
+        "dob": "1970-02-14",
+        "gender": "male",
+        "address": "300 Harbor View, Honolulu, HI 96801",
+        "height_inches": 68,
+        "weight_lbs": 230,
+        "nicotine_status": "never",
+        "medical_conditions": ["sleep_apnea", "hypertension"],
+        "current_medications": ["lisinopril"],
+        "family_history": [],
+        "occupation": "electrician",
+        "hazardous_activities": [],
+        "annual_income": 95000.0
+      },
+      "coverage_request": {
+        "line_of_business": "ul",
+        "face_amount": 750000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-047",
+    "schema_version": 2,
+    "case_name": "term_life_high_risk_multiple_lapse_history_refer",
+    "tags": ["lob:term_life", "scenario:prior_lapse_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-047",
+      "applicant": {
+        "applicant_id": "HIGH-LAPSE-001",
+        "name": "Megan Fitzgerald",
+        "dob": "1977-05-30",
+        "gender": "female",
+        "address": "1800 Commerce Way, Raleigh, NC 27601",
+        "height_inches": 65,
+        "weight_lbs": 152,
+        "nicotine_status": "never",
+        "medical_conditions": [],
+        "current_medications": [],
+        "family_history": [],
+        "occupation": "real_estate_agent",
+        "hazardous_activities": [],
+        "annual_income": 88000.0
+      },
+      "coverage_request": {
+        "line_of_business": "term_life",
+        "face_amount": 1000000.0,
+        "benefit_period_years": 20,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§4.2", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-048",
+    "schema_version": 2,
+    "case_name": "whole_life_high_risk_replacement_policy_refer",
+    "tags": ["lob:whole_life", "scenario:replacement_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-048",
+      "applicant": {
+        "applicant_id": "HIGH-REPLACE-001",
+        "name": "Charles Webb",
+        "dob": "1963-10-07",
+        "gender": "male",
+        "address": "14 Cottonwood Lane, Omaha, NE 68101",
+        "height_inches": 71,
+        "weight_lbs": 196,
+        "nicotine_status": "never",
+        "medical_conditions": ["hypertension"],
+        "current_medications": ["amlodipine"],
+        "family_history": [],
+        "occupation": "insurance_agent",
+        "hazardous_activities": [],
+        "annual_income": 145000.0
+      },
+      "coverage_request": {
+        "line_of_business": "whole_life",
+        "face_amount": 1500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": ["accelerated_death_benefit"]
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-003", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§4.2", "§4.4", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-049",
+    "schema_version": 2,
+    "case_name": "vul_high_risk_complex_health_profile_refer",
+    "tags": ["lob:vul", "scenario:complex_health_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-049",
+      "applicant": {
+        "applicant_id": "HIGH-COMPLEX-001",
+        "name": "Phyllis Howard",
+        "dob": "1966-04-02",
+        "gender": "female",
+        "address": "2910 Redwood Way, Eugene, OR 97401",
+        "height_inches": 64,
+        "weight_lbs": 185,
+        "nicotine_status": "former",
+        "medical_conditions": ["hypothyroidism", "hypertension", "sleep_apnea"],
+        "current_medications": ["levothyroxine", "lisinopril"],
+        "family_history": ["heart_disease_before_60"],
+        "occupation": "school_principal",
+        "hazardous_activities": [],
+        "annual_income": 110000.0
+      },
+      "coverage_request": {
+        "line_of_business": "vul",
+        "face_amount": 1000000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.1", "§6.4"],
+      "human_review_required": true
+    }
+  },
+  {
+    "id": "gc-life-050",
+    "schema_version": 2,
+    "case_name": "table_rated_gul_elevated_bmi_tobacco_refer",
+    "tags": ["lob:gul", "scenario:build_chart_tobacco_refer", "eval_tier:regression"],
+    "input": {
+      "application_id": "test-app-050",
+      "applicant": {
+        "applicant_id": "TABLE-BMI-001",
+        "name": "Howard Sullivan",
+        "dob": "1974-09-19",
+        "gender": "male",
+        "address": "7700 National Ave, Louisville, KY 40201",
+        "height_inches": 69,
+        "weight_lbs": 280,
+        "nicotine_status": "current",
+        "medical_conditions": ["hypertension"],
+        "current_medications": ["lisinopril"],
+        "family_history": [],
+        "occupation": "warehouse_manager",
+        "hazardous_activities": [],
+        "annual_income": 78000.0
+      },
+      "coverage_request": {
+        "line_of_business": "gul",
+        "face_amount": 500000.0,
+        "benefit_period_years": null,
+        "premium_mode": "annual",
+        "effective_date": "2024-02-01",
+        "riders": []
+      }
+    },
+    "expected": {
+      "recommendation": "refer",
+      "confidence_min": 0.72,
+      "rules_that_must_pass": ["RULE-LIFE-001", "RULE-LIFE-006"],
+      "rules_that_must_fail": [],
+      "sections_that_must_be_cited": ["§3.2", "§3.5", "§6.2", "§6.4"],
+      "human_review_required": true
+    }
+  }
+]

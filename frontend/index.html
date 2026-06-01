@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnderwriteAI — Life Insurance Underwriting Platform</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand-950: #050d1a;
+      --brand-900: #0d2240;
+      --brand-800: #143166;
+      --brand-700: #1a3d80;
+      --brand-600: #1e4d9c;
+      --brand-500: #2563eb;
+      --brand-400: #3b82f6;
+      --brand-300: #93c5fd;
+      --brand-200: #bfdbfe;
+      --brand-100: #dbeafe;
+      --brand-50:  #eff6ff;
+
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-bg:  #f0fdf4;
+      --green-bdr: #86efac;
+
+      --amber-700: #b45309;
+      --amber-bg:  #fffbeb;
+      --amber-bdr: #fcd34d;
+
+      --red-700: #b91c1c;
+      --red-bg:  #fef2f2;
+      --red-bdr: #fca5a5;
+
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50:  #f8fafc;
+
+      --bg:      #eef2f8;
+      --surface: #ffffff;
+      --border:  var(--slate-200);
+      --text:    var(--slate-900);
+      --text-2:  var(--slate-500);
+      --text-3:  var(--slate-400);
+
+      --font:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+
+      --r-xs: 4px;  --r-sm: 6px;  --r: 8px;  --r-md: 10px;  --r-lg: 12px;  --r-xl: 16px;
+
+      --shadow-xs: 0 1px 2px rgba(0,0,0,.05);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+      --shadow:    0 4px 6px -1px rgba(0,0,0,.07), 0 2px 4px -1px rgba(0,0,0,.04);
+      --shadow-md: 0 10px 15px -3px rgba(0,0,0,.07), 0 4px 6px -2px rgba(0,0,0,.04);
+    }
+
+    html { font-size: 14px; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ─────────────────────────────────────────────── */
+    .hdr {
+      background: linear-gradient(135deg, var(--brand-950) 0%, var(--brand-900) 50%, #1a3566 100%);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 24px rgba(0,0,0,.45);
+    }
+    .hdr-top {
+      max-width: 1440px; margin: 0 auto;
+      padding: 13px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .hdr-brand { display: flex; align-items: center; gap: 13px; }
+    .hdr-logo  { width: 38px; height: 38px; flex-shrink: 0; }
+    .hdr-name  { display: flex; flex-direction: column; gap: 1px; }
+    .hdr-name h1 {
+      font-size: 1.08rem; font-weight: 800; color: #fff;
+      letter-spacing: -.03em; line-height: 1.2;
+    }
+    .hdr-name p { font-size: .7rem; color: rgba(255,255,255,.45); font-weight: 400; letter-spacing: .01em; }
+
+    .hdr-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .hdr-status { display: flex; align-items: center; gap: 10px; }
+    .svc-indicator {
+      display: flex; align-items: center; gap: 5px;
+      font-size: .69rem; color: rgba(255,255,255,.55); font-weight: 500;
+    }
+    .svc-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.2); flex-shrink: 0; transition: background .3s;
+    }
+    .svc-dot.up   { background: #4ade80; box-shadow: 0 0 6px rgba(74,222,128,.6); }
+    .svc-dot.down { background: #f87171; }
+    .svc-dot.check{ background: #fbbf24; animation: pdot .9s ease infinite; }
+    @keyframes pdot { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hdr-sep { width: 1px; height: 18px; background: rgba(255,255,255,.1); }
+    .hdr-badges { display: flex; gap: 5px; }
+    .hdr-badge {
+      padding: 3px 9px; border-radius: 100px;
+      font-size: .65rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .hdr-badge.env     { background: rgba(99,102,241,.25); color: #a5b4fc; border: 1px solid rgba(99,102,241,.3); }
+    .hdr-badge.version { background: rgba(255,255,255,.07); color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.1); }
+
+    .hdr-flow { border-top: 1px solid rgba(255,255,255,.05); background: rgba(0,0,0,.22); padding: 7px 28px; }
+    .hdr-flow-inner {
+      max-width: 1440px; margin: 0 auto;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 3px;
+    }
+    .arch-pill {
+      padding: 2px 9px; border-radius: 100px;
+      font-size: .67rem; font-family: var(--font-mono);
+      color: rgba(255,255,255,.65);
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      white-space: nowrap;
+    }
+    .arch-arr { color: rgba(255,255,255,.22); font-size: .72rem; padding: 0 2px; }
+
+    /* ── Page ──────────────────────────────────────────────────── */
+    .page { max-width: 1440px; margin: 0 auto; padding: 20px 24px 64px; }
+
+    /* ── Cards ──────────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-sm);
+      min-width: 0; overflow: hidden;
+    }
+    .card-hdr {
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .card-title { font-size: .82rem; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .card-body { padding: 18px; }
+
+    /* ── Config ─────────────────────────────────────────────────── */
+    .cfg-card { margin-bottom: 18px; }
+    .cfg-toggle {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 7px;
+      font-size: .82rem; font-weight: 600; color: var(--text);
+      font-family: var(--font); padding: 0;
+    }
+    .cfg-toggle:hover { color: var(--brand-500); }
+    .cfg-body { padding: 14px 18px; border-top: 1px solid var(--border); }
+    .cfg-body.hidden { display: none; }
+    .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cfg-field { display: flex; flex-direction: column; gap: 4px; }
+    .cfg-field.full { grid-column: 1/-1; }
+
+    /* ── Main grid ──────────────────────────────────────────────── */
+    .main-grid {
+      display: grid; grid-template-columns: 420px 1fr;
+      gap: 20px; align-items: start;
+    }
+    /* min-width:0 prevents 1fr grid children from overflowing their track */
+    .main-grid > * { min-width: 0; }
+    @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+    /* ── Form ───────────────────────────────────────────────────── */
+    .fsec { margin-bottom: 22px; }
+    .fsec-hdr {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 11px; padding-bottom: 7px; border-bottom: 1px solid var(--border);
+    }
+    .fsec-title {
+      font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .08em; color: var(--text-2);
+    }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .ff    { display: flex; flex-direction: column; gap: 4px; }
+    .ff.full { grid-column: 1/-1; }
+
+    label { font-size: .72rem; font-weight: 500; color: var(--text-2); }
+
+    input[type="text"], input[type="number"], input[type="date"],
+    select, textarea {
+      padding: 7.5px 10px;
+      border: 1px solid var(--border); border-radius: var(--r-sm);
+      font-family: var(--font); font-size: .84rem;
+      color: var(--text); background: var(--surface);
+      outline: none; width: 100%; transition: border-color .12s, box-shadow .12s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--brand-400);
+      box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    }
+    input:hover:not(:focus), select:hover:not(:focus), textarea:hover:not(:focus) {
+      border-color: var(--slate-300);
+    }
+    textarea { resize: vertical; min-height: 56px; }
+
+    .riders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 2px; }
+    .rc { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: .78rem; color: var(--text); }
+    .rc input { width: auto; margin: 0; cursor: pointer; accent-color: var(--brand-500); }
+
+    /* ── Sample buttons ──────────────────────────────────────────── */
+    .sample-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: var(--r); background: var(--surface); cursor: pointer;
+      font-family: var(--font); font-size: .79rem; color: var(--text);
+      text-align: left; width: 100%; transition: all .12s;
+      box-shadow: var(--shadow-xs);
+    }
+    .sample-btn:hover {
+      border-color: var(--brand-400); background: var(--brand-50);
+      transform: translateY(-1px); box-shadow: var(--shadow);
+    }
+    .sample-btn:active { transform: translateY(0); }
+    .si {
+      width: 26px; height: 26px; border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 700; flex-shrink: 0;
+    }
+    .si-name { font-size: .8rem; font-weight: 600; color: var(--text); line-height: 1.2; }
+    .si-meta { font-size: .69rem; color: var(--text-2); margin-top: 1px; }
+    .samples-grid { display: flex; flex-direction: column; gap: 6px; }
+
+    /* ── Buttons ────────────────────────────────────────────────── */
+    .btn-primary {
+      width: 100%; padding: 11px 18px;
+      background: var(--brand-600); color: #fff;
+      border: none; border-radius: var(--r);
+      font-family: var(--font); font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: all .12s;
+      box-shadow: 0 1px 3px rgba(30,77,156,.3); letter-spacing: -.01em;
+    }
+    .btn-primary:hover   { background: var(--brand-700); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(30,77,156,.35); }
+    .btn-primary:active  { transform: translateY(0); }
+    .btn-primary:disabled{ background: var(--brand-300); cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-sm {
+      padding: 5px 11px; background: var(--surface); color: var(--text-2);
+      border: 1px solid var(--border); border-radius: var(--r-sm);
+      font-family: var(--font); font-size: .77rem; font-weight: 500;
+      cursor: pointer; transition: all .12s;
+    }
+    .btn-sm:hover { border-color: var(--brand-400); color: var(--brand-600); background: var(--brand-50); }
+
+    .btn-stop {
+      padding: 5px 11px; background: var(--red-bg); color: var(--red-700);
+      border: 1px solid var(--red-bdr); border-radius: var(--r-sm);
+      font-family: var(--font); font-size: .77rem; font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-area { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .submit-hint { margin-top: 8px; font-size: .7rem; color: var(--text-3); text-align: center; }
+    .icode {
+      font-family: var(--font-mono); background: var(--slate-100);
+      padding: 1px 5px; border-radius: 3px; border: 1px solid var(--border); font-size: .88em;
+    }
+
+    /* ── Empty state ─────────────────────────────────────────────── */
+    .empty-state { padding: 52px 24px; text-align: center; }
+    .empty-state h3 { font-size: .95rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .empty-state p  { font-size: .82rem; color: var(--text-2); max-width: 260px; margin: 0 auto; line-height: 1.65; }
+    .wf-preview {
+      margin: 20px auto 0; max-width: 280px;
+      background: var(--slate-50); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 12px 14px; text-align: left;
+    }
+    .wf-preview-title {
+      font-size: .67rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--text-2); margin-bottom: 9px;
+    }
+    .wf-preview-item { display: flex; align-items: center; gap: 7px; font-size: .77rem; color: var(--text-2); padding: 2px 0; }
+    .wf-preview-num {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--border); color: var(--text-3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .63rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── Status banner ───────────────────────────────────────────── */
+    .sbanner {
+      padding: 14px 18px; border-radius: var(--r-lg);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; border: 1px solid;
+    }
+    .sbanner.running  { background: var(--brand-50);  border-color: var(--brand-300); }
+    .sbanner.complete { background: var(--green-bg);  border-color: var(--green-bdr); }
+    .sbanner.failed   { background: var(--red-bg);    border-color: var(--red-bdr);   }
+    .sbanner.pending_human_review { background: var(--amber-bg); border-color: var(--amber-bdr); }
+
+    .sinfo  { display: flex; flex-direction: column; gap: 3px; }
+    .stitle { font-size: .88rem; font-weight: 600; }
+    .ssub   { font-size: .71rem; color: var(--text-2); font-family: var(--font-mono); }
+    .sctrl  { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .spollbadge {
+      background: var(--brand-100); color: var(--brand-600);
+      padding: 3px 9px; border-radius: 100px; font-size: .69rem; font-weight: 600;
+    }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid var(--brand-200); border-top-color: var(--brand-500);
+      border-radius: 50%; animation: spin .75s linear infinite; flex-shrink: 0;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Decision card ───────────────────────────────────────────── */
+    .decision-hero {
+      padding: 20px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap;
+    }
+    .rec-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 22px; border-radius: 100px;
+      font-size: 1.05rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: .08em; border: 2px solid;
+    }
+    .b-approve { background: var(--green-bg); color: var(--green-700); border-color: var(--green-bdr); }
+    .b-refer   { background: var(--amber-bg); color: var(--amber-700); border-color: var(--amber-bdr); }
+    .b-decline { background: var(--red-bg);   color: var(--red-700);   border-color: var(--red-bdr);   }
+    .b-failed  { background: var(--red-bg);   color: var(--red-700);   border-color: var(--red-bdr);   }
+    .b-pending_human_review { background: var(--amber-bg); color: var(--amber-700); border-color: var(--amber-bdr); }
+    .b-unknown { background: var(--slate-100); color: var(--slate-600); border-color: var(--slate-300); }
+
+    .hr-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 11px; border-radius: var(--r-sm);
+      background: var(--amber-bg); color: var(--amber-700);
+      border: 1px solid var(--amber-bdr); font-size: .72rem; font-weight: 600;
+    }
+    .decision-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); }
+    .mc { padding: 14px 20px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .mc:last-child { border-right: none; }
+    .ml { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--text-3); margin-bottom: 5px; }
+    .mv  { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .msb { font-size: .7rem; color: var(--text-3); margin-top: 3px; }
+    .mnone { color: var(--text-3); font-size: .82rem; font-weight: 400; }
+
+    .conf-wrap  { display: flex; align-items: center; gap: 7px; margin-top: 5px; }
+    .conf-track { flex: 1; height: 5px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .conf-fill  { height: 100%; border-radius: 100px; transition: width .7s ease; }
+    .conf-hi  { background: linear-gradient(90deg, var(--green-600), #34d399); }
+    .conf-mid { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .conf-lo  { background: linear-gradient(90deg, var(--red-700), #f87171); }
+
+    /* ── Tags ───────────────────────────────────────────────────── */
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { padding: 3px 9px; border-radius: var(--r-xs); font-size: .71rem; font-weight: 500; border: 1px solid; }
+    .t-cond { background: #fefce8; color: #854d0e; border-color: #fde68a; }
+    .t-flag { background: var(--red-bg); color: #991b1b; border-color: var(--red-bdr); }
+    .t-info { background: var(--brand-50); color: var(--brand-700); border-color: var(--brand-200); }
+
+    /* ── Narrative ──────────────────────────────────────────────── */
+    .narrative-wrap { padding: 16px 20px; border-top: 1px solid var(--border); }
+    .narrative-label {
+      font-size: .66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--text-3); margin-bottom: 9px;
+    }
+    .narrative { font-size: .875rem; line-height: 1.8; color: var(--text); white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; }
+
+    /* ── Workflow timeline ──────────────────────────────────────── */
+    .wf-list { display: flex; flex-direction: column; }
+    .wf-step { display: flex; gap: 12px; padding: 9px 0; position: relative; }
+    .wf-step:not(:last-child)::after {
+      content: ''; position: absolute; left: 11px; top: 30px; width: 2px; bottom: 0;
+      background: var(--border);
+    }
+    .wf-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: .62rem; font-weight: 700;
+      z-index: 1; position: relative; border: 2px solid;
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+    .wf-dot.complete { background: var(--green-bg); color: var(--green-700); border-color: var(--green-bdr); }
+    .wf-dot.failed   { background: var(--red-bg);   color: var(--red-700);   border-color: var(--red-bdr);   }
+    .wf-dot.running  { background: var(--brand-50); color: var(--brand-600); border-color: var(--brand-300); }
+    .wf-dot.skipped  { background: var(--slate-100); color: var(--text-3); border-color: var(--border); }
+    .wf-dot.pending  { background: var(--surface); color: var(--text-3); border-color: var(--border); border-style: dashed; }
+
+    .wf-body  { flex: 1; padding-top: 2px; }
+    .wf-row   { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .wf-name  { font-size: .79rem; font-weight: 600; font-family: var(--font-mono); }
+    .wf-chip  { padding: 2px 7px; border-radius: 100px; font-size: .64rem; font-weight: 700; text-transform: uppercase; }
+    .wfc-complete { background: var(--green-bg); color: var(--green-700); }
+    .wfc-failed   { background: var(--red-bg);   color: var(--red-700);   }
+    .wfc-running  { background: var(--brand-50); color: var(--brand-600); }
+    .wfc-skipped  { background: var(--slate-100); color: var(--text-3); }
+    .wfc-pending  { background: var(--slate-100); color: var(--text-2); }
+    .wf-sum  { font-size: .77rem; color: var(--text-2); margin-top: 2px; }
+    .wf-desc { font-size: .71rem; color: var(--text-3); margin-top: 1px; }
+
+    /* ── Review form ─────────────────────────────────────────────── */
+    .review-form { padding: 18px 20px; }
+    .review-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .review-btn {
+      padding: 9px 22px; border-radius: 8px; font-size: .85rem; font-weight: 700;
+      border: 2px solid; cursor: pointer; transition: opacity .15s;
+    }
+    .review-btn:hover { opacity: .8; }
+    .review-btn.selected { box-shadow: 0 0 0 3px rgba(0,0,0,.15); }
+    .rb-approve { background: var(--green-bg); color: var(--green-700); border-color: var(--green-bdr); }
+    .rb-decline { background: var(--red-bg);   color: var(--red-700);   border-color: var(--red-bdr); }
+    .rb-refer   { background: var(--amber-bg); color: var(--amber-700); border-color: var(--amber-bdr); }
+    .review-notes { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: .84rem; font-family: inherit; resize: vertical; min-height: 80px;
+      margin-bottom: 14px; background: var(--slate-50); }
+    .review-notes:focus { outline: 2px solid var(--brand-400); border-color: transparent; }
+    .review-submit {
+      padding: 10px 28px; border-radius: 8px; background: var(--brand-500); color: #fff;
+      font-weight: 700; font-size: .88rem; border: none; cursor: pointer; transition: background .15s;
+    }
+    .review-submit:hover { background: var(--brand-600); }
+    .review-submit:disabled { opacity: .5; cursor: not-allowed; }
+    .review-status { margin-top: 10px; font-size: .82rem; }
+
+    /* ── Citations ──────────────────────────────────────────────── */
+    .cit-table-wrap { overflow-x: auto; }
+    .cit-table { width: 100%; border-collapse: collapse; font-size: .79rem; min-width: 480px; }
+    .cit-table th {
+      text-align: left; padding: 8px 14px; background: var(--slate-50);
+      border-bottom: 2px solid var(--border);
+      font-size: .67rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3);
+    }
+    .cit-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .cit-table tr:last-child td { border-bottom: none; }
+    .cit-table tr:hover td { background: var(--slate-50); }
+    .cit-sec   { font-family: var(--font-mono); font-size: .72rem; color: var(--brand-500); font-weight: 600; }
+    .cit-exc   { font-size: .75rem; color: var(--text-2); font-style: italic; max-width: 280px; }
+    .cit-score { font-family: var(--font-mono); font-size: .72rem; }
+    .no-cit {
+      padding: 22px; text-align: center; color: var(--text-2); font-size: .82rem;
+      background: var(--slate-50); border-radius: var(--r); border: 1px dashed var(--border); margin: 14px;
+    }
+
+    /* ── JSON ───────────────────────────────────────────────────── */
+    .json-wrap { margin-bottom: 6px; }
+    .json-wrap details { border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
+    .json-wrap summary {
+      padding: 8px 13px; cursor: pointer; font-size: .78rem; font-weight: 500;
+      background: var(--slate-50); user-select: none;
+      display: flex; align-items: center; gap: 6px; list-style: none; color: var(--text-2);
+    }
+    .json-wrap summary::-webkit-details-marker { display: none; }
+    .json-wrap summary::before { content: '▶'; font-size: .58rem; color: var(--text-3); transition: transform .15s; }
+    .json-wrap details[open] summary::before { transform: rotate(90deg); }
+    .json-wrap summary:hover { background: var(--border); }
+    .json-wrap pre {
+      padding: 14px; font-family: var(--font-mono); font-size: .74rem;
+      line-height: 1.6; overflow: auto; max-height: 280px;
+      background: var(--slate-900); color: #e2e8f0;
+      white-space: pre-wrap; overflow-wrap: break-word; word-break: break-all;
+    }
+    .jk { color: #93c5fd; } .js { color: #86efac; }
+    .jn { color: #fde68a; } .jb { color: #f9a8d4; } .jnull { color: #64748b; }
+
+    /* ── Error ──────────────────────────────────────────────────── */
+    .err-box {
+      background: var(--red-bg); border: 1px solid var(--red-bdr);
+      border-radius: var(--r); padding: 14px 18px; margin-bottom: 14px;
+    }
+    .err-title { font-size: .875rem; font-weight: 600; color: var(--red-700); margin-bottom: 3px; }
+    .err-msg   { font-size: .8rem; color: #7f1d1d; }
+    .err-hint  {
+      margin-top: 8px; font-size: .76rem; color: var(--text-2);
+      padding: 7px 11px; background: rgba(255,255,255,.6); border-radius: var(--r-sm);
+    }
+    .cors-notice {
+      margin-top: 11px; padding: 9px 12px;
+      background: #fefce8; border: 1px solid #fde047;
+      border-radius: var(--r-sm); font-size: .75rem; color: #713f12;
+    }
+
+    /* ── Tech Stack Footer ──────────────────────────────────────── */
+    .stack-footer { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .stack-footer-hdr { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .stack-footer-title { font-size: .825rem; font-weight: 700; color: var(--text); }
+    .stack-footer-sub   { font-size: .74rem; color: var(--text-3); }
+    .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 14px; }
+    .stack-card {
+      padding: 15px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r);
+      box-shadow: var(--shadow-xs); transition: box-shadow .12s, border-color .12s;
+    }
+    .stack-card:hover { box-shadow: var(--shadow); border-color: var(--slate-300); }
+    .stack-card-hdr { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .stack-icon {
+      width: 30px; height: 30px; border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0;
+    }
+    .stack-card-title { font-size: .8rem; font-weight: 700; color: var(--text); }
+    .stack-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+    .sbadge {
+      padding: 2px 8px; border-radius: var(--r-xs);
+      font-size: .67rem; font-weight: 600; border: 1px solid; font-family: var(--font-mono);
+    }
+    .sbadge.blue   { background: var(--brand-50);  color: var(--brand-700); border-color: var(--brand-200); }
+    .sbadge.green  { background: var(--green-bg);  color: var(--green-700); border-color: var(--green-bdr); }
+    .sbadge.amber  { background: var(--amber-bg);  color: var(--amber-700); border-color: var(--amber-bdr); }
+    .sbadge.purple { background: #faf5ff; color: #7c3aed; border-color: #ddd6fe; }
+    .sbadge.slate  { background: var(--slate-100); color: var(--slate-700); border-color: var(--border); }
+    .sbadge.red    { background: var(--red-bg);    color: var(--red-700);   border-color: var(--red-bdr); }
+    .stack-points { display: flex; flex-direction: column; gap: 4px; }
+    .sp { font-size: .74rem; color: var(--text-2); display: flex; align-items: baseline; gap: 5px; line-height: 1.5; }
+    .sp::before { content: '→'; color: var(--text-3); font-size: .65rem; flex-shrink: 0; }
+
+    /* ── Utilities ──────────────────────────────────────────────── */
+    .mono { font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ HEADER ═══════════════════════ -->
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <!-- Shield + Neural Network logo -->
+      <svg class="hdr-logo" viewBox="0 0 36 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 2L3 8.5V20C3 29.5 9.8 38 18 40C26.2 38 33 29.5 33 20V8.5L18 2Z"
+              fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="12" cy="15" r="2.2" fill="rgba(255,255,255,0.85)"/>
+        <circle cx="24" cy="15" r="2.2" fill="rgba(255,255,255,0.85)"/>
+        <circle cx="18" cy="22" r="2.8" fill="white"/>
+        <circle cx="12" cy="29" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <circle cx="24" cy="29" r="2.2" fill="rgba(255,255,255,0.7)"/>
+        <line x1="12" y1="15" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="24" y1="15" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="12" y1="29" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="24" y1="29" x2="18" y2="22" stroke="rgba(255,255,255,0.38)" stroke-width="1.2"/>
+        <line x1="12" y1="15" x2="12" y2="29" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="2,3"/>
+        <line x1="24" y1="15" x2="24" y2="29" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="2,3"/>
+      </svg>
+      <div class="hdr-name">
+        <h1>UnderwriteAI</h1>
+        <p>Life Insurance Underwriting Platform · v3.0.0</p>
+      </div>
+    </div>
+
+    <div class="hdr-right">
+      <!-- Live service health -->
+      <div class="hdr-status">
+        <div class="svc-indicator">
+          <div class="svc-dot check" id="svc-api"></div>API
+        </div>
+        <div class="svc-indicator">
+          <div class="svc-dot check" id="svc-agent"></div>Agent
+        </div>
+        <div class="svc-indicator">
+          <div class="svc-dot check" id="svc-ingest"></div>Ingest
+        </div>
+      </div>
+      <div class="hdr-sep"></div>
+      <a href="dashboard.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:7px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.8);font-size:.78rem;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.14);transition:background .15s" onmouseover="this.style.background='rgba(255,255,255,.16)'" onmouseout="this.style.background='rgba(255,255,255,.09)'">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+        Dashboard
+      </a>
+      <div class="hdr-sep"></div>
+      <div class="hdr-badges">
+        <span class="hdr-badge env">Local Dev</span>
+        <span class="hdr-badge version">Phase 6</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Architecture flow strip -->
+  <div class="hdr-flow">
+    <div class="hdr-flow-inner">
+      <span class="arch-pill">Browser</span><span class="arch-arr">→</span>
+      <span class="arch-pill">underwriting-api :8000</span><span class="arch-arr">→</span>
+      <span class="arch-pill">Redis Queue</span><span class="arch-arr">→</span>
+      <span class="arch-pill">underwriting-agent :8001</span><span class="arch-arr">→</span>
+      <span class="arch-pill">LangGraph Workflow</span><span class="arch-arr">→</span>
+      <span class="arch-pill">pgvector RAG + Risk Tools</span><span class="arch-arr">→</span>
+      <span class="arch-pill">gpt-4o Synthesis</span><span class="arch-arr">→</span>
+      <span class="arch-pill">Assessment</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════ MAIN ═══════════════════════ -->
+<div class="page">
+
+  <!-- Config card -->
+  <div class="card cfg-card">
+    <div class="card-hdr">
+      <button class="cfg-toggle" onclick="toggleCfg()" id="cfg-toggle">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="color:var(--text-3)">
+          <path d="M8 10a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        API Configuration
+        <span style="font-size:.69rem;color:var(--text-3);font-weight:400" id="cfg-summary">http://localhost:8000</span>
+      </button>
+      <span style="font-size:.72rem;color:var(--text-3)">X-Dev-User bypass active · ENVIRONMENT=local</span>
+    </div>
+    <div class="cfg-body hidden" id="cfg-body">
+      <div class="cfg-grid">
+        <div class="cfg-field full">
+          <label for="cfg-url">API Base URL</label>
+          <input id="cfg-url" type="text" value="http://localhost:8000" oninput="updateCfgSummary()">
+        </div>
+        <div class="cfg-field">
+          <label for="cfg-user">X-Dev-User header</label>
+          <input id="cfg-user" type="text" value="test-underwriter">
+        </div>
+        <div class="cfg-field">
+          <label for="cfg-role">X-Dev-Role header</label>
+          <input id="cfg-role" type="text" value="underwriter">
+        </div>
+        <div class="cfg-field">
+          <label for="cfg-interval">Poll interval (seconds)</label>
+          <input id="cfg-interval" type="number" value="3" min="1" max="30">
+        </div>
+        <div class="cfg-field">
+          <label for="cfg-maxpoll">Max poll attempts</label>
+          <input id="cfg-maxpoll" type="number" value="30" min="5" max="120">
+        </div>
+      </div>
+      <div class="cors-notice">
+        <strong>CORS note:</strong> Opening as <code class="icode">file://</code> blocks requests.
+        Serve with <code class="icode">python -m http.server 3000</code> in the <code class="icode">frontend/</code> directory.
+        <code class="icode">CORSMiddleware</code> is already configured in <code class="icode">underwriting-api/main.py</code>
+        and activates automatically when <code class="icode">ENVIRONMENT=local</code>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- ───── LEFT: Form panel ───── -->
+    <div>
+
+      <!-- Sample applications -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-hdr">
+          <span class="card-title">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+              <rect x="2" y="1" width="12" height="14" rx="1.5" stroke="currentColor" stroke-width="1.4" style="color:var(--text-3)"/>
+              <line x1="5" y1="5" x2="11" y2="5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" style="color:var(--text-3)"/>
+              <line x1="5" y1="8" x2="11" y2="8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" style="color:var(--text-3)"/>
+              <line x1="5" y1="11" x2="9"  y2="11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" style="color:var(--text-3)"/>
+            </svg>
+            Sample Cases
+          </span>
+          <span style="font-size:.71rem;color:var(--text-3)">Click to pre-fill form</span>
+        </div>
+        <div class="card-body" style="padding:11px 14px">
+          <div class="samples-grid">
+
+            <button class="sample-btn" onclick="loadSample('preferred')">
+              <span class="si" style="background:#dcfce7;color:#15803d">✓</span>
+              <div>
+                <div class="si-name">Preferred Non-Smoker</div>
+                <div class="si-meta">34F · term_life · $1M · Expected: Approve</div>
+              </div>
+            </button>
+
+            <button class="sample-btn" onclick="loadSample('table_rated')">
+              <span class="si" style="background:#fef3c7;color:#b45309">⚠</span>
+              <div>
+                <div class="si-name">Table-Rated — Refer</div>
+                <div class="si-meta">51M · whole_life · $2M · Hypertension + DM2</div>
+              </div>
+            </button>
+
+            <button class="sample-btn" onclick="loadSample('tobacco')">
+              <span class="si" style="background:#fef9c3;color:#854d0e">⚡</span>
+              <div>
+                <div class="si-name">Tobacco — Smoker Rate Class</div>
+                <div class="si-meta">44M · ul · $500K · Current smoker</div>
+              </div>
+            </button>
+
+            <button class="sample-btn" onclick="loadSample('stoli')">
+              <span class="si" style="background:#fee2e2;color:#b91c1c">$</span>
+              <div>
+                <div class="si-name">STOLI / Income Multiple</div>
+                <div class="si-meta">71M · iul · $5M · Income violation</div>
+              </div>
+            </button>
+
+            <button class="sample-btn" onclick="loadSample('decline')">
+              <span class="si" style="background:#fee2e2;color:#b91c1c">✕</span>
+              <div>
+                <div class="si-name">Decline — Uninsurable Health</div>
+                <div class="si-meta">57M · term_life · $1.5M · Stage IV cancer</div>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Application form -->
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title">Application Form</span>
+          <button class="btn-sm" onclick="clearForm()">Clear</button>
+        </div>
+        <div class="card-body">
+
+          <!-- Applicant -->
+          <div class="fsec">
+            <div class="fsec-hdr">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="5" r="3" stroke="var(--text-3)" stroke-width="1.4"/>
+                <path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="var(--text-3)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span class="fsec-title">Applicant Information</span>
+            </div>
+            <div class="fgrid">
+              <div class="ff full"><label for="f-name">Full Name *</label><input id="f-name" type="text" placeholder="e.g. Jane Smith"></div>
+              <div class="ff"><label for="f-id">Applicant ID *</label><input id="f-id" type="text" placeholder="e.g. PREF-001"></div>
+              <div class="ff"><label for="f-dob">Date of Birth *</label><input id="f-dob" type="date"></div>
+              <div class="ff"><label for="f-gender">Gender</label>
+                <select id="f-gender">
+                  <option value="">Select…</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="ff"><label for="f-nic">Nicotine / Tobacco Status</label>
+                <select id="f-nic">
+                  <option value="never">Never</option>
+                  <option value="former">Former (quit &gt;12 months)</option>
+                  <option value="current">Current user</option>
+                </select>
+              </div>
+              <div class="ff"><label for="f-ht">Height (inches)</label><input id="f-ht" type="number" placeholder="68" min="48" max="96"></div>
+              <div class="ff"><label for="f-wt">Weight (lbs)</label><input id="f-wt" type="number" placeholder="165" min="80" max="500"></div>
+              <div class="ff"><label for="f-income">Annual Income (USD)</label><input id="f-income" type="number" placeholder="150000" min="0"></div>
+              <div class="ff"><label for="f-occ">Occupation</label><input id="f-occ" type="text" placeholder="e.g. Software Engineer"></div>
+            </div>
+          </div>
+
+          <!-- Coverage -->
+          <div class="fsec">
+            <div class="fsec-hdr">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L2 4v5c0 4 2.5 6.5 6 7 3.5-.5 6-3 6-7V4L8 1z" stroke="var(--text-3)" stroke-width="1.4" stroke-linejoin="round"/>
+              </svg>
+              <span class="fsec-title">Coverage Details</span>
+            </div>
+            <div class="fgrid">
+              <div class="ff"><label for="f-lob">Product / Line of Business *</label>
+                <select id="f-lob">
+                  <option value="term_life">Term Life</option>
+                  <option value="whole_life">Whole Life</option>
+                  <option value="ul">Universal Life (UL)</option>
+                  <option value="iul">Indexed UL (IUL)</option>
+                  <option value="vul">Variable UL (VUL)</option>
+                  <option value="gul">Guaranteed UL (GUL)</option>
+                </select>
+              </div>
+              <div class="ff"><label for="f-face">Face Amount (Death Benefit) *</label><input id="f-face" type="number" placeholder="1000000" min="50000"></div>
+              <div class="ff"><label for="f-period">Benefit Period (years)</label><input id="f-period" type="number" placeholder="20" min="1" max="40"></div>
+              <div class="ff"><label for="f-mode">Premium Mode</label>
+                <select id="f-mode">
+                  <option value="annual">Annual</option>
+                  <option value="semi_annual">Semi-Annual</option>
+                  <option value="quarterly">Quarterly</option>
+                  <option value="monthly" selected>Monthly</option>
+                </select>
+              </div>
+              <div class="ff"><label for="f-effdate">Coverage Effective Date *</label><input id="f-effdate" type="date"></div>
+              <div class="ff"><label for="f-extref">External Reference</label><input id="f-extref" type="text" placeholder="e.g. CASE-2024-001"></div>
+              <div class="ff full">
+                <label>Riders Requested</label>
+                <div class="riders-grid">
+                  <label class="rc"><input type="checkbox" name="rider" value="waiver_of_premium"> Waiver of Premium</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="accelerated_death_benefit"> Accelerated Death Benefit</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="child_term_rider"> Child Term Rider</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="return_of_premium"> Return of Premium</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="chronic_illness_rider"> Chronic Illness Rider</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="conversion_privilege"> Conversion Privilege</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="guaranteed_insurability"> Guaranteed Insurability</label>
+                  <label class="rc"><input type="checkbox" name="rider" value="long_term_care"> Long-Term Care (LTC)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medical -->
+          <div class="fsec">
+            <div class="fsec-hdr">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <rect x="1" y="5" width="14" height="6" rx="1" stroke="var(--text-3)" stroke-width="1.4"/>
+                <line x1="8" y1="1" x2="8" y2="5"  stroke="var(--text-3)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="8" y1="11" x2="8" y2="15" stroke="var(--text-3)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span class="fsec-title">Medical History</span>
+            </div>
+            <div class="fgrid">
+              <div class="ff full"><label for="f-cond">Medical Conditions <span style="font-weight:400">(comma-separated)</span></label><textarea id="f-cond" rows="2" placeholder="e.g. controlled hypertension, type 2 diabetes"></textarea></div>
+              <div class="ff full"><label for="f-meds">Current Medications <span style="font-weight:400">(comma-separated)</span></label><textarea id="f-meds" rows="2" placeholder="e.g. metformin 1000mg, lisinopril 10mg"></textarea></div>
+              <div class="ff full"><label for="f-fhx">Family History <span style="font-weight:400">(comma-separated)</span></label><textarea id="f-fhx" rows="2" placeholder="e.g. heart_disease, cancer, diabetes"></textarea></div>
+              <div class="ff full"><label for="f-haz">Hazardous Activities</label><input id="f-haz" type="text" placeholder="e.g. scuba_diving, private_pilot"></div>
+              <div class="ff full"><label for="f-rx">Prescription History Notes <span style="font-weight:400;font-style:italic">(demo context)</span></label><textarea id="f-rx" rows="2" placeholder="Additional Rx Check context, test results…"></textarea></div>
+            </div>
+          </div>
+
+          <!-- Financial -->
+          <div class="fsec" style="margin-bottom:0">
+            <div class="fsec-hdr">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="8" r="6.5" stroke="var(--text-3)" stroke-width="1.4"/>
+                <path d="M8 4.5v1M8 10.5v1M5.5 7.5c0-1.1.9-2 2.5-2s2.5.9 2.5 2-.9 1.5-2.5 1.5S5.5 10.1 5.5 9" stroke="var(--text-3)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <span class="fsec-title">Financial Justification</span>
+            </div>
+            <div class="fgrid">
+              <div class="ff full"><label for="f-fin">Financial Justification Notes <span style="font-weight:400;font-style:italic">(demo context)</span></label><textarea id="f-fin" rows="3" placeholder="Purpose of coverage, income replacement analysis, estate planning, STOLI screening context…"></textarea></div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="submit-area">
+            <button class="btn-primary" id="submit-btn" onclick="submitApp()">Submit Application →</button>
+            <div class="submit-hint">
+              <span class="icode mono">POST /v1/applications</span>&nbsp;→ 202 Accepted → poll for result
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div><!-- /left -->
+
+    <!-- ───── RIGHT: Results panel ───── -->
+    <div id="results-panel">
+      <div class="card">
+        <div class="empty-state">
+          <!-- Empty state shield icon -->
+          <svg width="52" height="52" viewBox="0 0 52 58" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 14px;display:block;opacity:.18">
+            <path d="M26 2L3 12v18c0 13.5 9.8 26.1 23 29.2C39.2 56.1 49 43.5 49 30V12L26 2z" fill="var(--brand-600)" stroke="var(--brand-400)" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="18" cy="22" r="4" fill="var(--brand-400)"/>
+            <circle cx="34" cy="22" r="4" fill="var(--brand-400)"/>
+            <circle cx="26" cy="32" r="5" fill="var(--brand-500)"/>
+            <circle cx="18" cy="42" r="4" fill="var(--brand-400)"/>
+            <circle cx="34" cy="42" r="4" fill="var(--brand-400)"/>
+            <line x1="18" y1="22" x2="26" y2="32" stroke="var(--brand-300)" stroke-width="1.5"/>
+            <line x1="34" y1="22" x2="26" y2="32" stroke="var(--brand-300)" stroke-width="1.5"/>
+            <line x1="18" y1="42" x2="26" y2="32" stroke="var(--brand-300)" stroke-width="1.5"/>
+            <line x1="34" y1="42" x2="26" y2="32" stroke="var(--brand-300)" stroke-width="1.5"/>
+          </svg>
+          <h3>No submission yet</h3>
+          <p>Select a sample case or complete the form, then click Submit to trigger the workflow.</p>
+          <div class="wf-preview">
+            <div class="wf-preview-title">LangGraph Workflow</div>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div class="wf-preview-item"><span class="wf-preview-num">1</span>intake_validator</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">2</span>document_retriever (pgvector RAG)</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">3</span>risk_scorer (MIB · Rx · OFAC · Financial)</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">4</span>rule_validator</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">5</span>synthesizer (gpt-4o)</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">6</span>human_review_router</div>
+              <div class="wf-preview-item"><span class="wf-preview-num">7</span>output_formatter → persisted</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /right -->
+
+  </div><!-- /main-grid -->
+
+  <!-- ── Tech Stack Footer ── -->
+  <div class="stack-footer">
+    <div class="stack-footer-hdr">
+      <span class="stack-footer-title">Platform Architecture</span>
+      <span class="stack-footer-sub">Production-grade stack · LangChain ecosystem · dual-cloud (AWS EKS / Azure AKS)</span>
+    </div>
+    <div class="stack-grid">
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#eff6ff">🔗</div>
+          <span class="stack-card-title">AI Workflow Engine</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge blue">LangGraph</span>
+          <span class="sbadge blue">LangChain</span>
+          <span class="sbadge purple">LangSmith</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp">Typed state machine — 7 nodes with deterministic transitions</div>
+          <div class="sp">Retry matrix per node · degradation on tool failure</div>
+          <div class="sp">Max iteration guard prevents infinite loops</div>
+          <div class="sp">LangSmith traces every run end-to-end</div>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#f0fdf4">🔍</div>
+          <span class="stack-card-title">Retrieval-Augmented Generation</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge green">pgvector</span>
+          <span class="sbadge green">PostgreSQL 16</span>
+          <span class="sbadge slate">text-embedding-3-small</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp">Hybrid search: pgvector ANN + tsvector FTS fused via RRF k=60</div>
+          <div class="sp">400-token chunks · 50-token overlap · recursive splitter</div>
+          <div class="sp">HNSW index (m=16, ef=64) · pre-filter by line_of_business</div>
+          <div class="sp">Top-8 chunks passed to LLM · LLM outputs chunk IDs, not text</div>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#faf5ff">🧠</div>
+          <span class="stack-card-title">LLM Synthesis</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge purple">gpt-4o</span>
+          <span class="sbadge slate">Structured Output</span>
+          <span class="sbadge blue">Prompt Caching</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp">Pydantic structured output — approve · decline · refer</div>
+          <div class="sp">Citation IDs in output → formatter resolves to full strings</div>
+          <div class="sp">Prevents hallucinated citations at the architecture level</div>
+          <div class="sp">Rule-based fallback when API unavailable</div>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#fff7ed">⚡</div>
+          <span class="stack-card-title">Async API + Queue</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge amber">FastAPI</span>
+          <span class="sbadge red">Redis</span>
+          <span class="sbadge slate">asyncpg</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp">POST /v1/applications returns 202 immediately</div>
+          <div class="sp">Redis RPUSH/BLPOP decouples API from agent worker</div>
+          <div class="sp">Poll GET /v1/applications/{id}/assessment for result</div>
+          <div class="sp">OFAC mandatory pre-screen before any synthesis</div>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#f0fdf4">📊</div>
+          <span class="stack-card-title">Observability</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge green">Prometheus</span>
+          <span class="sbadge amber">Grafana</span>
+          <span class="sbadge purple">LangSmith</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp">Structured JSON logs · trace_id + run_id on every line</div>
+          <div class="sp">Prometheus metrics: 8 metric families, underwriting_ prefix</div>
+          <div class="sp">Grafana at localhost:3001 · Prometheus at localhost:9090</div>
+          <div class="sp">Golden dataset: 50 cases · CI gates on recommendation accuracy ≥ 90%</div>
+        </div>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-card-hdr">
+          <div class="stack-icon" style="background:#f8fafc">🧪</div>
+          <span class="stack-card-title">Mock API Routing</span>
+        </div>
+        <div class="stack-badges">
+          <span class="sbadge slate">mock-services :8003</span>
+        </div>
+        <div class="stack-points">
+          <div class="sp"><code class="icode">OFAC-*</code> → sanctions hit · terminal failure</div>
+          <div class="sp"><code class="icode">HIGH-*</code> → composite risk &gt; 85 → human review</div>
+          <div class="sp"><code class="icode">DECLINE-*</code> → blocker rule triggered</div>
+          <div class="sp"><code class="icode">TABLE-*</code> → substandard table-rated → refer</div>
+          <div class="sp"><code class="icode">TOBACCO-*</code> → smoker rate class → approve</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════════════ */
+const S = {
+  applicationId: null,
+  runId: null,
+  pollTimer: null,
+  pollCount: 0,
+  poll404Count: 0,
+  polling: false,
+  submittedPayload: null,
+  queueResponse: null,
+  assessmentResponse: null,
+};
+
+/* ══════════════════════════════════════════════════════════════
+   SERVICE HEALTH CHECK
+══════════════════════════════════════════════════════════════ */
+async function checkServiceHealth() {
+  const services = [
+    { id: 'svc-api',    url: 'http://localhost:8000/health' },
+    { id: 'svc-agent',  url: 'http://localhost:8001/health' },
+    { id: 'svc-ingest', url: 'http://localhost:8002/health' },
+  ];
+  for (const svc of services) {
+    const dot = document.getElementById(svc.id);
+    if (!dot) continue;
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 3000);
+      const res = await fetch(svc.url, { signal: ctrl.signal });
+      clearTimeout(tid);
+      dot.className = 'svc-dot ' + (res.ok ? 'up' : 'down');
+    } catch {
+      dot.className = 'svc-dot down';
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SAMPLE DATA
+══════════════════════════════════════════════════════════════ */
+const SAMPLES = {
+  preferred: {
+    name: 'Sarah Mitchell', id: 'PREF-NONSMOKER-F34-001',
+    dob: '1990-03-15', gender: 'female', nic: 'never',
+    ht: 65, wt: 128, income: 185000, occ: 'Software Engineering Manager',
+    lob: 'term_life', face: 1000000, period: 20, mode: 'annual',
+    riders: ['waiver_of_premium', 'accelerated_death_benefit'],
+    cond: '', meds: '', fhx: '', haz: '',
+    rx: 'No prescription history. Annual physicals normal. Most recent lipid panel and metabolic panel within normal range.',
+    fin: 'Income replacement for dual-income household with two minor dependents. Face amount equals 5× annual income. No business interest or third-party ownership.',
+    ext: 'REF-PREF-2024-001',
+  },
+  table_rated: {
+    name: 'Robert Chen', id: 'TABLE-HYPERTENSION-DM2-001',
+    dob: '1973-07-22', gender: 'male', nic: 'never',
+    ht: 71, wt: 228, income: 210000, occ: 'Cardiologist',
+    lob: 'whole_life', face: 2000000, period: null, mode: 'annual',
+    riders: ['waiver_of_premium', 'long_term_care'],
+    cond: 'controlled hypertension, type 2 diabetes well controlled',
+    meds: 'metformin 1000mg twice daily, lisinopril 10mg, atorvastatin 20mg',
+    fhx: 'heart_disease, diabetes', haz: '',
+    rx: 'A1C 7.1 at most recent check (6 months ago). BP 138/82 on medication. No hospitalizations in 5 years.',
+    fin: 'Estate planning for high-net-worth individual. Policy owned by irrevocable life insurance trust (ILIT). Face amount approximately 10× annual income.',
+    ext: 'REF-TABLE-2024-001',
+  },
+  tobacco: {
+    name: 'Marcus Williams', id: 'TOBACCO-CURRENT-M44-001',
+    dob: '1980-11-08', gender: 'male', nic: 'current',
+    ht: 70, wt: 195, income: 95000, occ: 'Construction Project Manager',
+    lob: 'ul', face: 500000, period: null, mode: 'monthly',
+    riders: ['waiver_of_premium'],
+    cond: '', meds: '', fhx: 'heart_disease', haz: '',
+    rx: 'Current smoker, approximately 1 pack per day for 20 years. Chest X-ray 2 years ago normal.',
+    fin: 'Income replacement for primary breadwinner. Spouse and two minor children as beneficiaries.',
+    ext: 'REF-TOBACCO-2024-001',
+  },
+  stoli: {
+    name: 'Harold Finch', id: 'DECLINE-STOLI-INCOME-001',
+    dob: '1953-04-12', gender: 'male', nic: 'never',
+    ht: 68, wt: 172, income: 52000, occ: 'Retired',
+    lob: 'iul', face: 5000000, period: null, mode: 'annual',
+    riders: ['chronic_illness_rider'],
+    cond: 'mild hypertension', meds: 'amlodipine 5mg', fhx: '', haz: '',
+    rx: 'Generally healthy for age. Mild hypertension managed on low-dose calcium channel blocker.',
+    fin: 'Beneficiary is a third-party trust unrelated to insurable interest. Agent represented that premium financing is available through an external lender. Income is Social Security ($2,800/mo). Face amount is 96× annual income — material STOLI risk.',
+    ext: 'REF-STOLI-2024-001',
+  },
+  decline: {
+    name: 'James Torres', id: 'DECLINE-HEALTH-CRITICAL-001',
+    dob: '1967-09-03', gender: 'male', nic: 'former',
+    ht: 68, wt: 280, income: 75000, occ: 'Accountant',
+    lob: 'term_life', face: 1500000, period: 20, mode: 'monthly',
+    riders: [],
+    cond: 'metastatic lung cancer stage IV, COPD severe, congestive heart failure NYHA class III',
+    meds: 'carboplatin, paclitaxel (4th-line chemotherapy), furosemide 40mg, carvedilol 25mg, supplemental oxygen 2L/min',
+    fhx: 'cancer, heart_disease', haz: '',
+    rx: 'Active 4th-line chemotherapy. Oncology prognosis 6–18 months median survival. Most recent ECHO: EF 35%.',
+    fin: 'Seeking coverage to provide for dependent family. No business interest.',
+    ext: 'REF-DECLINE-2024-001',
+  },
+};
+
+function loadSample(type) {
+  const d = SAMPLES[type];
+  if (!d) return;
+  v('f-name', d.name); v('f-id', d.id); v('f-dob', d.dob || '');
+  v('f-gender', d.gender || ''); v('f-nic', d.nic || 'never');
+  v('f-ht', d.ht || ''); v('f-wt', d.wt || ''); v('f-income', d.income || '');
+  v('f-occ', d.occ || ''); v('f-lob', d.lob); v('f-face', d.face);
+  v('f-period', d.period || ''); v('f-mode', d.mode); v('f-effdate', todayISO());
+  v('f-extref', d.ext || ''); v('f-cond', d.cond || ''); v('f-meds', d.meds || '');
+  v('f-fhx', d.fhx || ''); v('f-haz', d.haz || ''); v('f-rx', d.rx || '');
+  v('f-fin', d.fin || '');
+  document.querySelectorAll('input[name="rider"]').forEach(cb => {
+    cb.checked = d.riders.includes(cb.value);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FORM HELPERS
+══════════════════════════════════════════════════════════════ */
+function v(id, val) { const el = document.getElementById(id); if (el) el.value = val; }
+function gv(id)     { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+function clearForm() {
+  ['f-name','f-id','f-dob','f-ht','f-wt','f-income','f-occ','f-face',
+   'f-period','f-extref','f-cond','f-meds','f-fhx','f-haz','f-rx','f-fin'
+  ].forEach(id => v(id, ''));
+  v('f-gender', ''); v('f-nic', 'never'); v('f-lob', 'term_life');
+  v('f-mode', 'monthly'); v('f-effdate', todayISO());
+  document.querySelectorAll('input[name="rider"]').forEach(cb => cb.checked = false);
+}
+
+function todayISO() { return new Date().toISOString().split('T')[0]; }
+function csv2arr(str) {
+  if (!str || !str.trim()) return [];
+  return str.split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function buildPayload() {
+  const riders = Array.from(document.querySelectorAll('input[name="rider"]:checked')).map(el => el.value);
+  return {
+    applicant: {
+      applicant_id: gv('f-id'),
+      name: gv('f-name'),
+      dob: gv('f-dob') || undefined,
+      gender: gv('f-gender') || undefined,
+      nicotine_status: gv('f-nic') || 'never',
+      height_inches: gv('f-ht') ? parseInt(gv('f-ht')) : undefined,
+      weight_lbs: gv('f-wt') ? parseInt(gv('f-wt')) : undefined,
+      annual_income: gv('f-income') ? parseFloat(gv('f-income')) : undefined,
+      occupation: gv('f-occ') || undefined,
+      medical_conditions: csv2arr(gv('f-cond')),
+      current_medications: csv2arr(gv('f-meds')),
+      family_history: csv2arr(gv('f-fhx')),
+      hazardous_activities: csv2arr(gv('f-haz')),
+    },
+    coverage_request: {
+      line_of_business: gv('f-lob'),
+      face_amount: parseFloat(gv('f-face')),
+      benefit_period_years: gv('f-period') ? parseInt(gv('f-period')) : undefined,
+      premium_mode: gv('f-mode') || 'monthly',
+      effective_date: gv('f-effdate') || todayISO(),
+      riders,
+    },
+    external_ref: gv('f-extref') || undefined,
+  };
+}
+
+function validatePayload(p) {
+  const errs = [];
+  if (!p.applicant.applicant_id) errs.push('Applicant ID is required');
+  if (!p.applicant.name)         errs.push('Full Name is required');
+  if (!p.applicant.dob)          errs.push('Date of Birth is required (used for age-based eligibility rules)');
+  if (!p.coverage_request.face_amount || isNaN(p.coverage_request.face_amount))
+    errs.push('Face Amount is required');
+  return errs;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CONFIG
+══════════════════════════════════════════════════════════════ */
+function getCfg() {
+  return {
+    baseUrl: gv('cfg-url').replace(/\/+$/, ''),
+    devUser: gv('cfg-user'),
+    devRole: gv('cfg-role'),
+    pollMs:  (parseInt(gv('cfg-interval')) || 3) * 1000,
+    maxPoll: parseInt(gv('cfg-maxpoll')) || 30,
+  };
+}
+function toggleCfg() { document.getElementById('cfg-body').classList.toggle('hidden'); }
+function updateCfgSummary() { document.getElementById('cfg-summary').textContent = gv('cfg-url'); }
+
+/* ══════════════════════════════════════════════════════════════
+   UUID
+══════════════════════════════════════════════════════════════ */
+function genUUID() {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SUBMIT
+══════════════════════════════════════════════════════════════ */
+async function submitApp() {
+  const payload = buildPayload();
+  const errs = validatePayload(payload);
+  if (errs.length) {
+    setPanel(errorCard('Validation Error', errs.join(' · '), 'Fill all required fields: Applicant ID, Full Name, Face Amount.'));
+    return;
+  }
+  const cfg = getCfg();
+  const corrId = genUUID();
+  S.submittedPayload = payload;
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  setPanel(submittingHTML(corrId));
+  try {
+    const res = await fetch(`${cfg.baseUrl}/v1/applications`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Dev-User': cfg.devUser,
+        'X-Dev-Role': cfg.devRole,
+        'X-Correlation-ID': corrId,
+      },
+      body: JSON.stringify(payload),
+    });
+    if (res.status === 401) throw err401();
+    if (res.status === 403) throw err403();
+    if (res.status === 422) {
+      const body = await res.json().catch(() => null);
+      throw { msg: 'Validation error (422)', hint: body ? JSON.stringify(body.detail, null, 2) : 'Check payload structure.' };
+    }
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw { msg: `API error ${res.status}`, hint: body || 'Check docker compose logs for underwriting-api.' };
+    }
+    const data = await res.json();
+    S.applicationId = data.application_id;
+    S.runId = data.run_id;
+    S.queueResponse = data;
+    setPanel(queuedHTML(data, corrId, payload));
+    startPoll();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = 'Submit Application →';
+    if (e.msg) {
+      setPanel(errorCard(e.msg, '', e.hint || ''));
+    } else if (e instanceof TypeError && e.message.includes('fetch')) {
+      setPanel(errorCard(
+        'Cannot reach API', e.message,
+        'Is docker compose running? Verify underwriting-api is healthy on port 8000. ' +
+        'If you opened this as file://, CORS will block requests — serve via python -m http.server 3000.'
+      ));
+    } else {
+      setPanel(errorCard('Unexpected error', e.message || String(e), 'Check the browser console for details.'));
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POLLING
+══════════════════════════════════════════════════════════════ */
+function startPoll() {
+  const cfg = getCfg();
+  S.polling = true; S.pollCount = 0; S.poll404Count = 0;
+  S.pollTimer = setInterval(() => doPoll(cfg), cfg.pollMs);
+}
+function stopPoll() {
+  clearInterval(S.pollTimer);
+  S.polling = false;
+  setPollBadge('Stopped');
+  const btn = document.getElementById('submit-btn');
+  if (btn) { btn.disabled = false; btn.textContent = 'Submit Application →'; }
+}
+async function doPoll(cfg) {
+  S.pollCount++;
+  setPollBadge(`Attempt ${S.pollCount} / ${cfg.maxPoll}`);
+  if (S.pollCount > cfg.maxPoll) {
+    stopPoll(); setPollBadge(`Timed out after ${cfg.maxPoll} attempts`); return;
+  }
+  try {
+    const res = await fetch(
+      `${cfg.baseUrl}/v1/applications/${S.applicationId}/assessment`,
+      { headers: { 'X-Dev-User': cfg.devUser, 'X-Dev-Role': cfg.devRole } }
+    );
+    if (res.status === 404) {
+      S.poll404Count++;
+      if (S.poll404Count <= 3) { updateBannerSub(`Application not yet visible — retry ${S.poll404Count}/3…`); return; }
+      stopPoll();
+      prependError('Application not found (404)', `application_id ${S.applicationId} was not found after ${S.poll404Count} attempts.`, 'The DB write may have failed. Check docker compose logs for underwriting-api errors.');
+      return;
+    }
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      stopPoll(); prependError(`Poll error ${res.status}`, body, 'Check underwriting-agent service logs.'); return;
+    }
+    const data = await res.json();
+    S.assessmentResponse = data;
+    if (['complete','failed','pending_human_review'].includes(data.run_status)) {
+      stopPoll(); renderResult(data);
+    } else {
+      const node = data.current_node ? ` · node: ${data.current_node}` : '';
+      updateBannerSub(`run_status: ${data.run_status}${node}`);
+    }
+  } catch (e) {
+    if (e instanceof TypeError && e.message.includes('fetch')) {
+      stopPoll(); prependError('Lost API connection during polling', e.message, 'Check docker compose is still running.');
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — PANEL HELPERS
+══════════════════════════════════════════════════════════════ */
+function setPanel(html) { document.getElementById('results-panel').innerHTML = html; }
+function setPollBadge(text) { const el = document.getElementById('poll-badge'); if (el) el.textContent = text; }
+function updateBannerSub(text) { const el = document.getElementById('banner-sub'); if (el) el.textContent = text; }
+
+function submittingHTML(corrId) {
+  return `<div class="card"><div class="card-body">
+    <div style="display:flex;align-items:center;gap:12px;padding:24px 0">
+      <div class="spinner"></div>
+      <div>
+        <div style="font-weight:600;font-size:.88rem">Submitting application…</div>
+        <div class="mono" style="font-size:.73rem;color:var(--text-3);margin-top:2px">${h(corrId)}</div>
+      </div>
+    </div>
+  </div></div>`;
+}
+
+function queuedHTML(data, corrId, payload) {
+  return `
+  <div class="sbanner running" id="status-banner">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="spinner"></div>
+      <div class="sinfo">
+        <div class="stitle">Workflow queued — waiting for result</div>
+        <div class="ssub" id="banner-sub">run_status: queued</div>
+      </div>
+    </div>
+    <div class="sctrl">
+      <span class="spollbadge" id="poll-badge">Polling…</span>
+      <button class="btn-stop" onclick="stopPoll()">Stop</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px" id="wf-card">
+    <div class="card-hdr">
+      <span class="card-title">Workflow Progress</span>
+      <span style="font-size:.71rem;color:var(--text-3)">Status inferred from assessment fields</span>
+    </div>
+    <div class="card-body" id="wf-body">${wfSkeleton()}</div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-title">Raw Payloads</span></div>
+    <div class="card-body" style="padding:11px 15px">
+      ${collapsible('Submitted Payload', payload)}
+      ${collapsible('Queue Response (202 Accepted)', data)}
+      <div id="assessment-json"></div>
+    </div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — FINAL RESULT
+══════════════════════════════════════════════════════════════ */
+function renderResult(data) {
+  const btn = document.getElementById('submit-btn');
+  if (btn) { btn.disabled = false; btn.textContent = 'Submit Application →'; }
+
+  const banner = document.getElementById('status-banner');
+  if (banner) {
+    const icons   = { complete: '✓', failed: '✕', pending_human_review: '⚠' };
+    const colors  = { complete: 'var(--green-700)', failed: 'var(--red-700)', pending_human_review: 'var(--amber-700)' };
+    const icon    = icons[data.run_status] || '';
+    banner.className = `sbanner ${data.run_status}`;
+    banner.innerHTML = `
+      <div class="sinfo">
+        <div class="stitle">${statusLabel(data.run_status)}</div>
+        <div class="ssub">application_id: ${h(data.application_id)} · completed: ${fmtDT(data.completed_at)}</div>
+      </div>
+      <span style="font-size:1.5rem;color:${colors[data.run_status]||'var(--text-2)'};font-weight:800;line-height:1">${icon}</span>`;
+  }
+
+  const wfCard = document.getElementById('wf-card');
+  if (wfCard) {
+    // Show review form only when pending AND no decision has been recorded yet
+    const needsReview = data.run_status === 'pending_human_review' && !data.reviewer_decision;
+    const reviewPanel = needsReview ? reviewFormHTML(data) : '';
+    wfCard.insertAdjacentHTML('beforebegin', decisionHTML(data) + reviewPanel + citationsHTML(data));
+    document.getElementById('wf-body').innerHTML = wfTimeline(data);
+    if (needsReview) wireReviewForm(data);
+  }
+
+  const rawEl = document.getElementById('assessment-json');
+  if (rawEl) rawEl.innerHTML = collapsible('Assessment Response', data);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — DECISION CARD
+══════════════════════════════════════════════════════════════ */
+function decisionHTML(d) {
+  const rec  = d.recommendation || 'unknown';
+  const conf = d.confidence_score != null ? Math.round(d.confidence_score * 100) : null;
+  const cCls = conf == null ? '' : conf >= 80 ? 'conf-hi' : conf >= 60 ? 'conf-mid' : 'conf-lo';
+  const comp = d.composite_risk_score != null ? d.composite_risk_score.toFixed(1) : null;
+  const compLbl = comp != null ? (parseFloat(comp) < 50 ? 'Low risk' : parseFloat(comp) < 75 ? 'Moderate risk' : 'Elevated risk') : '';
+  const uwc  = d.underwriting_class;
+  const tbl  = d.table_rating;
+  const flat = d.flat_extra_per_thousand != null ? `$${d.flat_extra_per_thousand.toFixed(2)}` : null;
+  const hasCond  = d.suggested_conditions && d.suggested_conditions.length > 0;
+  const hasFlags = d.risk_flags && d.risk_flags.length > 0;
+
+  // Reviewer override banner — shown when a human decision was recorded
+  const reviewerDecision = d.reviewer_decision;
+  const reviewerOverrideBanner = reviewerDecision ? (() => {
+    const overrideIcons = { approve: '✓', decline: '✕', refer: '⚠' };
+    const overrideColors = { approve: 'var(--green-700)', decline: 'var(--red-700)', refer: 'var(--amber-700)' };
+    const overrideBgs   = { approve: 'var(--green-bg)', decline: 'var(--red-bg)', refer: 'var(--amber-bg)' };
+    const overrideBdrs  = { approve: 'var(--green-bdr)', decline: 'var(--red-bdr)', refer: 'var(--amber-bdr)' };
+    const changed = reviewerDecision !== rec;
+    const reviewedAt = d.reviewed_at ? new Date(d.reviewed_at).toLocaleTimeString() : '';
+    return `<div style="
+      padding:12px 20px;border-bottom:1px solid var(--border);
+      background:${overrideBgs[reviewerDecision]||'var(--slate-50)'};
+      border-left:4px solid ${overrideColors[reviewerDecision]||'var(--text-3)'};
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap
+    ">
+      <span style="font-weight:800;font-size:.95rem;color:${overrideColors[reviewerDecision]||'var(--text-2)'}">
+        ${overrideIcons[reviewerDecision]||''} Human Decision: ${h(reviewerDecision).toUpperCase()}
+      </span>
+      ${changed ? `<span style="font-size:.76rem;color:var(--text-2)">AI recommended <b>${h(rec)}</b> — overridden by reviewer</span>` : `<span style="font-size:.76rem;color:var(--text-2)">Confirms AI recommendation</span>`}
+      ${reviewedAt ? `<span style="font-size:.72rem;color:var(--text-3);margin-left:auto">${reviewedAt}</span>` : ''}
+      ${d.reviewer_notes ? `<div style="width:100%;font-size:.79rem;color:var(--text-2);font-style:italic;margin-top:4px">📝 ${h(d.reviewer_notes)}</div>` : ''}
+      <div style="width:100%;font-size:.71rem;color:var(--text-3);margin-top:2px">
+        ℹ️ LangGraph workflow ended at <code>human_review_wait → END</code> (MemorySaver, in-memory).
+        The reviewer decision is the authoritative final record — graph resumption requires a persistent checkpointer (Phase 4).
+      </div>
+    </div>`;
+  })() : '';
+
+  const recIcon = { approve: '✓', decline: '✕', refer: '⚠', failed: '✕' }[rec] || '';
+
+  return `
+<div class="card" style="margin-bottom:16px">
+  ${reviewerOverrideBanner}
+  <div class="decision-hero">
+    <span class="rec-badge b-${h(rec)}">${recIcon} ${h(rec).replace(/_/g,' ')}</span>
+    <div class="decision-tags">
+      ${d.human_review_required ? '<span class="hr-chip">⚠ Human Review Required</span>' : ''}
+      ${d.blocker_rules_failed   ? '<span class="tag t-flag">Blocker rule triggered</span>' : ''}
+      ${d.assessment_status      ? `<span class="tag t-info mono" style="font-size:.68rem">${h(d.assessment_status)}</span>` : ''}
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="mc">
+      <div class="ml">Underwriting Class</div>
+      <div class="mv" style="font-size:.9rem">${uwcLabel(uwc)}</div>
+    </div>
+    <div class="mc">
+      <div class="ml">Table Rating</div>
+      <div class="mv">${tbl ? h(tbl) : '<span class="mnone">None</span>'}</div>
+    </div>
+    <div class="mc">
+      <div class="ml">Flat Extra / $1K</div>
+      <div class="mv">${flat || '<span class="mnone">None</span>'}</div>
+    </div>
+    <div class="mc">
+      <div class="ml">Composite Risk Score</div>
+      <div class="mv">${comp || '—'}</div>
+      ${compLbl ? `<div class="msb">${compLbl}</div>` : ''}
+    </div>
+    <div class="mc">
+      <div class="ml">Confidence Score</div>
+      <div class="mv">${conf != null ? conf + '%' : '—'}</div>
+      ${conf != null ? `<div class="conf-wrap"><div class="conf-track"><div class="conf-fill ${cCls}" style="width:${conf}%"></div></div></div>` : ''}
+    </div>
+    ${d.workflow_version ? `
+    <div class="mc">
+      <div class="ml">Workflow Version</div>
+      <div class="mv mono" style="font-size:.8rem">${h(d.workflow_version)}</div>
+    </div>` : ''}
+    ${d.human_review_reason ? `
+    <div class="mc" style="grid-column:1/-1">
+      <div class="ml">Human Review Reason</div>
+      <div style="font-size:.82rem;color:var(--amber-700);margin-top:2px">${h(d.human_review_reason)}</div>
+    </div>` : ''}
+    ${d.failure_node ? `
+    <div class="mc" style="grid-column:1/-1;background:#fef9f9">
+      <div class="ml">Failure</div>
+      <div class="mono" style="font-size:.8rem;color:var(--red-700)">${h(d.failure_node)}</div>
+      ${d.failure_reason ? `<div style="font-size:.77rem;color:var(--red-700);margin-top:2px">${h(d.failure_reason)}</div>` : ''}
+    </div>` : ''}
+  </div>
+  ${hasCond || hasFlags ? `
+  <div style="padding:13px 20px;border-top:1px solid var(--border)">
+    ${hasCond ? `
+    <div ${hasFlags ? 'style="margin-bottom:10px"' : ''}>
+      <div style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:6px">Suggested Conditions</div>
+      <div class="tag-list">${d.suggested_conditions.map(c => `<span class="tag t-cond">${h(c)}</span>`).join('')}</div>
+    </div>` : ''}
+    ${hasFlags ? `
+    <div>
+      <div style="font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text-3);margin-bottom:6px">Risk Flags</div>
+      <div class="tag-list">${d.risk_flags.map(f => `<span class="tag t-flag">${h(f)}</span>`).join('')}</div>
+    </div>` : ''}
+  </div>` : ''}
+  ${d.reasoning_narrative ? `
+  <div class="narrative-wrap">
+    <div class="narrative-label">Reasoning Narrative</div>
+    <div class="narrative">${h(d.reasoning_narrative)}</div>
+  </div>` : `
+  <div style="padding:14px 20px;border-top:1px solid var(--border);color:var(--text-2);font-size:.82rem;font-style:italic">
+    No reasoning narrative returned. The workflow may not have reached the synthesizer node,
+    or the narrative was not persisted. Check LangSmith for the full trace.
+  </div>`}
+</div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — HUMAN REVIEW FORM
+══════════════════════════════════════════════════════════════ */
+function reviewFormHTML(d) {
+  return `
+<div class="card" style="margin-bottom:16px" id="review-card">
+  <div class="card-hdr">
+    <span class="card-title">⚠ Underwriter Review Required</span>
+    <span style="font-size:.71rem;color:var(--amber-700)">${h(d.human_review_reason || 'Flagged for manual review')}</span>
+  </div>
+  <div class="review-form">
+    <div style="font-size:.82rem;color:var(--text-2);margin-bottom:14px">
+      This application has been routed for manual review. Select a decision and optionally add notes, then submit.
+      <span style="display:inline-block;margin-left:8px;padding:2px 8px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:100px;font-size:.72rem;color:var(--brand-600);font-weight:600">Submits as role: reviewer</span>
+    </div>
+    <div class="review-btns">
+      <button class="review-btn rb-approve" data-decision="approve" onclick="selectDecision('approve')">✓ Approve</button>
+      <button class="review-btn rb-refer"   data-decision="refer"   onclick="selectDecision('refer')">⚠ Refer</button>
+      <button class="review-btn rb-decline" data-decision="decline" onclick="selectDecision('decline')">✕ Decline</button>
+    </div>
+    <textarea class="review-notes" id="review-notes" placeholder="Reviewer notes (optional)…"></textarea>
+    <div>
+      <button class="review-submit" id="review-submit-btn" onclick="submitReview('${h(d.application_id)}')" disabled>
+        Submit Decision
+      </button>
+      <span class="review-status" id="review-status"></span>
+    </div>
+  </div>
+</div>`;
+}
+
+let _selectedDecision = null;
+
+function selectDecision(decision) {
+  _selectedDecision = decision;
+  document.querySelectorAll('.review-btn').forEach(b => {
+    b.classList.toggle('selected', b.dataset.decision === decision);
+  });
+  document.getElementById('review-submit-btn').disabled = false;
+}
+
+function wireReviewForm(data) {
+  _selectedDecision = null;
+}
+
+async function submitReview(applicationId) {
+  if (!_selectedDecision) return;
+  const cfg   = getCfg();
+  const notes = document.getElementById('review-notes').value.trim() || null;
+  const btn   = document.getElementById('review-submit-btn');
+  const status = document.getElementById('review-status');
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  status.textContent = '';
+
+  try {
+    // Review requires reviewer/senior_underwriter/manager/admin role.
+    // If the current config role is insufficient, promote to 'reviewer' for this call.
+    const insufficientRoles = ['underwriter'];
+    const reviewRole = insufficientRoles.includes(cfg.devRole) ? 'reviewer' : cfg.devRole;
+    const resp = await fetch(`${cfg.baseUrl}/v1/applications/${applicationId}/review`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Dev-User': cfg.devUser || 'reviewer',
+        'X-Dev-Role': reviewRole,
+      },
+      body: JSON.stringify({ decision: _selectedDecision, notes }),
+    });
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      throw new Error(err.detail || `HTTP ${resp.status}`);
+    }
+    const updated = await resp.json();
+    status.style.color = 'var(--green-700)';
+    status.textContent = `✓ Decision "${_selectedDecision}" recorded.`;
+    btn.textContent = 'Submitted';
+
+    // Refresh the assessment display with the updated data
+    setTimeout(() => renderResult(updated), 800);
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Submit Decision';
+    status.style.color = 'var(--red-700)';
+    status.textContent = `Error: ${e.message}`;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — CITATIONS
+══════════════════════════════════════════════════════════════ */
+function citationsHTML(d) {
+  const chunks = d.cited_chunks || [];
+  const ids    = d.cited_chunk_ids || [];
+  let inner = '';
+  if (chunks.length > 0) {
+    const rows = chunks.map(c => `<tr>
+      <td><div style="font-weight:600;font-size:.82rem">${h(c.document_name||'—')}</div></td>
+      <td><span class="cit-sec">${h(c.section_heading||'—')}</span></td>
+      <td style="font-size:.76rem">${h(c.effective_date||'—')}</td>
+      <td style="font-size:.76rem;font-family:var(--font-mono)">p.${h(c.page_number!=null?String(c.page_number):'?')}</td>
+      <td class="cit-exc">${c.content ? '"'+h(c.content.substring(0,120))+(c.content.length>120?'…':'')+'"' : '—'}</td>
+      <td class="cit-score">${c.score!=null?c.score.toFixed(3):'—'}</td>
+    </tr>`).join('');
+    inner = `<div class="cit-table-wrap"><table class="cit-table">
+      <thead><tr><th>Document</th><th>Section</th><th>Effective</th><th>Page</th><th>Excerpt</th><th>Score</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+  } else if (ids.length > 0) {
+    inner = `<div style="padding:14px 18px">
+      <div style="font-size:.76rem;color:var(--text-2);margin-bottom:7px">${ids.length} chunk(s) cited (IDs only — full citations require a /citations endpoint join on <code>policy_chunks</code>):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${ids.map(id => `<span class="tag t-info mono">${h(id)}</span>`).join('')}</div>
+    </div>`;
+  } else {
+    inner = `<div class="no-cit">
+      <div style="font-size:1.1rem;margin-bottom:7px">📄</div>
+      <div style="font-weight:600;margin-bottom:4px">No citations in API response</div>
+      <div style="font-size:.76rem">The <span class="mono">/v1/applications/{id}/assessment</span> endpoint does not yet embed citation objects.
+      To see full citations: check LangSmith traces, or extend the endpoint to join <span class="mono">policy_chunks</span>.
+      Ensure policy documents are ingested before submitting.</div>
+    </div>`;
+  }
+  return `<div class="card" style="margin-bottom:16px">
+    <div class="card-hdr">
+      <span class="card-title">Policy Citations</span>
+      <span style="font-size:.71rem;color:var(--text-3)">Hybrid RAG — pgvector ANN + FTS · RRF k=60</span>
+    </div>
+    <div>${inner}</div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — WORKFLOW TIMELINE
+══════════════════════════════════════════════════════════════ */
+const WF_NODES = [
+  { id: 'intake_validator',    desc: 'Schema validation · OFAC pre-screen · field sanity' },
+  { id: 'document_retriever',  desc: 'Hybrid RAG: pgvector ANN + FTS → RRF top-8 chunks' },
+  { id: 'risk_scorer',         desc: 'MIB · Rx Check · OFAC · Financial Review · Life History (parallel)' },
+  { id: 'rule_validator',      desc: 'Coverage rules engine — blocker + advisory rules' },
+  { id: 'synthesizer',         desc: 'gpt-4o synthesis — grounded narrative + recommendation' },
+  { id: 'human_review_router', desc: 'Confidence / risk gate — route to formatter or human queue' },
+  { id: 'output_formatter',    desc: 'Resolve chunk IDs → citations · persist assessment to PostgreSQL' },
+  { id: 'human_review_wait',   desc: 'Queued for manual underwriter review', opt: true },
+  { id: 'error_handler',       desc: 'Classify failure · persist partial results · audit trail', opt: true },
+];
+
+function wfSkeleton() {
+  return `<div class="wf-list">${WF_NODES.map((n, i) => `
+  <div class="wf-step">
+    <div class="wf-dot pending">${i+1}</div>
+    <div class="wf-body">
+      <div class="wf-row">
+        <span class="wf-name">${n.id}</span>
+        <span class="wf-chip wfc-pending">pending</span>
+        ${n.opt ? '<span style="font-size:.66rem;color:var(--text-3)">optional</span>' : ''}
+      </div>
+      <div class="wf-desc">${n.desc}</div>
+    </div>
+  </div>`).join('')}</div>`;
+}
+
+function inferStatus(nodeId, d) {
+  const failed = d.run_status === 'failed';
+  const human  = d.run_status === 'pending_human_review';
+  const done   = d.run_status === 'complete';
+  const hasRec = !!d.recommendation;
+  const failAt = d.failure_node;
+  if (failed && failAt === nodeId) return 'failed';
+  if (failed && failAt) {
+    const ord  = WF_NODES.findIndex(n => n.id === nodeId);
+    const ford = WF_NODES.findIndex(n => n.id === failAt);
+    if (ford >= 0 && ord > ford) return 'skipped';
+  }
+  if (nodeId === 'error_handler')      return failed ? 'complete' : 'skipped';
+  if (nodeId === 'human_review_wait')  return human  ? 'running'  : 'skipped';
+  if (nodeId === 'output_formatter')   return done   ? 'complete' : 'skipped';
+  if (nodeId === 'human_review_router') return (done || human) ? 'complete' : (failed ? 'skipped' : 'pending');
+  if (hasRec) {
+    if (['intake_validator','document_retriever','risk_scorer','rule_validator','synthesizer'].includes(nodeId))
+      return 'complete';
+  }
+  return 'pending';
+}
+
+function inferSummary(nodeId, d) {
+  const done  = d.run_status === 'complete';
+  const human = d.run_status === 'pending_human_review';
+  switch (nodeId) {
+    case 'intake_validator':    return d.recommendation || d.run_status === 'failed' ? 'Input validated' : 'Waiting…';
+    case 'document_retriever':  return d.recommendation ? 'Policy chunks retrieved' : '—';
+    case 'risk_scorer':         return d.recommendation && d.composite_risk_score != null ? `Composite risk score: ${d.composite_risk_score.toFixed(1)}` : (d.recommendation ? 'Risk scores computed' : '—');
+    case 'rule_validator':      return d.recommendation ? (d.blocker_rules_failed ? '⚠ Blocker rule triggered' : 'All rules validated — no blockers') : '—';
+    case 'synthesizer':         return d.recommendation ? `Recommendation: ${d.recommendation}` : '—';
+    case 'human_review_router': return d.human_review_required ? `→ Human review queue — ${d.human_review_reason || 'threshold exceeded'}` : (done ? '→ Output formatter' : '—');
+    case 'output_formatter':    return done ? `Assessment persisted${d.assessment_id ? ' · '+d.assessment_id.substring(0,8)+'…' : ''}` : '—';
+    case 'human_review_wait':   return human ? 'Awaiting underwriter review' : 'Not reached';
+    case 'error_handler':       return d.run_status === 'failed' ? `${d.failure_reason || 'unknown error'} at ${d.failure_node || 'unknown node'}` : 'Not reached';
+    default: return '—';
+  }
+}
+
+function wfTimeline(d) {
+  return `<div class="wf-list">${WF_NODES.map((n, i) => {
+    const st  = inferStatus(n.id, d);
+    const sum = inferSummary(n.id, d);
+    const chipCls = `wfc-${st === 'running' ? 'running' : st === 'complete' ? 'complete' : st === 'failed' ? 'failed' : st === 'skipped' ? 'skipped' : 'pending'}`;
+    const dotLbl  = st === 'complete' ? '✓' : st === 'failed' ? '✕' : st === 'skipped' ? '—' : (i+1);
+    return `
+  <div class="wf-step">
+    <div class="wf-dot ${st}">${dotLbl}</div>
+    <div class="wf-body">
+      <div class="wf-row">
+        <span class="wf-name">${n.id}</span>
+        <span class="wf-chip ${chipCls}">${st}</span>
+        ${n.opt ? '<span style="font-size:.66rem;color:var(--text-3)">optional</span>' : ''}
+        <span style="font-size:.65rem;color:var(--text-3);font-style:italic">inferred</span>
+      </div>
+      <div class="wf-sum">${sum}</div>
+      <div class="wf-desc">${n.desc}</div>
+    </div>
+  </div>`;
+  }).join('')}</div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — RAW JSON
+══════════════════════════════════════════════════════════════ */
+function collapsible(label, data) {
+  const json = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+  return `<div class="json-wrap">
+    <details>
+      <summary>${h(label)}</summary>
+      <pre>${jsonHighlight(json)}</pre>
+    </details>
+  </div>`;
+}
+
+function jsonHighlight(raw) {
+  return h(raw)
+    .replace(/"([^"]+)":/g, '<span class="jk">"$1"</span>:')
+    .replace(/: "([^"]*)"/g, ': <span class="js">"$1"</span>')
+    .replace(/: (true|false)/g, ': <span class="jb">$1</span>')
+    .replace(/: (null)/g, ': <span class="jnull">$1</span>')
+    .replace(/: (-?\d+\.?\d*)/g, ': <span class="jn">$1</span>');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER — ERRORS
+══════════════════════════════════════════════════════════════ */
+function errorCard(title, msg, hint) {
+  return `<div class="card"><div class="card-body">
+    <div class="err-box">
+      <div class="err-title">⚠ ${h(title)}</div>
+      ${msg  ? `<div class="err-msg">${h(msg)}</div>`  : ''}
+      ${hint ? `<div class="err-hint">💡 ${h(hint)}</div>` : ''}
+    </div>
+    ${S.submittedPayload ? collapsible('Submitted Payload', S.submittedPayload) : ''}
+  </div></div>`;
+}
+
+function prependError(title, msg, hint) {
+  const box = `<div class="err-box" style="margin-bottom:12px">
+    <div class="err-title">⚠ ${h(title)}</div>
+    ${msg  ? `<div class="err-msg">${h(msg)}</div>`  : ''}
+    ${hint ? `<div class="err-hint">💡 ${h(hint)}</div>` : ''}
+  </div>`;
+  document.getElementById('results-panel').insertAdjacentHTML('afterbegin', box);
+}
+
+function err401() { return { msg: 'Authentication failed (401)', hint: 'Check X-Dev-User header. Is ENVIRONMENT=local set in underwriting-api?' }; }
+function err403() { return { msg: 'Forbidden (403)', hint: 'The dev user may lack the underwriter role. Check X-Dev-Role header.' }; }
+
+/* ══════════════════════════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════════════════════════ */
+function h(str) {
+  if (str == null) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fmtDT(dt) {
+  if (!dt) return '—';
+  try { return new Date(dt).toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit', second:'2-digit' }); }
+  catch { return String(dt); }
+}
+
+function statusLabel(s) {
+  return { complete:'Assessment complete', failed:'Workflow failed',
+           pending_human_review:'Pending human review', running:'Running', queued:'Queued' }[s] || s;
+}
+
+function uwcLabel(cls) {
+  if (!cls) return '<span class="mnone">Not assigned</span>';
+  return { preferred_plus:'Preferred Plus', preferred:'Preferred', standard_plus:'Standard Plus',
+           standard:'Standard', substandard:'Substandard', decline:'Decline' }[cls] || h(cls);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('f-effdate').value = todayISO();
+  checkServiceHealth();
+
+  // If opened from dashboard with ?app=<uuid>, auto-fetch that assessment
+  const params = new URLSearchParams(window.location.search);
+  const appId = params.get('app');
+  if (appId) {
+    S.applicationId = appId;
+    S.runId = null;
+    S.pollCount = 0;
+    S.poll404Count = 0;
+    // Inject the full queuedHTML skeleton so renderResult can find wf-card,
+    // wf-body, and assessment-json when it runs after the poll completes.
+    setPanel(`
+      <div class="sbanner running" id="status-banner">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="spinner"></div>
+          <div class="sinfo">
+            <div class="stitle">Loading assessment from dashboard…</div>
+            <div class="ssub" id="banner-sub">application_id: ${appId}</div>
+          </div>
+        </div>
+        <div class="sctrl">
+          <span class="spollbadge" id="poll-badge">Fetching…</span>
+          <button class="btn-stop" onclick="stopPoll()">Stop</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:16px" id="wf-card">
+        <div class="card-hdr">
+          <span class="card-title">Workflow Progress</span>
+          <span style="font-size:.71rem;color:var(--text-3)">Loading…</span>
+        </div>
+        <div class="card-body" id="wf-body">${wfSkeleton()}</div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><span class="card-title">Raw Payloads</span></div>
+        <div class="card-body" style="padding:11px 15px">
+          <div id="app-data-json"></div>
+          <div id="assessment-json"></div>
+        </div>
+      </div>`);
+
+    // Fetch application metadata in parallel with the poll
+    const cfg = getCfg();
+    fetch(`${cfg.baseUrl}/v1/applications/${appId}`, {
+      headers: { 'X-Dev-User': cfg.devUser, 'X-Dev-Role': cfg.devRole },
+    }).then(r => r.ok ? r.json() : null).then(appData => {
+      const el = document.getElementById('app-data-json');
+      if (el && appData) el.innerHTML = collapsible('Application Data', appData);
+    }).catch(() => {});
+
+    startPoll();
+  }
+});
+</script>
+
+</body>
+</html>

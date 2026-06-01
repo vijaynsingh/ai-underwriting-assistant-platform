@@ -1,0 +1,284 @@
+# Requires Docker Compose v2.1+ (shipped with Docker Desktop 4.x+)
+# All service names, ports, and env var keys match CLAUDE.md naming conventions exactly.
+
+services:
+
+  # ── Data layer ────────────────────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: underwriting-postgres
+    environment:
+      POSTGRES_DB: underwriting
+      POSTGRES_USER: underwriting
+      POSTGRES_PASSWORD: underwriting
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U underwriting -d underwriting"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: underwriting-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --loglevel warning
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  # ── Migration runner (one-shot: exits after applying migrations) ──────────
+  # Uses the underwriting-api image so Alembic + psycopg2 are available.
+  # services that need a migrated schema declare depends_on this service.
+  migrate:
+    build:
+      context: .
+      dockerfile: services/underwriting-api/Dockerfile
+    container_name: underwriting-migrate
+    command: ["alembic", "upgrade", "head"]
+    working_dir: /app/services/underwriting-api
+    environment:
+      DATABASE_URL: postgresql://underwriting:underwriting@postgres:5432/underwriting
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - underwriting-net
+    restart: "no"
+
+  # ── Application services ──────────────────────────────────────────────────
+  mock-services:
+    build:
+      context: .
+      dockerfile: services/mock-services/Dockerfile
+    container_name: underwriting-mock-services
+    ports:
+      - "8003:8003"
+    environment:
+      ENVIRONMENT: local
+      LOG_LEVEL: INFO
+      SERVICE_VERSION: "0.1.0"
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  underwriting-api:
+    build:
+      context: .
+      dockerfile: services/underwriting-api/Dockerfile
+    container_name: underwriting-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # These override .env values with docker-internal hostnames
+      DATABASE_URL: postgresql://underwriting:underwriting@postgres:5432/underwriting
+      REDIS_URL: redis://redis:6379/0
+      REDIS_TASK_QUEUE_DB: "1"
+      REDIS_TASK_QUEUE_KEY: underwriting:task_queue
+      # underwriting-agent URL — used for health check cross-reference (not direct dispatch)
+      AGENT_BASE_URL: http://underwriting-agent:8001
+      MIB_BASE_URL: http://mock-services:8003
+      RX_CHECK_BASE_URL: http://mock-services:8003
+      OFAC_BASE_URL: http://mock-services:8003/ofac
+      LIFE_HISTORY_BASE_URL: http://mock-services:8003
+      HEALTH_PROFILE_BASE_URL: http://mock-services:8003
+      FINANCIAL_REVIEW_BASE_URL: http://mock-services:8003
+      RULES_BASE_URL: http://mock-services:8003
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      mock-services:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  underwriting-agent:
+    build:
+      context: .
+      dockerfile: services/underwriting-agent/Dockerfile
+    container_name: underwriting-agent
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://underwriting:underwriting@postgres:5432/underwriting
+      REDIS_URL: redis://redis:6379/0
+      REDIS_TASK_QUEUE_DB: "1"
+      REDIS_TASK_QUEUE_KEY: underwriting:task_queue
+      MIB_BASE_URL: http://mock-services:8003
+      RX_CHECK_BASE_URL: http://mock-services:8003
+      OFAC_BASE_URL: http://mock-services:8003/ofac
+      LIFE_HISTORY_BASE_URL: http://mock-services:8003
+      HEALTH_PROFILE_BASE_URL: http://mock-services:8003
+      FINANCIAL_REVIEW_BASE_URL: http://mock-services:8003
+      RULES_BASE_URL: http://mock-services:8003
+      # Phase 4: document-ingestion hybrid search endpoint
+      RETRIEVAL_BASE_URL: http://document-ingestion:8002
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      mock-services:
+        condition: service_healthy
+      document-ingestion:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  document-ingestion:
+    build:
+      context: .
+      dockerfile: services/document-ingestion/Dockerfile
+    container_name: underwriting-document-ingestion
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://underwriting:underwriting@postgres:5432/underwriting
+      REDIS_URL: redis://redis:6379/0
+      # 'fake' uses hash-based embeddings (no API key needed for local dev).
+      # Change to 'openai' and set OPENAI_API_KEY in .env for real embeddings.
+      EMBEDDING_PROVIDER: fake
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      # Mount sample policies so the container can read them at their host path
+      - ./data/sample_policies:/data/sample_policies:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+
+  # ── Observability stack ───────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: underwriting-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+      - "--web.enable-lifecycle"
+      - "--web.console.libraries=/usr/share/prometheus/console_libraries"
+      - "--web.console.templates=/usr/share/prometheus/consoles"
+    depends_on:
+      underwriting-api:
+        condition: service_healthy
+      underwriting-agent:
+        condition: service_healthy
+      document-ingestion:
+        condition: service_healthy
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    container_name: underwriting-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: underwriting
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/underwriting_dashboard.json
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      prometheus:
+        condition: service_healthy
+    networks:
+      - underwriting-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+  redis_data:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  underwriting-net:
+    driver: bridge

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "underwriting-evals"
+version = "0.5.0"
+description = "Evaluation harness for the AI Underwriting Assistant Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "underwriting-shared",
+    # structlog for consistent JSON logging in eval runner
+    "structlog>=24.1",
+]
+
+[project.optional-dependencies]
+# langsmith: upload datasets and log experiment results to LangSmith
+langsmith = [
+    "langsmith>=0.1",
+]
+# full: run the real LangGraph workflow (requires running postgres + mock-services)
+full = [
+    "underwriting-agent",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.29",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.uv.sources]
+underwriting-shared = { path = "../shared", editable = true }
+underwriting-agent  = { path = "../services/underwriting-agent", editable = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--tb=short -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "UP", "B", "SIM"]

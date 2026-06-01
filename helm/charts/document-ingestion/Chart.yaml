@@ -1,0 +1,12 @@
+apiVersion: v2
+name: document-ingestion
+description: Document ingestion pipeline — chunking, embedding, and pgvector upsert
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - underwriting
+  - rag
+  - ingestion
+maintainers:
+  - name: underwriting-platform

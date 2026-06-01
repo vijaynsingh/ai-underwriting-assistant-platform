@@ -1,0 +1,12 @@
+apiVersion: v2
+name: underwriting-api
+description: FastAPI service — underwriting REST API and task queue dispatcher
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - underwriting
+  - fastapi
+  - insurance
+maintainers:
+  - name: underwriting-platform

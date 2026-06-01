@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: underwriting-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: underwriting-api
+    chart: {{ .Chart.Name }}-{{ .Chart.Version }}
+    version: {{ .Values.image.tag | quote }}
+  annotations:
+    # Reloader watches this annotation — triggers rolling restart when the secret changes.
+    # This is how credential rotation reaches running pods within minutes.
+    secret.reloader.stakater.com/reload: "{{ .Release.Name }}-secrets"
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: underwriting-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0   # Zero-downtime deploys — always have full capacity available
+  template:
+    metadata:
+      labels:
+        app: underwriting-api
+        version: {{ .Values.image.tag | quote }}
+      annotations:
+        # Force pod restart when ConfigMap changes (Reloader does not watch ConfigMaps by default)
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount.name }}
+      nodeSelector:
+        {{- toYaml .Values.nodeSelector | nindent 8 }}
+      # Spread pods across AZs to survive an AZ failure
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: underwriting-api
+      containers:
+        - name: underwriting-api
+          image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          # Non-sensitive config from ConfigMap
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-config
+            # Sensitive config from ExternalSecret-managed K8s Secret
+            - secretRef:
+                name: {{ .Release.Name }}-secrets
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          # Drop all capabilities — this service does not need any Linux capabilities.
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 1000
+            capabilities:
+              drop: ["ALL"]
+          # Writable tmp dir for uvicorn — everything else is read-only
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+      # Graceful shutdown: SIGTERM → uvicorn drains in-flight requests
+      terminationGracePeriodSeconds: 30

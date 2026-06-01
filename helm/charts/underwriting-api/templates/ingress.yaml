@@ -1,0 +1,46 @@
+{{- if .Values.ingress.enabled }}
+# Kubernetes Ingress resource — creates and configures an AWS ALB via the
+# AWS Load Balancer Controller (installed as a cluster add-on).
+#
+# Traffic flow:
+#   User → Route53 → ALB (TLS termination, port 443)
+#         → Ingress (path-based routing rules)
+#         → underwriting-api Service (ClusterIP, port 8000)
+#         → Pod (container, port 8000)
+#
+# Why ALB over NGINX Ingress:
+#   - ALB is a managed AWS service — no Ingress Controller pods to maintain
+#   - Native integration with ACM (TLS), WAF, Shield, and Cognito
+#   - Target type "ip" routes directly to pods, bypassing kube-proxy (lower latency)
+#   - Cost: one ALB vs a dedicated NGINX Deployment with its own resource overhead
+#   - NGINX is preferable when you need advanced routing (regex, rewrites, rate limiting
+#     at the proxy layer) — our routing needs are simple path-prefix matching.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: underwriting-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: underwriting-api
+  annotations:
+    {{- range $key, $value := .Values.ingress.annotations }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    {{- range .Values.ingress.hosts }}
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          {{- range .paths }}
+          - path: {{ .path }}
+            pathType: {{ .pathType }}
+            backend:
+              service:
+                name: underwriting-api
+                port:
+                  number: {{ $.Values.service.port }}
+          {{- end }}
+    {{- end }}
+{{- end }}

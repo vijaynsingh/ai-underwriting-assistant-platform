@@ -1,0 +1,216 @@
+# Whole Life Product Guidelines 2024
+
+Acme Life Insurance Company — Individual Life Division
+Product Form: WL-2024-001 | Effective: January 1, 2024
+Line of Business: Whole Life Insurance
+
+---
+
+## § 1. Product Overview
+
+### § 1.1 Product Description
+
+Acme Life Whole Life Insurance provides lifetime death benefit protection with a guaranteed level premium, guaranteed cash value accumulation, and participation in the Company's dividend program (if a participating policy). The policy does not expire as long as required premiums are paid. The Face Amount (Death Benefit) is level for the life of the policy.
+
+Product variants available:
+- **Participating Whole Life** (PAR): Eligible for annual dividends; premiums reflect dividend projections
+- **Non-Participating Whole Life** (NONPAR): No dividends; lower guaranteed base premium
+- **10-Pay Whole Life**: Premiums paid for 10 years; policy remains in force for life
+- **20-Pay Whole Life**: Premiums paid for 20 years; policy remains in force for life
+- **Single Premium Whole Life** (SPWL): One lump-sum premium; immediate paid-up status
+
+Minimum Face Amount: $25,000
+Maximum Face Amount: $5,000,000 (amounts above $2,000,000 require Senior Underwriter approval)
+
+### § 1.2 Target Market
+
+Whole Life is designed for applicants who need:
+- Permanent death benefit protection (estate planning, final expense)
+- Guaranteed cash value accumulation for supplement retirement income
+- Business buy-sell and key-person permanent coverage
+- Irrevocable Life Insurance Trust (ILIT) funding
+- Generational wealth transfer
+
+Preferred applicants: Ages 30–65, non-nicotine users, moderate health profile, seeking guaranteed values.
+
+---
+
+## § 2. Cash Value and Dividend Provisions
+
+### § 2.1 Guaranteed Cash Value
+
+Whole Life policies accumulate guaranteed cash value on a schedule stated in the Policy Declarations. Cash value growth is based on the net single premium at the policy's guaranteed interest rate (minimum 4.0% per annum). The guaranteed cash value schedule is printed in the policy and cannot be reduced by the Company.
+
+### § 2.2 Dividend Participation (Participating Policies Only)
+
+Participating Whole Life policies are eligible for annual dividends declared at the sole discretion of the Company's Board of Directors. Dividends are not guaranteed. The dividend is the policyholder's share of Company surplus after accounting for mortality experience, investment earnings, and expense loadings better than the guaranteed basis assumed in the premium calculation.
+
+Dividend options available:
+- **Paid-Up Additions (PUA)**: Purchase additional paid-up whole life insurance (most common; maximizes cash value growth)
+- **Premium Reduction**: Apply dividend to reduce the next scheduled premium due
+- **Cash Payment**: Receive dividend as a cash payment
+- **Accumulate at Interest**: Retain dividend on deposit with the Company at declared interest rate
+- **One-Year Term Insurance**: Purchase one-year term insurance in the amount of the policy's cash value
+
+The currently illustrated dividend scale is for illustration purposes only and is not a guarantee of future dividends.
+
+### § 2.3 Policy Loan Provision
+
+The Owner may borrow up to the policy's available loan value (generally 90% of cash surrender value less any outstanding loans and accrued interest). Policy loans bear interest at the annual rate stated in the Policy Declarations (typically 5–8%). Unpaid policy loans and accrued interest are deducted from Death Benefit proceeds. A policy will lapse if total outstanding loans exceed the cash surrender value.
+
+### § 2.4 Non-Forfeiture Options
+
+If the Owner stops paying premiums after cash value has accumulated, the following non-forfeiture options are available:
+
+- **Cash Surrender**: Surrender the policy for its current cash surrender value less any outstanding loans
+- **Reduced Paid-Up Insurance**: Convert to a smaller paid-up whole life policy; no further premiums required
+- **Extended Term Insurance**: Convert to a paid-up term policy with the original Face Amount for the period the cash value will sustain
+
+---
+
+## § 3. Underwriting Classes and Premium Structure
+
+### § 3.1 Underwriting Class Definitions
+
+Whole Life uses the same underwriting class hierarchy as Term Life:
+
+| Underwriting Class | Description |
+|---|---|
+| Preferred Plus   | Best non-nicotine rate; excellent health, family history, and lifestyle |
+| Preferred        | Non-nicotine; good health; minor elevation in one or two criteria |
+| Standard Plus    | Non-nicotine; standard-plus criteria met |
+| Standard         | Non-nicotine; standard criteria met |
+| Standard Tobacco | Nicotine user; standard health |
+| Preferred Tobacco| Nicotine user; preferred health |
+| Substandard (Table-Rated) | Elevated risk; Tables A through P |
+| Decline          | Does not meet minimum acceptability standards |
+
+### § 3.2 Whole Life Premium Structure
+
+Whole Life premiums are higher than term premiums for the same Face Amount because:
+1. Coverage is permanent (lifetime, not a specified term)
+2. A portion of each premium builds guaranteed cash value
+3. The level premium structure requires overpayment in early years to support underpayment in later years
+
+The level premium is calculated using the net single premium discounted over the expected premium payment period at the guaranteed interest rate, adjusted for the mortality table and expense loading.
+
+### § 3.3 Table Rating Impact on Whole Life
+
+Table ratings on Whole Life policies increase the premium but do not reduce the guaranteed Face Amount. The cash value schedule is computed on the basis of the standard premium; the extra table premium does not build additional cash value above the standard schedule.
+
+### § 3.4 Flat Extra Premium on Whole Life
+
+Flat extra premiums on Whole Life policies are treated the same as on Term: they are charged per $1,000 of Face Amount per year but do not build additional cash value. Flat extras may be temporary (a specified number of years) or permanent.
+
+---
+
+## § 4. Nicotine and Tobacco Underwriting
+
+### § 4.1 Nicotine Classification
+
+The nicotine underwriting rules for Whole Life are identical to Term Life (§ 3 of TL-2024-001):
+- Never-user: Eligible for non-tobacco rate classes
+- Former user (nicotine-free 12+ months): Eligible for non-tobacco rates with negative cotinine test
+- Current user: Tobacco rate schedule only
+
+The tobacco rate surcharge on Whole Life is approximately 2–2.5× the non-tobacco premium for ages 30–55. The differential is smaller than Term Life because the mortality risk is spread over a lifetime horizon rather than a shorter term.
+
+### § 4.2 Nicotine Re-Rating (Tobacco to Non-Tobacco)
+
+A policyholder who was issued at tobacco rates and subsequently achieves sustained nicotine cessation may apply for non-tobacco rate re-rating after 12 consecutive months of verified cessation (cotinine test required). If approved, the policy is reissued at the non-tobacco underwriting class for the Insured's current attained age and health status.
+
+---
+
+## § 5. Medical Underwriting Requirements
+
+### § 5.1 Requirement Matrix
+
+Whole Life requirements are generally lower by one tier than equivalent Term Life face amounts, reflecting the permanent nature of the contract and different mortality profile.
+
+| Face Amount | Age < 40 | Age 40–49 | Age 50–59 | Age 60+ |
+|---|---|---|---|---|
+| $25K–$99K   | Application only | Application + MIB | Application + MIB + Rx Check | Para-exam |
+| $100K–$249K | Application + MIB + Rx Check | Para-exam | Para-exam | Para-exam + APS |
+| $250K–$499K | Para-exam | Para-exam | Para-exam + APS | Para-exam + APS + ECG |
+| $500K–$999K | Para-exam + blood/urine | Para-exam + APS | Para-exam + APS + ECG | Full workup |
+| $1M–$2M     | Para-exam + APS | Para-exam + APS + ECG | Full workup | Chief UW referral |
+| $2M+        | Senior UW approval | Senior UW approval | Chief UW referral | Chief UW referral |
+
+### § 5.2 MIB Inquiry
+
+MIB inquiry required on all Whole Life applications regardless of face amount. The permanent nature of the policy and long-duration mortality exposure makes MIB verification essential even at small face amounts.
+
+### § 5.3 Rx Check
+
+Required on all applications with Face Amount ≥ $50,000. Prescription medications are evaluated for diabetes management agents, cardiovascular medications, anticoagulants, antipsychotics, and drugs associated with shortened life expectancy.
+
+---
+
+## § 6. Financial Underwriting
+
+### § 6.1 Face Amount Limits by Need
+
+Unlike term insurance which is primarily income-replacement, Whole Life is often purchased for estate planning purposes. Net worth is therefore a valid justification for higher face amounts at older ages:
+
+- Estate planning: Up to 50% of net worth (documented)
+- Business buy-sell: Up to business valuation (appraisal required for amounts > $1M)
+- Charitable planning: Up to demonstrated charitable commitment (with trust documents)
+
+### § 6.2 STOLI Risk in Whole Life Context
+
+Whole Life policies with high cash values are particularly attractive to STOLI schemes because the policy can be sold in the life settlement market immediately after the two-year contestability period. Enhanced STOLI review applies to:
+- Applicants age 65+ with Face Amount > $500,000
+- Policy purchased by or transferred to an irrevocable trust immediately upon issue
+- Policies where the premium source is a third-party premium finance arrangement
+
+---
+
+## § 7. Available Riders
+
+- **Waiver of Premium** (WP): Waives base premium on total disability
+- **Accidental Death Benefit** (ADB): Additional death benefit on accidental death
+- **Child Term Rider** (CTR): Term coverage on children; convertible at age 25 without underwriting
+- **Paid-Up Additions Rider** (PUA): Allows additional premium payments to purchase additional paid-up insurance above base; accelerates cash value growth and death benefit
+- **Guaranteed Insurability Rider** (GIR): Allows purchase of additional coverage at specified future dates without evidence of insurability
+- **Chronic Illness Rider** (CIR): Accelerated Death Benefit for chronic illness
+- **Terminal Illness Rider** (TIR): Accelerated 50% of Death Benefit on terminal diagnosis (no extra charge)
+- **Long-Term Care Rider** (LTC): Provides long-term care benefits funded by accelerated Death Benefit
+
+---
+
+## § 8. Dividend Illustrations and Compliance
+
+### § 8.1 Illustration Requirements
+
+All Whole Life illustrations must comply with NAIC Model Regulation 245 (Life Insurance Illustrations). Illustrations must show:
+- Guaranteed column: Based on guaranteed premium, guaranteed cash value, and guaranteed death benefit
+- Non-guaranteed (dividend) column: Based on current dividend scale, clearly labeled as non-guaranteed
+- Mid-point column (in some states): Based on an intermediate dividend scale
+
+Illustrations must include the required actuarial certification and the policyholder's signed acknowledgment that dividends are not guaranteed.
+
+### § 8.2 Dividend Scale Stability Testing
+
+The current dividend scale must pass the Asset Adequacy Analysis conducted annually by the Company's actuary under applicable NAIC Actuarial Standards of Practice (ASOP). The dividend scale must be supportable by the Company's current investment portfolio and mortality experience.
+
+---
+
+## § 9. Exclusions
+
+### § 9.1 Suicide Exclusion
+
+If the Insured dies by suicide within two (2) years from the Policy Effective Date, the Company's liability is limited to a return of premiums paid, without interest.
+
+### § 9.2 Material Misrepresentation
+
+This policy is contestable for two years from the Policy Effective Date. After this period, the policy is incontestable except for non-payment of premiums.
+
+### § 9.3 War Exclusion
+
+Death resulting directly from war, declared or undeclared, is excluded unless the War Exclusion Waiver endorsement is attached.
+
+---
+
+## § 10. State-Specific Provisions
+
+The following states require policy modifications or additional disclosures: California (CA-WL-01), New York (NY-WL-01), Texas (TX-WL-01), Florida (FL-WL-01). New York Regulation 60 replacement requirements apply to all Whole Life replacements in New York. In any state where a provision of this policy conflicts with applicable state insurance law, the state law provision shall govern.

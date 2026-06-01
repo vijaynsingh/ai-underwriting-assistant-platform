@@ -1,0 +1,13 @@
+apiVersion: v2
+name: underwriting-agent
+description: LangGraph worker — consumes tasks from Redis queue and executes the underwriting workflow
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - underwriting
+  - langgraph
+  - agent
+  - worker
+maintainers:
+  - name: underwriting-platform

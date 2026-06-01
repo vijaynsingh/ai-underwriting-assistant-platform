@@ -1,0 +1,196 @@
+# Term Life Insurance Policy — Test Fixture
+# Acme Life Insurance Company | Policy Form: TL-2024-001
+# Line of Business: Term Life | Policy Version: 2024-01
+
+---
+
+## § 1. Definitions
+
+**Insured** means the person named in the Policy Declarations on whose life this policy is issued.
+
+**Beneficiary** means the person or entity designated by the Owner to receive the Death Benefit upon the Insured's death, as recorded in the Company's records.
+
+**Death Benefit** (also referred to as the Face Amount) means the amount the Company agrees to pay to the Beneficiary upon receipt of proof of the Insured's death during the Policy Period, subject to the exclusions and conditions of this policy.
+
+**Face Amount** means the initial Death Benefit stated in the Policy Declarations. The Face Amount may be increased or decreased subject to the provisions of § 3 (Coverage Changes) and subject to evidence of insurability satisfactory to the Company.
+
+**Premium** means the amount payable to the Company to keep this policy in force. The scheduled premium amount, premium mode, and grace period provisions are stated in the Policy Declarations.
+
+**Premium Mode** means the frequency at which premiums are due. Available modes are: annual, semi-annual, quarterly, and monthly. The modal premium factor applied to the annual premium differs by mode as stated in the Premium Schedule.
+
+**Policy Period** means the term of coverage beginning on the Policy Effective Date and ending on the Policy Expiry Date stated in the Declarations, unless the policy terminates earlier pursuant to its terms.
+
+**Underwriting Class** means the risk classification assigned to the Insured at the time of policy issue, which determines the premium rate applicable. Available classes are: Preferred Plus, Preferred, Standard Plus, Standard, Substandard (table-rated), and Decline.
+
+**Table Rating** means an additional premium loading applied when the Insured is classified as Substandard. Table ratings range from Table A (lowest substandard risk) through Table P (highest), each representing 25% of the Standard premium rate. A Table D rating equals 100% of standard rate plus 100% extra; i.e., 2× the Standard premium.
+
+**Flat Extra Premium** means a per-thousand-dollar-of-face-amount additional premium charged for a temporary or permanent impairment not fully addressed by a table rating. Expressed in dollars per $1,000 of Face Amount per year.
+
+**Nicotine Status** means the Insured's tobacco and nicotine product use classification at the time of application: Never-User, Former-User (no use for 12 or more months), or Current-User. Nicotine status directly affects underwriting class eligibility and premium rates.
+
+**Rider** means an amendment or endorsement attached to this policy that modifies or supplements coverage. Available riders are described in § 7.
+
+**MIB Report** means the report obtained from the MIB Group, Inc. (formerly Medical Information Bureau) containing coded health information previously disclosed on life insurance applications.
+
+**Rx Check** means the prescription drug history report obtained from a third-party pharmacy benefit management database to verify medications reported on the application.
+
+---
+
+## § 2. Death Benefit and Coverage Agreement
+
+### § 2.1 Coverage Agreement
+
+Subject to the terms, conditions, and exclusions of this policy, the Company agrees to pay the Death Benefit to the Beneficiary upon receipt of due proof that the Insured died while this policy was in force.
+
+The Death Benefit payable is the Face Amount stated in the Policy Declarations, as adjusted by any applicable:
+- Table Rating premium loading (reflected in premium only; does not reduce Face Amount)
+- Flat Extra Premium surcharge (reflected in premium only; does not reduce Face Amount)
+- Accidental Death Benefit Rider addition (§ 7.3)
+- Policy loan outstanding at date of death (deducted from Death Benefit proceeds)
+
+### § 2.2 Financial Justification Requirement
+
+The Company requires that the Face Amount applied for be financially justifiable based on the Insured's income, assets, net worth, and existing life insurance in force. The standard income multiple used for financial underwriting is 20× annual earned income for applicants under age 40, decreasing to 10× earned income for applicants age 60 and above. Amounts exceeding these multiples require additional financial documentation.
+
+Applications where the total in-force life insurance (including the applied-for amount) exceeds 25× annual earned income will receive additional scrutiny for Stranger-Originated Life Insurance (STOLI) risk. Evidence of an insurable interest by the Owner in the life of the Insured is required on all applications.
+
+### § 2.3 Payment of Death Benefit
+
+The Company will pay the Death Benefit within 30 days of receipt of satisfactory proof of death. Interest accrues on unpaid Death Benefit proceeds from the date of death at the rate required by applicable state law. The Company may conduct a reasonable investigation to verify cause of death before payment.
+
+---
+
+## § 3. Premium Provisions
+
+### § 3.1 Premium Payment
+
+Premiums are due on the dates specified in the Policy Declarations. The Company will accept premiums by check, electronic funds transfer, or other methods approved by the Company. Premiums paid by other than annual mode are subject to a modal premium factor.
+
+### § 3.2 Grace Period
+
+A grace period of 31 days from the premium due date applies to each premium after the first. Coverage remains in force during the grace period. If the Insured dies during the grace period, the Company will deduct any unpaid premium from the Death Benefit proceeds.
+
+### § 3.3 Reinstatement
+
+If this policy lapses due to non-payment of premium, the Owner may apply for reinstatement within five (5) years of the lapse date, provided:
+1. Evidence of insurability satisfactory to the Company is submitted
+2. All overdue premiums with interest at the rate of 6% per annum are paid
+3. The Insured is alive at the time of the reinstatement application
+
+A reinstated policy is subject to a new contestability period of two years from the reinstatement date.
+
+---
+
+## § 4. Underwriting Requirements and Medical Examination
+
+### § 4.1 Non-Medical Limits
+
+Applications for Face Amounts up to $500,000 for applicants under age 45 may qualify for non-medical underwriting based on the application questionnaire and MIB report alone. Applications above these limits require a paramedical exam including blood profile and urinalysis.
+
+### § 4.2 Full Medical Examination
+
+Applications for Face Amounts of $1,000,000 or above, or for applicants age 60 or above regardless of face amount, require a full attending physician statement (APS) in addition to the paramedical exam. The Company may order an electrocardiogram (ECG) for applicants age 50 or above.
+
+### § 4.3 Health Profile Evaluation
+
+The underwriter evaluates the Insured's complete health profile including:
+- Body Mass Index (BMI): Preferred class requires BMI between 18.0 and 28.9; Standard allows up to 33.0
+- Blood pressure: Preferred Plus requires ≤130/80 mmHg on two readings; Standard allows ≤145/90 mmHg
+- Cholesterol: Total cholesterol/HDL ratio ≤ 4.5 for Preferred Plus; ≤ 5.5 for Standard
+- Hemoglobin A1c: Any value ≥ 6.5% is indicative of diabetes and may result in table rating or decline
+- Nicotine cotinine test: A positive result reclassifies the Insured to the tobacco rate schedule regardless of stated nicotine status on the application
+
+### § 4.4 Prescription Drug History Review
+
+The Company obtains an Rx Check report for all applications. Prescription medications are evaluated for:
+- Insulin or oral hypoglycemic agents (indicate diabetes: table rating typically D–H)
+- Anticoagulants such as warfarin or apixaban (indicate cardiac or clotting conditions)
+- Antidepressants and antipsychotics (evaluated based on diagnosis and stability)
+- Statins (evaluated based on cholesterol levels and cardiac risk profile)
+Undisclosed prescription medications discovered through Rx Check that are inconsistent with application statements may constitute material misrepresentation.
+
+### § 4.5 MIB Inquiry and Disclosure
+
+All applicants consent to the Company obtaining an MIB report. Disclosure of prior medical conditions consistent with MIB codes is required on the application. Inconsistencies between MIB codes and application disclosures will be investigated. The Company is a member of the MIB and will report codes on accepted applications.
+
+---
+
+## § 5. Exclusions
+
+### § 5.1 Suicide Exclusion
+
+If the Insured dies by suicide, whether sane or insane, within two (2) years from the Policy Effective Date (or within two years of any reinstatement), the Company's liability is limited to a refund of premiums paid, without interest, less any outstanding policy loans.
+
+### § 5.2 Material Misrepresentation
+
+This policy is contestable for two years from the Policy Effective Date. During this contestability period, the Company may rescind this policy or deny a claim if the application contained a material misrepresentation, omission, or concealment of fact, whether intentional or unintentional, that would have caused the Company to decline or modify the terms of the policy had the true facts been known. After the two-year contestability period, this policy is incontestable except for non-payment of premiums.
+
+### § 5.3 Aviation Exclusion (if rider not purchased)
+
+Unless the Aviation Coverage Rider (§ 7.6) is attached, the Death Benefit is not payable if the Insured's death results from aviation activity other than as a fare-paying passenger on a scheduled commercial airline.
+
+### § 5.4 War and Military Exclusion
+
+The Death Benefit is not payable if the Insured's death is a direct result of war, declared or undeclared, or armed conflict in which the Insured participates as a combatant.
+
+---
+
+## § 6. Beneficiary and Ownership Provisions
+
+### § 6.1 Beneficiary Designation
+
+The Owner may designate one or more Beneficiaries to receive the Death Benefit. Designations must be submitted in writing to the Company's home office. Unless designated as irrevocable, the Beneficiary designation may be changed at any time by the Owner without the Beneficiary's consent.
+
+If no named Beneficiary survives the Insured, or if no Beneficiary designation is in effect, the Death Benefit will be paid to the Owner's estate.
+
+### § 6.2 Per Stirpes vs Per Capita
+
+Unless the Owner specifies per stirpes distribution, Death Benefit proceeds are distributed equally among surviving named Beneficiaries (per capita). Per stirpes distribution passes a deceased Beneficiary's share to that Beneficiary's descendants.
+
+---
+
+## § 7. Policy Riders
+
+### § 7.1 Waiver of Premium Rider
+
+If attached, this rider waives the scheduled premium if the Insured becomes totally disabled as defined in the rider, and the disability continues for six (6) consecutive months. Premiums waived are treated as paid for all policy purposes. Available up to age 60.
+
+### § 7.2 Accidental Death Benefit Rider
+
+If attached, pays an additional Death Benefit equal to the Face Amount if the Insured's death is caused solely by accidental bodily injury, within 90 days of the accident. Excludes deaths caused by illness, drug or alcohol intoxication, aviation (unless insured), or illegal acts.
+
+### § 7.3 Child Term Rider
+
+If attached, provides level term life coverage on each eligible child of the Insured from age 15 days to age 25. Coverage is $10,000 per child unit. Convertible to a permanent policy without evidence of insurability at the child's age 25.
+
+### § 7.4 Return of Premium Rider
+
+If attached, returns 100% of premiums paid (excluding rider premiums) if the Insured is alive at the end of the level premium period. This rider increases the base premium by approximately 25–35% and is subject to underwriting approval.
+
+### § 7.5 Chronic Illness Rider
+
+If attached, allows accelerated access to a portion of the Death Benefit if the Insured is certified by a licensed healthcare practitioner as chronically ill (unable to perform two or more Activities of Daily Living for at least 90 days, or requiring substantial supervision due to severe cognitive impairment). Amounts accessed reduce the Death Benefit payable at death.
+
+### § 7.6 Aviation Coverage Rider
+
+If attached, removes the aviation exclusion of § 5.3 and extends full Death Benefit coverage to deaths resulting from aviation activities, subject to the hazardous activity disclosure on the application.
+
+---
+
+## § 8. General Provisions
+
+### § 8.1 Entire Contract
+
+This policy, the application (attached and made a part hereof), and any attached riders or endorsements constitute the entire contract between the parties. No agent has authority to modify this contract or waive any of its provisions.
+
+### § 8.2 Incontestability
+
+After this policy has been in force during the lifetime of the Insured for two years from the Policy Effective Date, it shall be incontestable except for non-payment of premiums.
+
+### § 8.3 Policy Loan
+
+The Owner may borrow up to 90% of the cash surrender value (if applicable) as a policy loan. For term life policies, no cash surrender value accumulates and therefore no policy loan provision applies unless a Return of Premium Rider is in force.
+
+### § 8.4 Free Look Period
+
+The Owner has 30 days from the date of delivery to examine this policy. If the Owner is not satisfied for any reason, the policy may be returned within this period for a full refund of all premiums paid.

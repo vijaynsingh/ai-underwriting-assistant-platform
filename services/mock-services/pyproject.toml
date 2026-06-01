@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mock-services"
+version = "0.1.0"
+description = "Mock external API services for local development and CI"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "underwriting-shared",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mock_services"]
+
+[tool.uv.sources]
+underwriting-shared = { path = "../../shared", editable = true }

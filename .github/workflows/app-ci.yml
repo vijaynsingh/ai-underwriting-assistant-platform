@@ -1,0 +1,219 @@
+# ── App CI Pipeline ───────────────────────────────────────────────────────────
+# Triggered on every PR that touches application code.
+# Steps: lint → type-check → unit tests → integration tests → build images
+#
+# Does NOT push images or deploy — that is app-deploy-aws.yml / app-deploy-azure.yml (triggered on merge).
+name: app-ci
+
+on:
+  pull_request:
+    paths:
+      - "services/**"
+      - "shared/**"
+      - "evals/**"
+  push:
+    branches: [main]
+    paths:
+      - "services/**"
+      - "shared/**"
+      - "evals/**"
+
+concurrency:
+  group: app-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── Lint & type-check ───────────────────────────────────────────────────────
+  lint:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv --quiet
+
+      - name: Install shared package
+        run: uv pip install --system shared/
+
+      - name: Install all service dependencies
+        run: |
+          for svc in services/underwriting-api services/underwriting-agent services/document-ingestion; do
+            uv pip install --system "$svc/"
+          done
+
+      - name: Ruff lint
+        run: |
+          uv run ruff check shared/src/ services/underwriting-api/src/ \
+            services/underwriting-agent/src/ services/document-ingestion/src/
+
+      - name: Ruff format check
+        run: |
+          uv run ruff format --check shared/src/ services/underwriting-api/src/ \
+            services/underwriting-agent/src/ services/document-ingestion/src/
+
+      - name: mypy (shared)
+        run: uv run mypy shared/src/
+
+      - name: mypy (underwriting-api)
+        run: uv run mypy services/underwriting-api/src/
+
+      - name: mypy (underwriting-agent)
+        run: uv run mypy services/underwriting-agent/src/
+
+      - name: mypy (document-ingestion)
+        run: uv run mypy services/document-ingestion/src/
+
+  # ── Unit tests ──────────────────────────────────────────────────────────────
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    needs: lint
+    strategy:
+      matrix:
+        service:
+          - shared
+          - services/underwriting-api
+          - services/underwriting-agent
+          - services/document-ingestion
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv --quiet
+
+      - name: Install dependencies
+        run: |
+          uv pip install --system shared/
+          uv pip install --system "${{ matrix.service }}/"
+
+      - name: Run unit tests with coverage
+        run: |
+          cd ${{ matrix.service }}
+          uv run pytest tests/unit/ \
+            --cov=src \
+            --cov-report=xml \
+            --cov-fail-under=80 \
+            -v
+        env:
+          ENVIRONMENT: test
+          LOG_LEVEL: WARNING
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.service }}
+          path: ${{ matrix.service }}/coverage.xml
+
+  # ── Integration tests ───────────────────────────────────────────────────────
+  # Spin up the full docker-compose stack (postgres, redis, mock-services)
+  # and run integration tests against real dependencies.
+  # Only runs on main branch pushes and PR reviews (not draft PRs).
+  integration-tests:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    if: github.event_name == 'push' || !github.event.pull_request.draft
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv --quiet
+
+      - name: Start integration test stack
+        run: |
+          docker compose up -d postgres redis mock-services
+          # Wait for services to be healthy
+          docker compose run --rm \
+            -e DATABASE_URL=postgresql://underwriting:underwriting@postgres:5432/underwriting \
+            underwriting-api alembic upgrade head
+        env:
+          EMBEDDING_PROVIDER: fake
+
+      - name: Install shared + all services
+        run: |
+          uv pip install --system shared/
+          for svc in services/underwriting-api services/underwriting-agent services/document-ingestion; do
+            uv pip install --system "$svc/"
+          done
+
+      - name: Run integration tests
+        run: |
+          for svc in services/underwriting-api services/underwriting-agent services/document-ingestion; do
+            cd $svc
+            uv run pytest tests/integration/ -v --timeout=60 || exit 1
+            cd -
+          done
+        env:
+          ENVIRONMENT: test
+          DATABASE_URL: postgresql://underwriting:underwriting@localhost:5432/underwriting
+          REDIS_URL: redis://localhost:6379/0
+          MIB_BASE_URL: http://localhost:8003
+          RX_CHECK_BASE_URL: http://localhost:8003
+          HEALTH_PROFILE_BASE_URL: http://localhost:8003
+          FINANCIAL_REVIEW_BASE_URL: http://localhost:8003
+          LIFE_HISTORY_BASE_URL: http://localhost:8003
+          OFAC_BASE_URL: http://localhost:8003/ofac
+          EMBEDDING_PROVIDER: fake
+
+      - name: Stop integration test stack
+        if: always()
+        run: docker compose down -v
+
+  # ── Build Docker images ─────────────────────────────────────────────────────
+  # Build all images and cache layers. On PRs, we verify images build successfully
+  # but do NOT push to ECR (no AWS credentials required for CI on PRs).
+  build:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build underwriting-api
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: services/underwriting-api/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: underwriting-api:${{ github.sha }}
+
+      - name: Build underwriting-agent
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: services/underwriting-agent/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: underwriting-agent:${{ github.sha }}
+
+      - name: Build document-ingestion
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: services/document-ingestion/Dockerfile
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: document-ingestion:${{ github.sha }}

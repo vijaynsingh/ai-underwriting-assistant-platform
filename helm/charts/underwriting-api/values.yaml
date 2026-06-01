@@ -1,0 +1,145 @@
+# ── Image ─────────────────────────────────────────────────────────────────────
+image:
+  repository: ""   # Set per-environment: <ecr_registry>/underwriting-api
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# ── Deployment ────────────────────────────────────────────────────────────────
+replicaCount: 2
+
+# Node selector: land on application node group (not tainted system nodes)
+nodeSelector:
+  role: application
+
+# ── Service ───────────────────────────────────────────────────────────────────
+service:
+  type: ClusterIP
+  port: 8000
+
+# ── Ingress ───────────────────────────────────────────────────────────────────
+# ALB-based ingress. All external traffic enters through the ALB.
+# The ALB Controller reads these annotations to configure the load balancer.
+ingress:
+  enabled: true
+  className: alb
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    # ACM certificate ARN — set via --set ingress.annotations during deploy
+    alb.ingress.kubernetes.io/certificate-arn: ""
+    alb.ingress.kubernetes.io/healthcheck-path: /health
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: "15"
+    alb.ingress.kubernetes.io/healthcheck-timeout-seconds: "5"
+    alb.ingress.kubernetes.io/healthy-threshold-count: "2"
+    alb.ingress.kubernetes.io/unhealthy-threshold-count: "3"
+    alb.ingress.kubernetes.io/load-balancer-attributes: "idle_timeout.timeout_seconds=60"
+  hosts:
+    - host: ""   # Set per-environment: api.underwriting.<domain>
+      paths:
+        - path: /v1
+          pathType: Prefix
+        - path: /health
+          pathType: Exact
+        - path: /ready
+          pathType: Exact
+
+# ── HPA ───────────────────────────────────────────────────────────────────────
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 65
+
+# ── Resources ─────────────────────────────────────────────────────────────────
+# API is CPU-bound (JWT validation, JSON serialization). Memory is modest.
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 1000m
+    memory: 512Mi
+
+# ── Probes ────────────────────────────────────────────────────────────────────
+# /health returns 200 when DB + Redis are reachable. /ready returns 200 when
+# the service is fully initialized and ready to accept traffic.
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 20
+  periodSeconds: 15
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
+
+# ── Environment (non-sensitive) ───────────────────────────────────────────────
+# Sensitive values (API keys, DB passwords) come from ExternalSecret — see
+# templates/externalsecret.yaml. These are non-secret configuration values only.
+env:
+  ENVIRONMENT: production
+  LOG_LEVEL: INFO
+  ANTHROPIC_MODEL: claude-sonnet-4-6
+  ANTHROPIC_MAX_TOKENS: "2048"
+  OPENAI_EMBEDDING_MODEL: text-embedding-3-small
+  OPENAI_EMBEDDING_DIMENSIONS: "1536"
+  MAX_WORKFLOW_ITERATIONS: "3"
+  HUMAN_REVIEW_CONFIDENCE_THRESHOLD: "0.72"
+  HUMAN_REVIEW_RISK_SCORE_THRESHOLD: "85.0"
+  RAG_TOP_K_SEMANTIC: "20"
+  RAG_TOP_K_KEYWORD: "20"
+  RAG_TOP_N_FINAL: "8"
+  RAG_RRF_K: "60"
+  TASK_QUEUE_VISIBILITY_TIMEOUT: "300"
+  JWT_ALGORITHM: RS256
+  LANGCHAIN_TRACING_V2: "true"
+
+# ── External Secrets ──────────────────────────────────────────────────────────
+# Maps Secrets Manager secrets to K8s Secret keys consumed as env vars.
+externalSecrets:
+  secretStoreName: aws-secrets-manager
+  refreshInterval: 1h
+  # Secrets Manager path = secretsPrefix + "/" + secretManagerPath
+  # Override in CI: --set externalSecrets.secretsPrefix=staging
+  secretsPrefix: production
+  secrets:
+    - secretManagerPath: underwriting/db-credentials
+      k8sSecretKey: DATABASE_URL
+      property: connection_string
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: ANTHROPIC_API_KEY
+      property: anthropic_api_key
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: OPENAI_API_KEY
+      property: openai_api_key
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: LANGSMITH_API_KEY
+      property: langsmith_api_key
+    - secretManagerPath: underwriting/auth
+      k8sSecretKey: OKTA_DOMAIN
+      property: okta_domain
+    - secretManagerPath: underwriting/auth
+      k8sSecretKey: OKTA_AUDIENCE
+      property: okta_audience
+    - secretManagerPath: underwriting/auth
+      k8sSecretKey: OKTA_JWKS_URI
+      property: okta_jwks_uri
+    - secretManagerPath: underwriting/redis
+      k8sSecretKey: REDIS_URL
+      property: redis_url
+
+# ── Service Account (IRSA) ────────────────────────────────────────────────────
+serviceAccount:
+  create: true
+  name: underwriting-api
+  # IAM role ARN set during deploy: --set serviceAccount.iamRoleArn=<arn>
+  iamRoleArn: ""

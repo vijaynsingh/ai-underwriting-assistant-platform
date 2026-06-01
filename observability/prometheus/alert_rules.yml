@@ -1,0 +1,163 @@
+groups:
+
+  # ── Workflow failure rate ─────────────────────────────────────────────────
+  - name: underwriting_failures
+    rules:
+      - alert: UnderwritingHighFailureRate
+        expr: |
+          (
+            rate(underwriting_assessments_total{status="failed"}[5m])
+            /
+            rate(underwriting_assessments_total[5m])
+          ) > 0.10
+        for: 5m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "Underwriting workflow failure rate exceeds 10%"
+          description: |
+            {{ $value | humanizePercentage }} of assessments are failing over the
+            last 5 minutes. Check underwriting-agent logs filtered by
+            event=workflow_exception and the LangSmith project for trace details.
+          runbook: "https://github.com/<org>/ai-underwriting-platform/blob/main/docs/aws/DEPLOYMENT-AWS.md#how-to-debug-a-failed-underwriting-run"
+
+      - alert: UnderwritingLLMFailureRate
+        expr: |
+          (
+            rate(underwriting_llm_requests_total{status=~"error|timeout"}[10m])
+            /
+            rate(underwriting_llm_requests_total[10m])
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: ml-platform
+        annotations:
+          summary: "LLM failure rate exceeds 5%"
+          description: |
+            {{ $value | humanizePercentage }} of LLM calls are failing.
+            Model: {{ $labels.model }}. Check Anthropic API status and
+            ANTHROPIC_API_KEY validity. Fallback synthesizer is active.
+
+  # ── Latency ──────────────────────────────────────────────────────────────
+  - name: underwriting_latency
+    rules:
+      - alert: UnderwritingHighP95Latency
+        expr: |
+          histogram_quantile(0.95,
+            rate(underwriting_assessment_latency_seconds_bucket[10m])
+          ) > 45
+        for: 10m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "P95 end-to-end assessment latency exceeds 45s SLO"
+          description: |
+            P95 latency is {{ $value | humanizeDuration }} for LOB={{ $labels.lob }}.
+            Check workflow_node_duration_seconds to identify the slow node.
+            LLM and external API timeouts are the most common cause.
+
+      - alert: UnderwritingNodeLatencySpike
+        expr: |
+          histogram_quantile(0.95,
+            rate(underwriting_workflow_node_duration_seconds_bucket[5m])
+          ) > 15
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Workflow node P95 latency spike"
+          description: |
+            Node {{ $labels.node }} P95 latency is {{ $value | humanizeDuration }}.
+            Filter logs by node={{ $labels.node }} and run_id to find the slow run.
+
+  # ── External API availability ─────────────────────────────────────────────
+  - name: underwriting_external_apis
+    rules:
+      - alert: UnderwritingRulesEngineDown
+        expr: |
+          rate(underwriting_external_api_failures_total{api="rules_engine"}[5m]) > 0
+        for: 3m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "Rules engine is unavailable — all workflows will fail"
+          description: |
+            The rules engine (api=rules_engine) is returning errors.
+            This is a terminal condition — new assessments will fail at
+            the rule_validator node. Check mock-services health in local
+            or the rules DB in staging/prod.
+
+      - alert: UnderwritingOFACApiDown
+        expr: |
+          rate(underwriting_external_api_failures_total{api="ofac"}[5m]) > 0
+        for: 3m
+        labels:
+          severity: critical
+          team: compliance
+        annotations:
+          summary: "OFAC screening API is unavailable — intake will reject all applications"
+          description: |
+            OFAC API (api=ofac) is failing. All new applications will be rejected
+            with failure_reason=external_api_unavailable at the intake_validator node.
+            This is a compliance requirement; the service cannot degrade gracefully.
+
+      - alert: UnderwritingExternalApiElevatedErrors
+        expr: |
+          rate(underwriting_external_api_failures_total[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "External API failure rate elevated"
+          description: |
+            API {{ $labels.api }} failure rate is {{ $value }}/s.
+            Non-OFAC/rules failures result in degraded risk scoring,
+            not terminal failures. Check mock-services or vendor status.
+
+  # ── Human review queue ────────────────────────────────────────────────────
+  - name: underwriting_human_review
+    rules:
+      - alert: UnderwritingHumanReviewRateAnomaly
+        expr: |
+          (
+            rate(underwriting_human_review_total[1h])
+            /
+            rate(underwriting_assessments_total[1h])
+          ) > 0.30
+        for: 15m
+        labels:
+          severity: warning
+          team: ml-platform
+        annotations:
+          summary: "Human review rate exceeds 30% — possible model quality degradation"
+          description: |
+            {{ $value | humanizePercentage }} of assessments are being routed to
+            human review for LOB={{ $labels.lob }}. The threshold is 20% for a
+            page to the ML team. At 30% this may indicate model drift, a policy
+            document update that hasn't been re-ingested, or systematic risk
+            scoring degradation. Check LangSmith for recommendation distribution.
+
+  # ── Document ingestion ────────────────────────────────────────────────────
+  - name: underwriting_ingestion
+    rules:
+      - alert: UnderwritingIngestionFailureSpike
+        expr: |
+          rate(underwriting_document_ingestion_total{status!="active"}[10m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "Document ingestion failure rate spiking"
+          description: |
+            Ingestion failures at {{ $value }}/s for LOB={{ $labels.lob }},
+            status={{ $labels.status }}. Check document-ingestion service logs
+            for parse_failed, embed_failed, or db_failed events.
+            New policy documents will not be available for RAG retrieval
+            until this is resolved.

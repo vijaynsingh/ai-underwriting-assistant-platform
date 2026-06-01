@@ -1,0 +1,175 @@
+# ── Prometheus (community chart overrides) ────────────────────────────────────
+prometheus:
+  enabled: true
+
+  server:
+    nodeSelector:
+      role: system
+    resources:
+      requests:
+        cpu: 500m
+        memory: 1Gi
+      limits:
+        cpu: 2000m
+        memory: 4Gi
+    retention: "15d"
+    persistentVolume:
+      enabled: true
+      size: 50Gi
+    service:
+      type: ClusterIP
+
+  # Scrape configs for our services — these supplement the default kubernetes SD configs
+  serverFiles:
+    prometheus.yml:
+      scrape_configs:
+        - job_name: underwriting-api
+          kubernetes_sd_configs:
+            - role: pod
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_label_app]
+              regex: underwriting-api
+              action: keep
+            - source_labels: [__meta_kubernetes_pod_ip]
+              target_label: __address__
+              replacement: "$1:8000"
+          metrics_path: /metrics
+
+        - job_name: underwriting-agent
+          kubernetes_sd_configs:
+            - role: pod
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_label_app]
+              regex: underwriting-agent
+              action: keep
+            - source_labels: [__meta_kubernetes_pod_ip]
+              target_label: __address__
+              replacement: "$1:8001"
+          metrics_path: /metrics
+
+        - job_name: document-ingestion
+          kubernetes_sd_configs:
+            - role: pod
+          relabel_configs:
+            - source_labels: [__meta_kubernetes_pod_label_app]
+              regex: document-ingestion
+              action: keep
+            - source_labels: [__meta_kubernetes_pod_ip]
+              target_label: __address__
+              replacement: "$1:8002"
+          metrics_path: /metrics
+
+    alerting_rules.yml:
+      groups:
+        - name: underwriting.rules
+          rules:
+            - alert: UnderwritingHighFailureRate
+              expr: |
+                (rate(underwriting_assessments_total{status="failed"}[5m])
+                / rate(underwriting_assessments_total[5m])) > 0.10
+              for: 5m
+              labels:
+                severity: critical
+                team: ml-platform
+              annotations:
+                summary: "High underwriting failure rate ({{ $value | humanizePercentage }})"
+                runbook_url: "https://github.com/<org>/ai-underwriting-platform/blob/main/docs/aws/DEPLOYMENT-AWS.md#how-to-debug-a-failed-underwriting-run"
+
+            - alert: UnderwritingP95LatencyHigh
+              expr: |
+                histogram_quantile(0.95,
+                  rate(underwriting_assessments_latency_seconds_bucket[5m])
+                ) > 45
+              for: 5m
+              labels:
+                severity: warning
+                team: ml-platform
+              annotations:
+                summary: "P95 assessment latency is {{ $value | humanizeDuration }}"
+
+            - alert: UnderwritingHumanReviewRateAnomaly
+              expr: |
+                (rate(underwriting_human_review_total[1h])
+                / rate(underwriting_assessments_total[1h])) > 0.30
+              for: 15m
+              labels:
+                severity: warning
+                team: ml-platform
+              annotations:
+                summary: "Human review rate is {{ $value | humanizePercentage }}, possible model quality issue"
+
+  alertmanager:
+    enabled: true
+    nodeSelector:
+      role: system
+
+  # Disable pushgateway — not needed for this architecture
+  pushgateway:
+    enabled: false
+
+# ── Grafana (community chart overrides) ───────────────────────────────────────
+grafana:
+  enabled: true
+
+  nodeSelector:
+    role: system
+
+  adminPassword: ""   # Set via --set grafana.adminPassword=<secret> in CI
+  admin:
+    existingSecret: grafana-admin-secret
+    userKey: admin-user
+    passwordKey: admin-password
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  persistence:
+    enabled: true
+    size: 10Gi
+
+  service:
+    type: ClusterIP
+    port: 3000
+
+  # Auto-provision the Prometheus datasource
+  datasources:
+    datasources.yaml:
+      apiVersion: 1
+      datasources:
+        - name: Prometheus
+          type: prometheus
+          url: http://{{ .Release.Name }}-prometheus-server:80
+          isDefault: true
+          access: proxy
+
+  # Auto-provision our underwriting dashboard from a ConfigMap
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: underwriting
+          orgId: 1
+          folder: Underwriting
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/underwriting
+
+  dashboardsConfigMaps:
+    underwriting: underwriting-grafana-dashboards
+
+  grafana.ini:
+    server:
+      root_url: ""   # Set per-environment
+    auth:
+      disable_login_form: false
+    auth.anonymous:
+      enabled: false
+    security:
+      allow_embedding: false

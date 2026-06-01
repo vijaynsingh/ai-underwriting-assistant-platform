@@ -1,0 +1,272 @@
+INDEXED UNIVERSAL LIFE (IUL) PRODUCT GUIDELINES
+Effective Date: January 1, 2024
+Product Line: Indexed Universal Life Insurance
+Version: 2024-01
+
+================================================================================
+§1 PRODUCT OVERVIEW
+================================================================================
+
+§1.1 Product Description
+The Indexed Universal Life (IUL) policy provides permanent life insurance
+protection with flexible premiums and a cash value component credited based on
+the performance of one or more equity indexes, subject to a cap rate and floor
+rate. The policyholder bears no direct equity market risk — the floor guarantees
+a minimum credited rate of 0% (no loss of principal from index crediting).
+
+§1.2 Available Index Strategies
+  - S&P 500 Annual Point-to-Point: Credited annually based on S&P 500 index gain
+  - Blended Index (50% S&P 500 / 50% Bloomberg U.S. Aggregate Bond Index)
+  - Global Multi-Index: Weighted basket of domestic and international indices
+  - Fixed Account: Guaranteed rate of 2.5% annually (not index-linked)
+
+§1.3 Current Illustrated Rates (subject to change)
+  Participation Rate: 95%
+  Cap Rate (S&P 500 Annual Point-to-Point): 10.0%
+  Floor Rate: 0.0%
+  Guaranteed Minimum Interest Rate (GMIR): 1.0% (policy floor, separate from index)
+
+================================================================================
+§2 ELIGIBILITY REQUIREMENTS
+================================================================================
+
+§2.1 Issue Age
+  Minimum issue age: 18
+  Maximum issue age: 70
+  Policies issued after age 65 require additional financial justification documentation.
+  Policies will not be issued if the insured has attained age 71 at the time of application.
+
+§2.2 Citizenship and Residency
+  Applicants must be U.S. citizens or lawful permanent residents.
+  Non-resident aliens are not eligible for this product.
+  Policies are not available in all states — check state availability matrix.
+
+§2.3 Coverage Amount Limits
+  Minimum face amount: $50,000
+  Maximum face amount (standard underwriting): $10,000,000
+  Face amounts above $10,000,000 require Home Office approval and additional
+  financial documentation (tax returns, CPA letter, net worth statement).
+
+§2.4 Benefit Period
+  IUL is a permanent (lifetime) product. No benefit period applies.
+  Coverage remains in force as long as sufficient cash value exists to cover
+  monthly deductions, or the policyholder pays the required premium.
+
+================================================================================
+§3 MEDICAL UNDERWRITING STANDARDS
+================================================================================
+
+§3.1 Underwriting Classes
+  Preferred Plus Non-Tobacco: Best available rate; requires all criteria in §3.3
+  Preferred Non-Tobacco: Above-average health; minor deviations allowed
+  Standard Plus Non-Tobacco: Average-to-good health
+  Standard Non-Tobacco: Average health; baseline rate
+  Preferred Tobacco: Best tobacco rate; requires tobacco certification
+  Standard Tobacco: Average tobacco risk
+  Substandard (Table Rated): Table A through Table P; 25% extra mortality per table
+  Decline: Does not meet minimum insurability requirements
+
+§3.2 Build Chart and Mortality Tables
+  The applicant's height and weight are evaluated against the company's build chart.
+  Weight within acceptable range for height is required for Preferred Plus classification.
+  Overweight applicants may qualify for standard or substandard rates depending on degree.
+  BMI 35.0–39.9: Eligible for Standard Plus or below; table rating possible
+  BMI 40.0–44.9: Table rating required (minimum Table D); senior underwriter review
+  BMI 45.0 or above: Decline required; does not meet minimum insurability standards
+
+  Height and Weight Examples (non-exhaustive):
+    5'8" (68 in): Max weight for Preferred Plus = 175 lbs; Max insurable = 236 lbs
+    5'10" (70 in): Max weight for Preferred Plus = 185 lbs; Max insurable = 250 lbs
+    6'0" (72 in): Max weight for Preferred Plus = 196 lbs; Max insurable = 265 lbs
+
+§3.3 Preferred Plus Criteria
+  All of the following must be met:
+  a) No tobacco use in the past 5 years (confirmed by urine or blood cotinine test)
+  b) No history of cancer, heart disease, stroke, or diabetes
+  c) Blood pressure: ≤130/80 at examination
+  d) Cholesterol/HDL ratio: ≤4.5
+  e) No immediate family member (parent or sibling) deceased from heart disease
+     or cancer before age 60
+  f) No aviation (other than as a fare-paying passenger on commercial carriers)
+  g) No hazardous activities in §5.3
+  h) BMI within Preferred Plus build chart range
+  i) No prescription medications for cardiovascular, oncological, or metabolic conditions
+
+§3.4 Examination Requirements by Face Amount
+  $0–$249,999: Paramedical exam (blood, urine)
+  $250,000–$999,999: Full blood profile, urine, EKG (if age 45+)
+  $1,000,000–$2,499,999: Full exam, EKG, treadmill stress test (if age 50+),
+                          attending physician statement (APS)
+  $2,500,000 and above: Full exam, all above, echocardiogram, attending physician
+                         review, financial documentation package
+
+§3.5 Tobacco Use Classification
+  "Tobacco" includes cigarettes, cigars, pipes, chewing tobacco, snuff, and
+  electronic cigarettes (nicotine-containing). Use of any tobacco or nicotine
+  product within the past 12 months triggers tobacco rates.
+  Former tobacco users who have been tobacco-free for 12+ months may apply for
+  non-tobacco rates; former users tobacco-free for less than 12 months must
+  be classified under tobacco rates.
+  Tobacco status is verified by urine cotinine testing at the paramedical exam.
+  Misrepresentation of tobacco status is grounds for policy rescission within
+  the contestability period.
+
+================================================================================
+§4 FINANCIAL UNDERWRITING GUIDELINES
+================================================================================
+
+§4.1 Financial Justification (Income Multiple)
+  Life insurance must serve a legitimate financial purpose. Face amount must be
+  financially justified based on the insured's income, net worth, and need.
+
+  Standard Income Multiple Guidelines:
+    Working individuals age 18–45: Maximum 30× annual income
+    Working individuals age 46–60: Maximum 20× annual income
+    Working individuals age 61–70: Maximum 10× annual income
+    Non-working individuals: Based on net worth and estate planning needs
+    Retired individuals: Based on estate planning needs; typically 5–10× annual income
+
+  Example: A 42-year-old earning $150,000/year may apply for up to $3,000,000
+  in total life insurance (existing coverage + new application) without additional
+  financial documentation.
+
+§4.2 Existing Insurance / Replacement
+  When a new policy replaces an existing life insurance policy, a Replacement Notice
+  (Form LI-REPL-001) must be completed. Replacement underwriting applies stricter
+  scrutiny to ensure the replacement serves the insured's interest, not the agent's.
+  Key questions on replacement: lapse history, reasons for replacement, comparison
+  of current and proposed policy benefits.
+
+§4.3 Jumbo and Super-Jumbo Limits
+  Face amounts above $3,000,000 (Jumbo): Senior underwriter review required.
+    Additional requirements: net worth statement, most recent 2 years of tax returns.
+  Face amounts above $10,000,000 (Super-Jumbo): Home Office underwriter approval.
+    Additional requirements: CPA letter, estate planning attorney letter,
+    multi-year financial projections.
+
+§4.4 STOLI and IOLI Considerations
+  Stranger-Originated Life Insurance (STOLI) and Investor-Owned Life Insurance (IOLI)
+  are arrangements where a third party with no insurable interest finances premiums
+  with the intent of acquiring the policy. These arrangements are prohibited.
+  Indicators of potential STOLI: premium financing by unknown third parties,
+  assignment of ownership to a trust or entity immediately at issue,
+  beneficiary designation to unrelated parties, multiple applications within 12 months.
+  Applications with two or more STOLI indicators require referral to the Home Office
+  Special Investigations Unit (SIU) before any policy can be issued.
+
+================================================================================
+§5 NON-MEDICAL UNDERWRITING FACTORS
+================================================================================
+
+§5.1 Occupation
+  Occupations are rated on a scale of 1 (low risk) to 4 (high risk) based on
+  injury exposure, toxin exposure, and mortality data.
+  Class 1 occupations: Standard rates; no occupational extra
+  Class 2 occupations: Standard plus rates; possible flat extra of $2.50/$1,000
+  Class 3 occupations: Substandard rates; flat extra of $5.00–$7.50/$1,000
+  Class 4 occupations (e.g., commercial fishing, logging, underground mining):
+    Flat extra of $10.00–$25.00/$1,000; Home Office review required
+
+§5.2 Aviation
+  Commercial airline passenger: No restriction
+  Private pilot (FAA licensed, <100 hours/year, no instrument rating):
+    Flat extra of $2.50–$5.00/$1,000 depending on hours, aircraft, operations
+  Commercial pilot or flight instructor: Flat extra or rate-up; evaluated individually
+  Experimental aircraft / aerobatics: Exclusion rider or decline at underwriter discretion
+  Military aviation: Evaluated on a case-by-case basis
+
+§5.3 Hazardous Occupation and Activity Guidelines
+  The following activities require underwriting review; some may result in
+  exclusion riders, flat extras, or decline:
+
+  Auto-decline activities (coverage excluded or policy declined):
+    - BASE jumping
+    - Solo high-altitude mountaineering (above 20,000 feet)
+    - Cave diving / technical cave diving
+    - Wingsuit flying
+
+  Flat extra (annual charge per $1,000 of face amount):
+    - Scuba diving (below 100 feet): $2.50/$1,000
+    - Rock climbing / sport climbing: $2.50–$5.00/$1,000
+    - Skydiving (recreational): $3.75/$1,000
+    - Private aviation: See §5.2
+    - Motorsports (amateur racing): $5.00/$1,000
+    - Mixed martial arts (competitive): $5.00/$1,000
+
+  Flat extra evaluated annually; removed if activity ceases for 24+ consecutive months.
+
+================================================================================
+§6 UNDERWRITING DECISIONS
+================================================================================
+
+§6.1 Standard Decision Turnaround
+  Non-medical (reflexive underwriting): Same-day decision for face amounts ≤$249,999
+    with clean application and no APS required
+  Standard review: 3–5 business days after receipt of all requirements
+  Complex (APS, financial documentation): 10–15 business days
+
+§6.2 Offer Options for Substandard Risks
+  Table Rating: Adds 25% extra mortality per table letter (Table A = 25%, Table B = 50%,
+    Table C = 75%, Table D = 100%, up to Table P = 400%).
+    Applied as a premium multiple: Standard premium × (1 + 0.25 × table_number)
+  Flat Extra: Annual additional premium per $1,000 of face amount.
+    Added to table-rated or standard premium; removed when the impairment resolves
+    or after a specified waiting period.
+  Modified Offer: Reduced face amount, changed product, or extended elimination period
+    to bring the risk within acceptable parameters.
+  Conditional Offer: Approval contingent on additional requirements (e.g., follow-up
+    blood work, specialist letter, controlled A1c ≤7.5% within 90 days).
+
+§6.3 Decline Criteria (Absolute)
+  Applications must be declined when any of the following are present:
+  a) Active malignant neoplasm (cancer within last 5 years, not in full remission)
+  b) End-stage organ disease (renal, hepatic, cardiac, or pulmonary failure)
+  c) HIV/AIDS (positive HIV status; HIV-negative individuals with PrEP may be eligible)
+  d) ALS (amyotrophic lateral sclerosis) or Huntington's Disease
+  e) OFAC/SDN match — federal regulatory requirement
+  f) Confirmed fraud or material misrepresentation on application
+  g) Issue age outside the range defined in §2.1
+  h) BMI ≥ 45.0 (see §3.2)
+  i) Participation in auto-decline activities listed in §5.3
+
+§6.4 Human Review Triggers
+  All of the following require referral to a licensed underwriter before a binding
+  decision can be made by an automated system:
+  a) Composite risk score ≥ 85/100
+  b) Confidence score in AI recommendation < 72%
+  c) Face amount in jumbo or super-jumbo range (§4.3)
+  d) Replacement application with adverse health change
+  e) Two or more STOLI indicators (§4.4)
+  f) Document retrieval failure (degraded state; incomplete policy context available)
+  g) Any table rating of Table D or above
+  h) Any conditional offer requiring specialist follow-up
+
+================================================================================
+§7 PRODUCT-SPECIFIC PROVISIONS
+================================================================================
+
+§7.1 No-Lapse Guarantee (NLG)
+  The IUL policy includes a conditional No-Lapse Guarantee: provided the minimum
+  NLG premium is paid, the policy will not lapse due to insufficient cash value
+  during the NLG period (typically 10–20 years depending on issue age and face amount).
+  The NLG does not guarantee a minimum death benefit amount beyond the face amount
+  in force at the time the NLG period expires.
+
+§7.2 Death Benefit Options
+  Option A (Level Death Benefit): Death benefit remains level; cash value growth
+    reduces the net amount at risk, potentially improving policy efficiency.
+  Option B (Increasing Death Benefit): Death benefit = face amount + accumulated
+    cash value; net amount at risk remains level.
+  Default: Option A. Option B requires additional underwriting consideration as it
+    maintains higher net amount at risk throughout the policy life.
+
+§7.3 Riders Available
+  Waiver of Monthly Deduction (WMD): Waives monthly policy charges on total disability
+  Accelerated Death Benefit (ADB): Terminal illness rider; up to 75% of face amount
+  Chronic Illness Rider (CIR): Acceleration on chronic illness diagnosis
+  Children's Term Rider: Term coverage for insured's children; no separate underwriting
+  Additional Insured Rider: Second insured added to policy; full underwriting required
+
+================================================================================
+END OF DOCUMENT
+================================================================================

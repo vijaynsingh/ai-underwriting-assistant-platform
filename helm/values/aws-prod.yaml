@@ -1,0 +1,23 @@
+# Production environment Helm values overlay.
+# Used for all three app charts: helm upgrade ... -f helm/values/prod.yaml
+#
+# The chart defaults already target production, so this file only overrides
+# the external API URLs (which differ from mock-services used in lower envs).
+# Set real vendor endpoint URLs here — values are non-sensitive (no credentials).
+
+externalSecrets:
+  secretsPrefix: production
+
+env:
+  ENVIRONMENT: production
+  LANGSMITH_PROJECT: prod-underwriting-agent
+
+  # Replace these with real vendor production endpoint URLs.
+  # Credentials are injected separately via ExternalSecret (not here).
+  MIB_BASE_URL: https://api.mib.com/v2                 # PLACEHOLDER — set real URL
+  RX_CHECK_BASE_URL: https://api.rxcheck.com/v1        # PLACEHOLDER — set real URL
+  HEALTH_PROFILE_BASE_URL: https://api.healthprofile.internal     # PLACEHOLDER — set real URL
+  FINANCIAL_REVIEW_BASE_URL: https://api.financialreview.internal  # PLACEHOLDER — set real URL
+  LIFE_HISTORY_BASE_URL: https://api.lifehistory.internal          # PLACEHOLDER — set real URL
+  OFAC_BASE_URL: https://api.treasury.gov/ofac/v2                  # PLACEHOLDER — set real URL
+  RULES_BASE_URL: https://api.rulesengine.internal                 # PLACEHOLDER — set real URL

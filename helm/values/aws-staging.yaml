@@ -1,0 +1,20 @@
+# Staging environment Helm values overlay.
+# Used for all three app charts: helm upgrade ... -f helm/values/staging.yaml
+# Override only what differs from the chart defaults (which target production).
+
+externalSecrets:
+  secretsPrefix: staging
+
+env:
+  ENVIRONMENT: staging
+  LANGSMITH_PROJECT: staging-underwriting-agent
+
+  # In staging, external APIs point to mock-services deployed in the same cluster.
+  # Replace with real vendor staging endpoints when vendor sandbox access is available.
+  MIB_BASE_URL: http://mock-services:8003
+  RX_CHECK_BASE_URL: http://mock-services:8003
+  HEALTH_PROFILE_BASE_URL: http://mock-services:8003
+  FINANCIAL_REVIEW_BASE_URL: http://mock-services:8003
+  LIFE_HISTORY_BASE_URL: http://mock-services:8003
+  OFAC_BASE_URL: http://mock-services:8003/ofac
+  RULES_BASE_URL: http://mock-services:8003

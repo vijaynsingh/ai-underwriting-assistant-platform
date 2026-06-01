@@ -1,0 +1,34 @@
+# Sample Auto Policy — Test Fixture
+
+## § 1. Definitions
+
+**Covered Auto** means any vehicle listed in the Declarations. A covered auto must have a valid registration and be used primarily for business purposes.
+
+**Bodily Injury** means physical injury, sickness, or disease sustained by a person including death resulting from any of these.
+
+**Property Damage** means physical injury to or destruction of tangible property including the resulting loss of use.
+
+## § 2. Liability Coverage
+
+### § 2.1 Coverage Agreement
+
+We will pay all sums an insured is legally required to pay as damages because of bodily injury or property damage caused by an accident resulting from the ownership, maintenance, or use of a covered auto.
+
+The limit of insurance for liability coverage is stated in the Declarations. The minimum required limit for commercial vehicles over 10,001 lbs GVWR is $1,000,000 combined single limit.
+
+### § 2.2 Exclusions
+
+Liability coverage does not apply to:
+- Expected or intentional bodily injury or property damage
+- Bodily injury sustained by any employee arising out of employment
+- Liability assumed under contract unless an insured contract
+
+## § 3. Physical Damage
+
+### § 3.1 Collision Coverage
+
+We will pay for direct and accidental loss to a covered auto caused by collision with another object or by overturn. The deductible shown in the Declarations applies per occurrence.
+
+### § 3.2 Comprehensive Coverage
+
+We will pay for loss to a covered auto from causes other than collision including fire, theft, windstorm, hail, flood, and vandalism.

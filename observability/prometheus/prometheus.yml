@@ -1,0 +1,51 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    environment: local
+    platform: underwriting
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []  # Wire Alertmanager here in staging/prod
+
+scrape_configs:
+
+  # ── underwriting-api ──────────────────────────────────────────────────────
+  - job_name: underwriting-api
+    static_configs:
+      - targets: ["underwriting-api:8000"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+    relabel_configs:
+      - target_label: service
+        replacement: underwriting-api
+
+  # ── underwriting-agent ───────────────────────────────────────────────────
+  - job_name: underwriting-agent
+    static_configs:
+      - targets: ["underwriting-agent:8001"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+    relabel_configs:
+      - target_label: service
+        replacement: underwriting-agent
+
+  # ── document-ingestion ───────────────────────────────────────────────────
+  - job_name: document-ingestion
+    static_configs:
+      - targets: ["document-ingestion:8002"]
+    metrics_path: /metrics
+    scrape_interval: 15s
+    relabel_configs:
+      - target_label: service
+        replacement: document-ingestion
+
+  # ── Prometheus self-monitoring ────────────────────────────────────────────
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

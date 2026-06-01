@@ -1,0 +1,90 @@
+# ── Image ─────────────────────────────────────────────────────────────────────
+image:
+  repository: ""   # <ecr_registry>/document-ingestion
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# ── Deployment ────────────────────────────────────────────────────────────────
+replicaCount: 2
+
+nodeSelector:
+  role: application
+
+# ── Service ───────────────────────────────────────────────────────────────────
+service:
+  type: ClusterIP
+  port: 8002
+
+# ── HPA ───────────────────────────────────────────────────────────────────────
+# Ingestion is I/O-bound (S3 download, OpenAI embed API, DB writes).
+# Scale when CPU hits 70% — embedding batches are CPU-light but GIL-releasing.
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# ── Resources ─────────────────────────────────────────────────────────────────
+# Higher memory than API — PDF parsing loads document content into memory before chunking.
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+
+# ── Probes ────────────────────────────────────────────────────────────────────
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8002
+  initialDelaySeconds: 20
+  periodSeconds: 15
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8002
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  failureThreshold: 3
+
+# ── Environment (non-sensitive) ───────────────────────────────────────────────
+env:
+  ENVIRONMENT: production
+  LOG_LEVEL: INFO
+  EMBEDDING_PROVIDER: openai
+  OPENAI_EMBEDDING_MODEL: text-embedding-3-small
+  OPENAI_EMBEDDING_DIMENSIONS: "1536"
+  OPENAI_EMBEDDING_BATCH_SIZE: "100"
+  RAG_CHUNK_SIZE: "400"
+  RAG_CHUNK_OVERLAP: "50"
+  RAG_MIN_CHUNK_SIZE: "50"
+  AWS_REGION: us-east-1
+
+# ── External Secrets ──────────────────────────────────────────────────────────
+externalSecrets:
+  secretStoreName: aws-secrets-manager
+  refreshInterval: 1h
+  secretsPrefix: production
+  secrets:
+    - secretManagerPath: underwriting/db-credentials
+      k8sSecretKey: DATABASE_URL
+      property: connection_string
+    - secretManagerPath: underwriting/shared
+      k8sSecretKey: OPENAI_API_KEY
+      property: openai_api_key
+    - secretManagerPath: underwriting/s3
+      k8sSecretKey: S3_DOCUMENTS_BUCKET
+      property: documents_bucket
+    - secretManagerPath: underwriting/s3
+      k8sSecretKey: S3_AUDIT_BUCKET
+      property: audit_bucket
+
+# ── Service Account (IRSA) ────────────────────────────────────────────────────
+serviceAccount:
+  create: true
+  name: document-ingestion
+  iamRoleArn: ""

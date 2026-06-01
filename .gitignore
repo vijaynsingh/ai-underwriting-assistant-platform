@@ -1,0 +1,77 @@
+# Environment — never commit real secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# uv
+.uv/
+
+# Testing
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+*.tfvars
+
+# Logs
+*.log
+logs/
+
+# Private interview preparation — excluded from public repository
+private-interview-prep/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# SQLite / local DB artifacts
+*.sqlite
+*.db
+
+# Large model artifacts
+*.bin
+*.safetensors
+*.gguf
+GITHUB_PUBLISH_CHECKLIST.md
+
+# Internal AI coding instructions
+CLAUDE.md
+CLAUDE-AWS.md
+CLAUDE-AZURE.md

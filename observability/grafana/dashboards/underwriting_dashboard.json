@@ -1,0 +1,431 @@
+{
+  "title": "AI Underwriting Platform",
+  "uid": "underwriting-platform-v1",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-1h", "to": "now" },
+  "timezone": "browser",
+  "tags": ["underwriting", "ai", "production"],
+  "templating": {
+    "list": [
+      {
+        "name": "lob",
+        "label": "Line of Business",
+        "type": "custom",
+        "options": [
+          { "text": "All", "value": ".*", "selected": true },
+          { "text": "Term Life", "value": "term_life" },
+          { "text": "Whole Life", "value": "whole_life" },
+          { "text": "UL", "value": "ul" },
+          { "text": "IUL", "value": "iul" },
+          { "text": "GUL", "value": "gul" },
+          { "text": "VUL", "value": "vul" }
+        ],
+        "current": { "text": "All", "value": ".*" }
+      }
+    ]
+  },
+  "panels": [
+
+    {
+      "id": 1,
+      "title": "Assessment Throughput (req/min)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum(rate(underwriting_assessments_total[1m])) * 60",
+          "legendFormat": "total"
+        },
+        {
+          "expr": "sum(rate(underwriting_assessments_total{status='complete'}[1m])) * 60",
+          "legendFormat": "completed"
+        },
+        {
+          "expr": "sum(rate(underwriting_assessments_total{status='failed'}[1m])) * 60",
+          "legendFormat": "failed"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "reqpm", "min": 0 }
+      }
+    },
+
+    {
+      "id": 2,
+      "title": "End-to-End Latency (seconds)",
+      "type": "timeseries",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(underwriting_assessment_latency_seconds_bucket[5m]))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(underwriting_assessment_latency_seconds_bucket[5m]))",
+          "legendFormat": "p95"
+        },
+        {
+          "expr": "histogram_quantile(0.99, rate(underwriting_assessment_latency_seconds_bucket[5m]))",
+          "legendFormat": "p99"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s", "min": 0 },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "p95" },
+            "properties": [
+              { "id": "thresholds", "value": { "mode": "absolute", "steps": [
+                { "color": "green", "value": null },
+                { "color": "orange", "value": 30 },
+                { "color": "red", "value": 45 }
+              ] } },
+              { "id": "custom.lineStyle", "value": { "dash": [10, 10], "fill": "dash" } }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "id": 3,
+      "title": "Workflow Failure Rate",
+      "type": "stat",
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "rate(underwriting_assessments_total{status='failed'}[5m]) / rate(underwriting_assessments_total[5m])",
+          "legendFormat": "failure rate"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 0.05 },
+              { "color": "red", "value": 0.10 }
+            ]
+          },
+          "mappings": []
+        }
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "orientation": "auto", "colorMode": "background" }
+    },
+
+    {
+      "id": 4,
+      "title": "Human Review Rate",
+      "type": "stat",
+      "gridPos": { "x": 20, "y": 0, "w": 4, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "rate(underwriting_human_review_total[1h]) / rate(underwriting_assessments_total[1h])",
+          "legendFormat": "review rate"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 0.20 },
+              { "color": "red", "value": 0.30 }
+            ]
+          }
+        }
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"] }, "colorMode": "background" }
+    },
+
+    {
+      "id": 5,
+      "title": "Decision Distribution",
+      "type": "piechart",
+      "gridPos": { "x": 0, "y": 7, "w": 8, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (recommendation) (increase(underwriting_assessments_total{lob=~'$lob'}[1h]))",
+          "legendFormat": "{{recommendation}}"
+        }
+      ],
+      "options": {
+        "pieType": "pie",
+        "displayLabels": ["name", "percent"]
+      },
+      "fieldConfig": {
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "approve" }, "properties": [{ "id": "color", "value": { "fixedColor": "green", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "decline" }, "properties": [{ "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "refer" }, "properties": [{ "id": "color", "value": { "fixedColor": "orange", "mode": "fixed" } }] }
+        ]
+      }
+    },
+
+    {
+      "id": 6,
+      "title": "Decision Distribution by LOB",
+      "type": "bargauge",
+      "gridPos": { "x": 8, "y": 7, "w": 8, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (lob, recommendation) (increase(underwriting_assessments_total[1h]))",
+          "legendFormat": "{{lob}} — {{recommendation}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "min": 0 }
+      },
+      "options": { "orientation": "horizontal", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+
+    {
+      "id": 7,
+      "title": "Human Review Queue Depth",
+      "type": "timeseries",
+      "gridPos": { "x": 16, "y": 7, "w": 8, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "underwriting_human_review_queue_depth",
+          "legendFormat": "{{lob}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "min": 0 }
+      }
+    },
+
+    {
+      "id": 8,
+      "title": "LangGraph Node Duration — P95 (seconds)",
+      "type": "bargauge",
+      "gridPos": { "x": 0, "y": 15, "w": 12, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (node, le) (rate(underwriting_workflow_node_duration_seconds_bucket[10m])))",
+          "legendFormat": "{{node}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 5 },
+              { "color": "red", "value": 15 }
+            ]
+          }
+        }
+      },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" }
+    },
+
+    {
+      "id": 9,
+      "title": "Node Success vs Failure Rate",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 15, "w": 12, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (node, status) (rate(underwriting_workflow_node_duration_seconds_count[5m]))",
+          "legendFormat": "{{node}} — {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "min": 0 }
+      }
+    },
+
+    {
+      "id": 10,
+      "title": "LLM Latency (seconds)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 23, "w": 8, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, rate(underwriting_llm_latency_seconds_bucket[5m]))",
+          "legendFormat": "p50"
+        },
+        {
+          "expr": "histogram_quantile(0.95, rate(underwriting_llm_latency_seconds_bucket[5m]))",
+          "legendFormat": "p95"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s", "min": 0 }
+      }
+    },
+
+    {
+      "id": 11,
+      "title": "LLM Token Usage (tokens/min)",
+      "type": "timeseries",
+      "gridPos": { "x": 8, "y": 23, "w": 8, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "rate(underwriting_llm_token_usage_total{token_type='prompt'}[1m]) * 60",
+          "legendFormat": "prompt tokens"
+        },
+        {
+          "expr": "rate(underwriting_llm_token_usage_total{token_type='completion'}[1m]) * 60",
+          "legendFormat": "completion tokens"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "min": 0 }
+      }
+    },
+
+    {
+      "id": 12,
+      "title": "LLM Request Status",
+      "type": "timeseries",
+      "gridPos": { "x": 16, "y": 23, "w": 8, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (status) (rate(underwriting_llm_requests_total[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "min": 0 }
+      }
+    },
+
+    {
+      "id": 13,
+      "title": "External API Latency P95 (seconds)",
+      "type": "bargauge",
+      "gridPos": { "x": 0, "y": 30, "w": 12, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (api, le) (rate(underwriting_external_api_call_duration_seconds_bucket[10m])))",
+          "legendFormat": "{{api}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 3 },
+              { "color": "red", "value": 8 }
+            ]
+          }
+        }
+      },
+      "options": { "orientation": "horizontal", "displayMode": "gradient" }
+    },
+
+    {
+      "id": 14,
+      "title": "External API Failure Rate",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 30, "w": 12, "h": 8 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (api) (rate(underwriting_external_api_failures_total[5m]))",
+          "legendFormat": "{{api}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "min": 0 }
+      }
+    },
+
+    {
+      "id": 15,
+      "title": "RAG Retrieval Duration P95 (seconds)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 38, "w": 12, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (search_type, le) (rate(underwriting_rag_retrieval_duration_seconds_bucket[5m])))",
+          "legendFormat": "{{search_type}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s", "min": 0 }
+      }
+    },
+
+    {
+      "id": 16,
+      "title": "Chunks Retrieved per Search",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 38, "w": 12, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (lob, le) (rate(underwriting_rag_chunks_retrieved_bucket[5m])))",
+          "legendFormat": "{{lob}} p50"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "short", "min": 0 }
+      }
+    },
+
+    {
+      "id": 17,
+      "title": "Document Ingestion Status",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 45, "w": 12, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "sum by (status, lob) (rate(underwriting_document_ingestion_total[5m]))",
+          "legendFormat": "{{lob}} — {{status}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "min": 0 }
+      }
+    },
+
+    {
+      "id": 18,
+      "title": "Document Ingestion Duration P95 (seconds)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 45, "w": 12, "h": 7 },
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (lob, le) (rate(underwriting_document_ingestion_duration_seconds_bucket[5m])))",
+          "legendFormat": "{{lob}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "s", "min": 0 }
+      }
+    }
+
+  ]
+}
